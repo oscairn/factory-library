@@ -1,3 +1,57 @@
+Oscairn Factory Library — Sample Licenses (CC0-1.0)
+
+All audio samples packaged in the Oscairn Factory Library are dedicated to the
+public domain under Creative Commons Zero 1.0 Universal (CC0-1.0).
+
+Upstream CC0-1.0 sample sources (pinned by commit and SHA-256 in tools/sample-sources.json):
+
+- Versilian Studios Chamber Orchestra 2 Community Edition (VSCO 2 CE)
+  Repository: https://github.com/sgossner/VSCO-2-CE
+  Commit:     440300901dfe9275fd84e0b7763af1f8443ae62e
+  License:    CC0-1.0 (LICENSE)
+  Used for:   strings, harp, bass_upright, brass, flute
+
+- Versilian Studios & Karoryfer Virtuosity Drums
+  Repository: https://github.com/sfzinstruments/virtuosity_drums
+  Commit:     9f04cf9a734527edfbb0a4eee1f674e45bbf71bc
+  License:    CC0-1.0 (LICENSE)
+  Used for:   drums_acoustic, drums_jazz
+
+- FreePats Electric Bass YR
+  Repository: https://github.com/freepats/electric-bass-YR
+  Commit:     8dcb7ea9116f417273ef8c030d15e7b3aa654301
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   bass_finger, bass_pick
+
+- FreePats Spanish Classical Guitar
+  Repository: https://github.com/freepats/spanish-classical-guitar
+  Commit:     6f4eb1b092acc88f5448cea1a0001bd07b971af8
+  License:    CC0-1.0 (LICENSE)
+  Used for:   guitar_nylon
+
+- FreePats Electric Guitar FSBS Clean
+  Repository: https://github.com/freepats/electric-guitar-FSBS-clean
+  Commit:     192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   guitar_clean
+
+- FreePats Synthesizer Percussion
+  Repository: https://github.com/freepats/synthesizer-percussion
+  Commit:     39bbabce8e0e10aa259d5d94fca329f668733185
+  License:    CC0-1.0 (LICENSE)
+  Used for:   drums_808, drums_acoustic (clap)
+
+- FreePats Synth Pad Choir
+  Repository: https://github.com/freepats/synth-pad-choir
+  Commit:     b801f7fc3eee44f575cd480750aea4f6a16a07a9
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   choir
+
+- Oscairn Factory Library procedural drum synthesis (drums_909, 808 cowbell)
+  License:    CC0-1.0
+
+--------------------------------------------------------------------------------
+
 Creative Commons Legal Code
 
 CC0 1.0 Universal
