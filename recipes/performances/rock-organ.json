@@ -1,0 +1,36 @@
+{
+  "name": "Rock Organ",
+  "category": "Organ",
+  "description": "An overdriven organ with a bass below C2.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "Punchy Analog Bass",
+      "keys": [0, 35],
+      "transpose": 12,
+      "level": 0.6
+    },
+    {
+      "sound": "Rock Full Overdrive",
+      "keys": [36, 127],
+      "level": 0.9,
+      "sends": {
+        "Reverb": 0.1
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [31, 48, 60, 64, 67]
+}

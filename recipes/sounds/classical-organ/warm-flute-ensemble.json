@@ -1,0 +1,31 @@
+{
+  "name": "Warm Flute Ensemble",
+  "category": "Pipe Organ",
+  "description": "Flutes of both manuals with a gentle tremulant.",
+  "plugin": "org.oscairn.classical-organ",
+  "model": "Oscairn",
+  "params": {
+    "Volume": 6,
+    "Principal 8'": "Off",
+    "Octave 4'": "Off",
+    "Open Flute 8'": "On",
+    "Stopped Flute 8'": "On",
+    "Stops/Swell/Flute 4'": "On",
+    "Swell to Great": "On",
+    "Chiff": 60,
+    "Swell Tremulant": "On"
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.6,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.28
+      }
+    }
+  ]
+}

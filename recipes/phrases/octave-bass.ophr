@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+oscairn-phrase 1
+name "Octave bass"
+author "Oscairn"
+ppq 480
+length 1920
+meter 4 4
+
+track
+  select index
+  note 0 p0 v112 g170
+  note 240 p0+1 v96 g170
+  note 480 p0 v112 g170
+  note 720 p0+1 v96 g170
+  note 960 p0 v112 g170
+  note 1200 p0+1 v96 g170
+  note 1440 p0 v112 g170
+  note 1680 p0+1 v96 g170
+end

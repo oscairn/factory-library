@@ -1,0 +1,29 @@
+{
+  "name": "Mellow Studio Grand",
+  "category": "Piano",
+  "description": "A rounder grand in a small studio.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 1,
+    "Hammer Hardness": -30,
+    "Tone": -15,
+    "Mid": 1.5,
+    "Mid Frequency": 500,
+    "High": -2,
+    "Board Decay": 80
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.35,
+        "Reverb 1/Decay Time": -0.2,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.16
+      }
+    }
+  ]
+}

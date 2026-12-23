@@ -1,0 +1,46 @@
+{
+  "name": "Polysynth Brass",
+  "category": "Brass",
+  "description": "A polysynth brass stab: the filter opens a moment after the key.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 300
+  },
+  "params": {
+    "Level": 0.5,
+    "Osc 1 Level": 450,
+    "Osc 2 Level": 450,
+    "Osc 2 Frequency (cents)": 7,
+    "Cutoff": 470,
+    "Resonance": 20,
+    "Filter EG Depth": 370,
+    "Filter EG Attack": 105,
+    "Filter EG Decay": 170,
+    "Amp EG Attack": 80,
+    "Amp EG Release": 125
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I",
+        "Noise": 0,
+        "Synth Chorus/Balance": 50
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0,
+        "Reverb 2/Decay Time": 0.75,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.16
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Lead / Pad Split",
+  "category": "Split",
+  "description": "Pad to B3, the lead above with echo.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "Warm Analog Pad",
+      "keys": [0, 59],
+      "level": 0.7,
+      "sends": {
+        "Reverb": 0.2
+      }
+    },
+    {
+      "sound": "Saw Lead",
+      "keys": [60, 127],
+      "level": 0.6,
+      "sends": {
+        "Reverb": 0.15,
+        "Delay": 0.25
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    },
+    "Delay": {
+      "plugin": "org.oscairn.effects.delay",
+      "params": {
+        "Type": "Analog Delay",
+        "Analog Delay/Delay Time": 375,
+        "Analog Delay/Feedback": 50,
+        "Voicing": "Mellow",
+        "Analog Delay/Mix": 63
+      },
+      "role": "variation"
+    }
+  },
+  "test": [43, 48, 52, 55, 72]
+}

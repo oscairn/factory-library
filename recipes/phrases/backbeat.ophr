@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+oscairn-phrase 1
+name "Backbeat"
+author "Oscairn"
+ppq 480
+length 1920
+meter 4 4
+
+track
+  select index
+  note 0 k36 v116 g60
+  note 0 k42 v92 g40
+  note 240 k42 v70 g40
+  note 480 k38 v112 g60
+  note 480 k42 v92 g40
+  note 720 k36 v96 g60
+  note 720 k42 v70 g40
+  note 960 k42 v92 g40
+  note 1200 k36 v104 g60
+  note 1200 k42 v70 g40
+  note 1440 k38 v112 g60
+  note 1440 k42 v92 g40
+  note 1680 k46 v84 g120
+end

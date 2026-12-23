@@ -1,0 +1,19 @@
+{
+  "name": "Factory Showcase",
+  "description": "Every Performance of the factory library, in an order to try them in.",
+  "display": {
+    "mode": "grid",
+    "columns": 4,
+    "rows": 2
+  },
+  "pages": [
+    {
+      "name": "Keys and layers",
+      "performances": ["Solo Concert Grand", "Piano + Warm Pad", "EP + Strings Layer", "Felt Piano + Choir", "FM Bell + Pad", "Harp Arpeggio + Strings", "Cathedral Organ", "Rock Organ"]
+    },
+    {
+      "name": "Splits and grooves",
+      "performances": ["Bass / EP Split", "Lead / Pad Split", "Funky Clav + Brass", "Jazz Organ Trio", "Synthwave Arp + Bass", "Full Band Split"]
+    }
+  ]
+}

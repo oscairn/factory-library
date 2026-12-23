@@ -1,0 +1,66 @@
+{
+  "name": "Full Band Split",
+  "category": "Split",
+  "description": "Drums and bass on the left, electric piano in the middle, lead at the top.",
+  "tempo": 108.0,
+  "parts": [
+    {
+      "sound": "Starter Drum Kit",
+      "keys": [0, 47],
+      "level": 0.6,
+      "arpeggio": {
+        "phrase": "backbeat"
+      },
+      "sends": {
+        "Reverb": 0.08
+      }
+    },
+    {
+      "sound": "Punchy FM Bass",
+      "keys": [0, 47],
+      "level": 0.6
+    },
+    {
+      "sound": "Classic Tine",
+      "keys": [48, 71],
+      "level": 0.7,
+      "sends": {
+        "Reverb": 0.12
+      }
+    },
+    {
+      "sound": "Saw Lead",
+      "keys": [72, 127],
+      "level": 0.5,
+      "sends": {
+        "Reverb": 0.12,
+        "Delay": 0.25
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    },
+    "Delay": {
+      "plugin": "org.oscairn.effects.delay",
+      "params": {
+        "Type": "Analog Delay",
+        "Analog Delay/Delay Time": 417,
+        "Analog Delay/Feedback": 50,
+        "Voicing": "Mellow",
+        "Analog Delay/Mix": 63
+      },
+      "role": "variation"
+    }
+  },
+  "test": [36, 55, 60, 64, 76]
+}

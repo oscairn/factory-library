@@ -1,0 +1,46 @@
+{
+  "name": "Jazz Organ Trio",
+  "category": "Split",
+  "description": "Hold a bass note: the left hand has bass and swing drums, the right the organ.",
+  "tempo": 132.0,
+  "parts": [
+    {
+      "sound": "Starter Drum Kit",
+      "keys": [0, 47],
+      "level": 0.6,
+      "arpeggio": {
+        "phrase": "swing-ride"
+      },
+      "sends": {
+        "Reverb": 0.08
+      }
+    },
+    {
+      "sound": "Punchy FM Bass",
+      "keys": [0, 47],
+      "level": 0.6
+    },
+    {
+      "sound": "Jazz 888000000",
+      "keys": [48, 127],
+      "level": 0.8,
+      "sends": {
+        "Reverb": 0.1
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [36, 60, 64, 67, 72]
+}

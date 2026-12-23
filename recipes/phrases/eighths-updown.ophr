@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+oscairn-phrase 1
+name "Eighths up and down"
+author "Oscairn"
+ppq 480
+length 1920
+meter 4 4
+
+track
+  select updown
+  octaves 2
+  note 0 p0 v100 g230
+  note 240 p0 v84 g230
+  note 480 p0 v84 g230
+  note 720 p0 v84 g230
+  note 960 p0 v100 g230
+  note 1200 p0 v84 g230
+  note 1440 p0 v84 g230
+  note 1680 p0 v84 g230
+end

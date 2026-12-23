@@ -1,0 +1,38 @@
+{
+  "name": "Warm Reed",
+  "category": "Electric Piano",
+  "description": "A reed electric piano with mono tremolo and an ensemble chorus.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Reed",
+    "Level": -2,
+    "Hardness": 0.35,
+    "Drive": 0.2,
+    "Treble": -3,
+    "Tremolo Depth": 0.4,
+    "Tremolo Rate": 5.5,
+    "Tremolo Mode": "Mono"
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Pedal Chorus",
+        "Pedal Chorus/Intensity": 45
+      }
+    },
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.35,
+        "Reverb 1/Decay Time": -0.5,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

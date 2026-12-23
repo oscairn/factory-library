@@ -1,0 +1,28 @@
+{
+  "name": "Bright Pop Piano",
+  "category": "Piano",
+  "description": "Hard hammers and a lifted top, to cut through a band.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 3,
+    "Hammer Hardness": 45,
+    "Tone": 25,
+    "Low": -2,
+    "High": 3,
+    "Unison Detune": 130
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.35,
+        "Reverb 1/Decay Time": -0.5,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

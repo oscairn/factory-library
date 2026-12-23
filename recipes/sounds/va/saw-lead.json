@@ -1,0 +1,45 @@
+{
+  "name": "Saw Lead",
+  "category": "Lead",
+  "description": "A mono lead of three detuned saws with an echo.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 1,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 40,
+    "Osc 1 Level": 440,
+    "Osc 2 Level": 400,
+    "Osc 2 Frequency (cents)": 8,
+    "Osc 3 Level": 400,
+    "Osc 3 Frequency (cents)": -8,
+    "Cutoff": 800,
+    "Resonance": 40,
+    "Filter EG Depth": 290,
+    "Filter EG Decay": 170,
+    "Amp EG Release": 120
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.35,
+        "Wet": 0.22
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0,
+        "Reverb 2/Decay Time": 0.75,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.14
+      }
+    }
+  ],
+  "test": [72]
+}

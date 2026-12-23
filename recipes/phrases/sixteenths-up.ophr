@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+oscairn-phrase 1
+name "Sixteenths up"
+author "Oscairn"
+ppq 480
+length 1920
+meter 4 4
+
+track
+  select up
+  note 0 p0 v110 g84
+  note 120 p0 v82 g84
+  note 240 p0 v92 g84
+  note 360 p0 v82 g84
+  note 480 p0 v110 g84
+  note 600 p0 v82 g84
+  note 720 p0 v92 g84
+  note 840 p0 v82 g84
+  note 960 p0 v110 g84
+  note 1080 p0 v82 g84
+  note 1200 p0 v92 g84
+  note 1320 p0 v82 g84
+  note 1440 p0 v110 g84
+  note 1560 p0 v82 g84
+  note 1680 p0 v92 g84
+  note 1800 p0 v82 g84
+end

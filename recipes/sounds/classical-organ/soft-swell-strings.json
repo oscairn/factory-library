@@ -1,0 +1,32 @@
+{
+  "name": "Soft Swell Strings",
+  "category": "Pipe Organ",
+  "description": "Viola and its celeste, half in the box.",
+  "plugin": "org.oscairn.classical-organ",
+  "model": "Oscairn",
+  "params": {
+    "Volume": 12,
+    "Principal 8'": "Off",
+    "Octave 4'": "Off",
+    "Gamba 8'": "On",
+    "Stopped Flute 8'": "Off",
+    "Stops/Swell/Flute 4'": "Off",
+    "Viola 8'": "On",
+    "Viola Celeste 8'": "On",
+    "Swell to Great": "On",
+    "Expression/Swell": 70
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.6,
+        "Reverb 2/Decay Time": 2.2,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.34
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Pluck Synth",
+  "category": "Synth",
+  "description": "A short filtered pluck for arpeggios.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "AmplitudeEGSustainLevel": 0
+  },
+  "params": {
+    "Level": 1,
+    "Osc 1 Level": 450,
+    "Osc 2 Level": 380,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Frequency (cents)": 6,
+    "Cutoff": 560,
+    "Resonance": 80,
+    "Filter EG Depth": 390,
+    "Filter EG Decay": 150,
+    "Amp EG Decay": 170,
+    "Amp EG Release": 140
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.4,
+        "Wet": 0.25
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0,
+        "Reverb 2/Decay Time": 0.75,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.16
+      }
+    }
+  ]
+}

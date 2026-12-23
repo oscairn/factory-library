@@ -1,0 +1,36 @@
+{
+  "name": "Synth Choir",
+  "category": "Choir",
+  "description": "Many synthesised voices on an open vowel.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "choir",
+  "patch": {
+    "ampeg_attack": 58,
+    "ampeg_release": 70
+  },
+  "params": {
+    "Level": 0.6
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "2"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.5,
+        "Reverb 2/Decay Time": 2,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.32
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Warm Strings",
+  "category": "Strings",
+  "description": "A slow synthesised string section.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "strings",
+  "patch": {
+    "ampeg_attack": 62,
+    "ampeg_release": 72,
+    "fil_type": 0,
+    "fil_cutoff": 620
+  },
+  "params": {
+    "Level": 0.9
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.26
+      }
+    }
+  ]
+}

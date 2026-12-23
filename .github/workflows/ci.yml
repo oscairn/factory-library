@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Cache the pinned packages and tools
+        uses: actions/cache@v4
+        with:
+          path: build/cache
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('release.json', 'tools/get-tools.sh', 'tools/build.py') }}
+      - run: tools/get-tools.sh
+      - run: python3 tools/samples.py
+      - name: Build, and play every Sound and Performance
+        run: python3 tools/build.py
+      - name: Check the release files
+        run: |
+          python3 -m pip install --quiet jsonschema==4.25.1
+          python3 tools/check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: library-${{ matrix.os }}
+          path: dist/
+          if-no-files-found: error

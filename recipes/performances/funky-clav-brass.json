@@ -1,0 +1,38 @@
+{
+  "name": "Funky Clav + Brass",
+  "category": "Split",
+  "description": "Clavinet under the left hand, brass stabs under the right.",
+  "tempo": 104.0,
+  "parts": [
+    {
+      "sound": "Funky Clavinet",
+      "keys": [0, 59],
+      "level": 0.9,
+      "sends": {
+        "Reverb": 0.06
+      }
+    },
+    {
+      "sound": "Polysynth Brass",
+      "keys": [60, 127],
+      "level": 0.7,
+      "sends": {
+        "Reverb": 0.15
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [43, 48, 52, 64, 67, 72]
+}

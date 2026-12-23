@@ -1,0 +1,27 @@
+{
+  "name": "Principal Chorus",
+  "category": "Pipe Organ",
+  "description": "Great principals from 8 foot to the mixture.",
+  "plugin": "org.oscairn.classical-organ",
+  "model": "Oscairn",
+  "params": {
+    "Volume": 7,
+    "Principal 8'": "On",
+    "Octave 4'": "On",
+    "Fifteenth 2'": "On",
+    "Mixture III": "On"
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.5,
+        "Reverb 2/Decay Time": 2,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.3
+      }
+    }
+  ]
+}
