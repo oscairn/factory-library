@@ -1,0 +1,25 @@
+{
+  "name": "Concert Grand",
+  "category": "Piano",
+  "description": "A full concert grand in a hall.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 3,
+    "Stereo Width": 110,
+    "String Resonance": 1
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0,
+        "Reverb 2/Decay Time": 1,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.16
+      }
+    }
+  ]
+}

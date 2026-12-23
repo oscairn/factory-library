@@ -1,0 +1,46 @@
+{
+  "name": "Warm Analog Pad",
+  "category": "Pad",
+  "description": "Detuned saws behind a half-closed filter.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 0.8,
+    "Osc 1 Level": 430,
+    "Osc 2 Level": 430,
+    "Osc 2 Frequency (cents)": 9,
+    "Osc 3 Level": 300,
+    "Osc 3 Wave": "Triangle",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 640,
+    "Resonance": 30,
+    "Filter EG Depth": 310,
+    "Filter EG Attack": 175,
+    "Filter EG Decay": 200,
+    "Amp EG Attack": 150,
+    "Amp EG Release": 185
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I+II",
+        "Noise": 0,
+        "Synth Chorus/Balance": 50
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.6,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.3
+      }
+    }
+  ]
+}

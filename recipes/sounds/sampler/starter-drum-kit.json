@@ -1,0 +1,25 @@
+{
+  "name": "Starter Drum Kit",
+  "category": "Drums",
+  "description": "Twelve synthesised drums on their General MIDI keys.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "drums",
+  "params": {
+    "Level": 0.9
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.2,
+        "Reverb 1/Decay Time": -1.5,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.08
+      }
+    }
+  ],
+  "test": [36, 38, 42, 49]
+}

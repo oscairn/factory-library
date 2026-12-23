@@ -1,0 +1,39 @@
+{
+  "name": "Harp Arpeggio + Strings",
+  "category": "Arpeggio",
+  "description": "A rolling harp over held strings.",
+  "tempo": 84.0,
+  "parts": [
+    {
+      "sound": "Plucked Harp",
+      "level": 0.7,
+      "arpeggio": {
+        "phrase": "eighths-updown"
+      },
+      "sends": {
+        "Reverb": 0.25
+      }
+    },
+    {
+      "sound": "Warm Strings",
+      "level": 0.5,
+      "sends": {
+        "Reverb": 0.3
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [48, 60, 64, 67, 72]
+}

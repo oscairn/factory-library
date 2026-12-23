@@ -1,0 +1,64 @@
+{
+  "name": "Synthwave Arp + Bass",
+  "category": "Arpeggio",
+  "description": "Hold a chord: a running bass on the left, a sixteenth arpeggio on the right, a pad behind.",
+  "tempo": 100.0,
+  "parts": [
+    {
+      "sound": "Punchy Analog Bass",
+      "keys": [0, 47],
+      "level": 0.65,
+      "arpeggio": {
+        "phrase": "octave-bass"
+      }
+    },
+    {
+      "sound": "Pluck Synth",
+      "keys": [48, 127],
+      "level": 0.6,
+      "arpeggio": {
+        "phrase": "sixteenths-up",
+        "params": {
+          "Octave Range": 1
+        }
+      },
+      "sends": {
+        "Reverb": 0.15,
+        "Delay": 0.25
+      }
+    },
+    {
+      "sound": "Warm Analog Pad",
+      "keys": [48, 127],
+      "level": 0.3,
+      "sends": {
+        "Reverb": 0.25
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    },
+    "Delay": {
+      "plugin": "org.oscairn.effects.delay",
+      "params": {
+        "Type": "Analog Delay",
+        "Analog Delay/Delay Time": 450,
+        "Analog Delay/Feedback": 50,
+        "Voicing": "Mellow",
+        "Analog Delay/Mix": 63
+      },
+      "role": "variation"
+    }
+  },
+  "test": [36, 57, 60, 64, 69]
+}

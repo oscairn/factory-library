@@ -1,0 +1,38 @@
+{
+  "name": "Punchy Analog Bass",
+  "category": "Bass",
+  "description": "Saw and square with a fast filter snap.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "AmplitudeEGSustainLevel": 380
+  },
+  "params": {
+    "Level": 0.8,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 0,
+    "Osc 1 Level": 470,
+    "Osc 2 Level": 420,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Frequency (cents)": -1200,
+    "Cutoff": 430,
+    "Resonance": 70,
+    "Filter EG Depth": 350,
+    "Filter EG Decay": 135,
+    "Amp EG Decay": 170,
+    "Amp EG Release": 90
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I",
+        "Noise": 0,
+        "Synth Chorus/Balance": 20
+      }
+    }
+  ],
+  "test": [36]
+}

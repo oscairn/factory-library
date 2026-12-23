@@ -1,0 +1,36 @@
+{
+  "name": "Cathedral Organ",
+  "category": "Organ",
+  "description": "Full principals with voices behind them.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "Principal Chorus",
+      "level": 0.8,
+      "sends": {
+        "Reverb": 0.25
+      }
+    },
+    {
+      "sound": "Synth Choir",
+      "level": 0.35,
+      "sends": {
+        "Reverb": 0.4
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.8,
+        "Reverb 2/Decay Time": 2.6,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [48, 60, 64, 67, 72]
+}

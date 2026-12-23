@@ -1,0 +1,13 @@
+{
+  "name": "Solo Concert Grand",
+  "category": "Piano",
+  "description": "The concert grand alone, over the whole keyboard.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "Concert Grand",
+      "level": 1.0
+    }
+  ],
+  "test": [48, 60, 64, 67, 72]
+}

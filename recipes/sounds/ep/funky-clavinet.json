@@ -1,0 +1,34 @@
+{
+  "name": "Funky Clavinet",
+  "category": "Clavinet",
+  "description": "A bright clavinet whose filter opens with your touch.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Clavinet",
+    "Level": 6,
+    "Hardness": 0.8,
+    "Velocity": 0.7,
+    "Treble": 3,
+    "Damper": 0.7
+  },
+  "effects": [
+    {
+      "name": "Touch Wah",
+      "plugin": "org.oscairn.effects.eq",
+      "params": {
+        "Type": "Touch Wah"
+      }
+    },
+    {
+      "name": "Clean Combo",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Clean Combo",
+        "Clean Combo/Volume": 5,
+        "Clean Combo/Treble": 6,
+        "Clean Combo/Output Level": 84
+      }
+    }
+  ]
+}

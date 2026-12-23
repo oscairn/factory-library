@@ -1,0 +1,37 @@
+{
+  "name": "Bell Tine",
+  "category": "Electric Piano",
+  "description": "Glassy tines in a wide, still chorus.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Tine",
+    "Level": -9,
+    "Hardness": 0.65,
+    "Bell": 0.9,
+    "Pickup Distance": 0.65,
+    "Treble": 4,
+    "Bass": -2
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "3"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0,
+        "Reverb 2/Decay Time": 0.75,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.2
+      }
+    }
+  ]
+}

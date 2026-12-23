@@ -1,0 +1,27 @@
+{
+  "name": "Plucked Harp",
+  "category": "Harp",
+  "description": "A synthesised harp that rings on.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "harp",
+  "patch": {
+    "ampeg_release": 80
+  },
+  "params": {
+    "Level": 0.7
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.5,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.24
+      }
+    }
+  ]
+}

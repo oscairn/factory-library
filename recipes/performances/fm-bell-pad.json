@@ -1,0 +1,49 @@
+{
+  "name": "FM Bell + Pad",
+  "category": "Layer",
+  "description": "Bells over an evolving pad.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "FM Tubular Bell",
+      "transpose": 12,
+      "level": 0.6,
+      "sends": {
+        "Reverb": 0.2,
+        "Delay": 0.15
+      }
+    },
+    {
+      "sound": "Evolving FM Pad",
+      "level": 0.7,
+      "sends": {
+        "Reverb": 0.25
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    },
+    "Delay": {
+      "plugin": "org.oscairn.effects.delay",
+      "params": {
+        "Type": "Analog Delay",
+        "Analog Delay/Delay Time": 375,
+        "Analog Delay/Feedback": 50,
+        "Voicing": "Mellow",
+        "Analog Delay/Mix": 63
+      },
+      "role": "variation"
+    }
+  },
+  "test": [48, 60, 64, 67, 72]
+}

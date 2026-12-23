@@ -1,0 +1,37 @@
+{
+  "name": "Classic Tine",
+  "category": "Electric Piano",
+  "description": "The tine electric piano with stereo tremolo, in a small room.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Tine",
+    "Level": 0,
+    "Hardness": 0.5,
+    "Bell": 0.45,
+    "Tremolo Depth": 0.35,
+    "Tremolo Rate": 4.5,
+    "Tremolo Mode": "Stereo"
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "1"
+      }
+    },
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.35,
+        "Reverb 1/Decay Time": -0.5,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.12
+      }
+    }
+  ]
+}

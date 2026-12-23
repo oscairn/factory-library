@@ -1,0 +1,38 @@
+{
+  "name": "Barking Tine",
+  "category": "Electric Piano",
+  "description": "Close pickups pushed into an amplifier, then a slow phaser.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Tine",
+    "Level": 3,
+    "Hardness": 0.75,
+    "Velocity": 0.75,
+    "Pickup Distance": 0.2,
+    "Drive": 0.45,
+    "Bass": 2
+  },
+  "effects": [
+    {
+      "name": "Two-Channel Combo",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Two-Channel Combo",
+        "Two-Channel Combo/Normal": 4,
+        "Brilliant": 4,
+        "Two-Channel Combo/Output Level": 90
+      }
+    },
+    {
+      "name": "Phaser",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Phaser",
+        "2304 Speed": 0.3,
+        "2306 Depth": 70,
+        "2307 Feedback": 40
+      }
+    }
+  ]
+}
