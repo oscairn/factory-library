@@ -3,7 +3,7 @@
 """Verified CC0-1.0 sample fetcher, processor and waveform builder for the Oscairn Factory Library.
 
 Downloads pinned upstream CC0-1.0 multi-samples listed in tools/sample-sources.json (verified by SHA-256) into
-build/cache/samples/, decodes and resamples them to 44.1 kHz 16-bit PCM via ffmpeg, trims silence, constructs
+build/cache/samples/, decodes and resamples them to 48 kHz 16-bit PCM via ffmpeg, trims silence, constructs
 phase-aligned equal-power crossfade loops for sustained instruments, normalizes peaks without clipping, and exposes
 INSTRUMENTS for tools/build.py.
 
@@ -30,7 +30,7 @@ MANIFEST_PATH = ROOT / "tools/sample-sources.json"
 CACHE_DIR = ROOT / "build/cache/samples"
 TOOLS_DIR = ROOT / "build/cache/bin"
 
-RATE = 44100
+RATE = 48000
 TAU = 2 * math.pi
 
 
@@ -75,10 +75,24 @@ def fetch_source_file(manifest: dict, source_key: str, rel_path: str, expected_s
     return dest, digest
 
 
-# ---- Audio decoding & DSP (16-bit 44.1 kHz) ----
+# ---- Audio decoding & DSP (16-bit 48 kHz) ----
+
+def probe_audio_info(path: Path) -> tuple[int, int]:
+    """Probes (sample_rate, channels) from WAV header or FLAC STREAMINFO."""
+    head = path.read_bytes()[:64]
+    if head[:4] == b"fLaC":
+        v = int.from_bytes(head[18:26], "big")
+        sr = (v >> 44) & 0xFFFFF
+        ch = ((v >> 41) & 0x7) + 1
+        return sr, 1 if ch == 1 else 2
+    if head[:4] == b"RIFF" and head[8:12] == b"WAVE":
+        with wave.open(str(path), "rb") as w:
+            return w.getframerate(), 1 if w.getnchannels() == 1 else 2
+    return RATE, 2
+
 
 def decode_pcm16(path: Path) -> tuple[list[float], list[float] | None]:
-    """Decodes any WAV or FLAC file to 44.1 kHz float channels in [-1, 1] using ffmpeg."""
+    """Decodes any WAV or FLAC file to 48 kHz float channels in [-1, 1] using ffmpeg."""
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         for cand in ("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"):
@@ -87,16 +101,7 @@ def decode_pcm16(path: Path) -> tuple[list[float], list[float] | None]:
                 break
     if not ffmpeg:
         raise SystemExit("ffmpeg is required to decode and resample upstream CC0 samples")
-    # Probe channel count quickly via WAV header or FLAC STREAMINFO so mono stays mono and stereo stays stereo.
-    head = path.read_bytes()[:64]
-    channels = 2
-    if head[:4] == b"fLaC":
-        v = int.from_bytes(head[18:26], "big")
-        channels = ((v >> 41) & 0x7) + 1
-    elif head[:4] == b"RIFF" and head[8:12] == b"WAVE":
-        with wave.open(str(path), "rb") as w:
-            channels = w.getnchannels()
-    channels = 1 if channels == 1 else 2
+    _, channels = probe_audio_info(path)
     proc = subprocess.run(
         [ffmpeg, "-v", "error", "-i", str(path), "-ar", str(RATE), "-ac", str(channels), "-f", "s16le", "-"],
         capture_output=True,
@@ -381,7 +386,10 @@ def build_instrument(name: str, manifest: dict | None = None, allow_unpinned: bo
         credit = manifest["sources"][z["source"]]["credit"]
 
         if mode == "sfz_loop":
-            ls, le = z["loop_start"], z["loop_end"]
+            orig_sr, _ = probe_audio_info(path)
+            scale = RATE / orig_sr if orig_sr else 1.0
+            ls = round(z["loop_start"] * scale)
+            le = min(len(left), round(z["loop_end"] * scale))
             # Truncate cleanly just past loop_end to save space
             keep = min(len(left), le + 64)
             left = left[:keep]

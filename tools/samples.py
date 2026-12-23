@@ -7,7 +7,7 @@ import cmath
 import math
 import random
 
-RATE = 44100
+RATE = 48000
 TAU = 2 * math.pi
 
 
