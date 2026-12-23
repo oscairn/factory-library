@@ -1,0 +1,45 @@
+{
+  "name": "Strings & Harp Ensemble",
+  "category": "Layer",
+  "description": "Intimate wide-stereo Chamber Strings paired with concert Plucked Harp.",
+  "tempo": 96.0,
+  "parts": [
+    {
+      "sound": "Chamber Strings",
+      "level": 0.62,
+      "pan": -0.2,
+      "sends": {
+        "Reverb": 0.26
+      }
+    },
+    {
+      "sound": "Plucked Harp",
+      "level": 0.68,
+      "pan": 0.22,
+      "sends": {
+        "Reverb": 0.24
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.55,
+        "Reverb 2/Decay Time": 2.2,
+        "Reverb 2/HF Damping": 0.28,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    48,
+    55,
+    60,
+    64,
+    67,
+    72
+  ]
+}

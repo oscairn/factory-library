@@ -46,6 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: ${{ !(matrix.os == 'macos-15' && contains(needs.choose-macos-runner.outputs.runner, 'self-hosted')) }}
         with:
           python-version: '3.13'
       - name: Cache the pinned packages, tools and CC0 samples
@@ -53,12 +54,13 @@ jobs:
         with:
           path: build/cache
           key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('release.json', 'tools/get-tools.sh', 'tools/build.py', 'tools/sample-sources.json', 'tools/sample_catalog.py') }}
-      - name: Ensure ffmpeg is available
+      - name: Ensure ffmpeg and python3 are available
         run: |
           if [ -d /opt/homebrew/bin ]; then
             echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
             export PATH="/opt/homebrew/bin:$PATH"
           fi
+          python3 --version
           if ! command -v ffmpeg >/dev/null 2>&1; then
             if [ "${{ runner.os }}" = "Linux" ]; then
               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -72,8 +74,13 @@ jobs:
         run: python3 tools/build.py
       - name: Check the release files
         run: |
-          python3 -m pip install --quiet jsonschema==4.25.1
-          python3 tools/check.py
+          if python3 -c "import jsonschema" 2>/dev/null; then
+            python3 tools/check.py
+          else
+            python3 -m venv build/check-venv
+            build/check-venv/bin/pip install --quiet jsonschema==4.25.1
+            build/check-venv/bin/python tools/check.py
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: library-${{ matrix.os }}

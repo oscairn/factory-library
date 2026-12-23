@@ -1,0 +1,51 @@
+{
+  "name": "Glass Sweep Pad",
+  "category": "Pad",
+  "description": "Airy resonant filter-sweep pad with shimmering high harmonics and lush reverb.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 290
+  },
+  "params": {
+    "Level": 0.76,
+    "Osc 1 Level": 410,
+    "Osc 1 Wave": "Square",
+    "Osc 1 Pulse Width": 72,
+    "Osc 1 Pulse Width LFO Depth": 158,
+    "Osc 2 Level": 360,
+    "Osc 2 Wave": "Triangle",
+    "Osc 2 Frequency (cents)": 1200,
+    "Osc 3 Level": 350,
+    "Osc 3 Wave": "Saw",
+    "Osc 3 Frequency (cents)": -7,
+    "Cutoff": 500,
+    "Resonance": 68,
+    "Filter EG Depth": 360,
+    "Filter EG Attack": 185,
+    "Filter EG Decay": 215,
+    "Amp EG Attack": 145,
+    "Amp EG Release": 200
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "3"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.72,
+        "Reverb 2/Decay Time": 3.0,
+        "Reverb 2/HF Damping": 0.25,
+        "Reverb 2/Mix": 0.38
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Wide Cinema Strings Layer",
+  "category": "Layer",
+  "description": "Wide Cinematic Strings paired with stereo-spread Warm Synth Strings for a huge film-score soundstage.",
+  "tempo": 100.0,
+  "parts": [
+    {
+      "sound": "Wide Cinematic Strings",
+      "level": 0.65,
+      "pan": -0.18,
+      "sends": {
+        "Reverb": 0.28
+      }
+    },
+    {
+      "sound": "Warm Synth Strings",
+      "level": 0.55,
+      "pan": 0.18,
+      "sends": {
+        "Reverb": 0.28
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.75,
+        "Reverb 2/Decay Time": 3.0,
+        "Reverb 2/HF Damping": 0.25,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    48,
+    55,
+    60,
+    64,
+    67,
+    72
+  ]
+}

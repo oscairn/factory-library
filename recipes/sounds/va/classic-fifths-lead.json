@@ -1,0 +1,56 @@
+{
+  "name": "Classic Fifths Lead",
+  "category": "Lead",
+  "description": "Iconic prog-rock and synthwave parallel-fifths analog lead with sub-octave weight.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 280,
+    "AmplitudeEGSustainLevel": 480
+  },
+  "params": {
+    "Level": 0.82,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 36,
+    "Osc 1 Level": 460,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 380,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 700,
+    "Osc 3 Level": 300,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 680,
+    "Resonance": 44,
+    "Filter 1 Saturator Drive": 18,
+    "Filter EG Depth": 325,
+    "Filter EG Attack": 10,
+    "Filter EG Decay": 155,
+    "Amp EG Attack": 6,
+    "Amp EG Release": 125
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I",
+        "Noise": 0,
+        "Synth Chorus/Balance": 35
+      }
+    },
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.34,
+        "Wet": 0.22
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}
