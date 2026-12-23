@@ -1,12 +1,12 @@
 {
-  "name": "Starter Drum Kit",
+  "name": "Acoustic Drum Kit",
   "category": "Drums",
-  "description": "Twelve synthesised drums on their General MIDI keys.",
+  "description": "Velocity-layered acoustic drum kit mapped to General MIDI keys.",
   "plugin": "org.oscairn.sampler",
   "model": "Oscairn",
-  "instrument": "drums",
+  "instrument": "drums_acoustic",
   "params": {
-    "Level": 0.9
+    "Level": 0.85
   },
   "effects": [
     {
@@ -14,10 +14,10 @@
       "plugin": "org.oscairn.effects.reverb",
       "params": {
         "Type": "Room",
-        "Reverb 1/Size": 0.2,
-        "Reverb 1/Decay Time": -1.5,
+        "Reverb 1/Size": 0.25,
+        "Reverb 1/Decay Time": -1.2,
         "Reverb 1/HF Damping": 0.4,
-        "Reverb 1/Mix": 0.08
+        "Reverb 1/Mix": 0.1
       }
     }
   ],

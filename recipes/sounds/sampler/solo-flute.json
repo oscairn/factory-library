@@ -1,0 +1,29 @@
+{
+  "name": "Solo Flute",
+  "category": "Woodwind",
+  "description": "Expressive multi-sampled concert flute with natural breath and hall ambience.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "flute",
+  "patch": {
+    "ampeg_attack": 18,
+    "ampeg_release": 54
+  },
+  "params": {
+    "Level": 0.82
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.35,
+        "Reverb 2/Decay Time": 1.6,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.24
+      }
+    }
+  ],
+  "test": [60, 64, 67, 72]
+}

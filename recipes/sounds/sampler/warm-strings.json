@@ -1,7 +1,7 @@
 {
   "name": "Warm Strings",
   "category": "Strings",
-  "description": "A slow synthesised string section.",
+  "description": "Warm multi-sampled orchestral string section with bowed sustain.",
   "plugin": "org.oscairn.sampler",
   "model": "Oscairn",
   "instrument": "strings",

@@ -1,0 +1,38 @@
+{
+  "name": "Clean Electric Guitar",
+  "category": "Guitar",
+  "description": "Sparkling clean electric guitar with lush stereo chorus and hall ambience.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "guitar_clean",
+  "patch": {
+    "ampeg_release": 62
+  },
+  "params": {
+    "Level": 0.78
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I",
+        "Noise": 0,
+        "Synth Chorus/Balance": 40
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.5,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.2
+      }
+    }
+  ],
+  "test": [48, 55, 60, 64]
+}

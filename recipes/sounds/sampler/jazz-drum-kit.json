@@ -1,0 +1,25 @@
+{
+  "name": "Jazz Drum Kit",
+  "category": "Drums",
+  "description": "Warm, dynamic velocity-layered jazz drum kit with crisp ride and snare.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "drums_jazz",
+  "params": {
+    "Level": 0.85
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.3,
+        "Reverb 1/Decay Time": -1.0,
+        "Reverb 1/HF Damping": 0.35,
+        "Reverb 1/Mix": 0.12
+      }
+    }
+  ],
+  "test": [36, 38, 42, 51]
+}

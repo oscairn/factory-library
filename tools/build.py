@@ -29,7 +29,7 @@ import zipfile
 from pathlib import Path
 
 import clap_host as host
-import samples
+import sample_catalog as samples
 
 ROOT = Path(__file__).resolve().parent.parent
 RELEASE = json.loads((ROOT / "release.json").read_text())
@@ -144,14 +144,21 @@ def make_waveform(zones, work):
         wav, osp = work / "zone.wav", work / "zone.osp"
         osp.unlink(missing_ok=True)
         with wave.open(str(wav), "wb") as w:
-            data = samples.pcm(zone)
-            w.setparams((2 if zone["right"] else 1, 2, samples.RATE, 0, "NONE", ""))
-            w.writeframes(struct.pack(f"<{len(data)}h", *data))
-        sample = samplepack("pack", "-o", osp, "--credit", CREDIT, wav).split()[0]
-        shutil.copyfile(osp, TREE / SAMPLE / f"{sample}.osp")
-        end = len(zone["left"]) if zone["loop"] else 0
+            w.setparams((2 if zone["right"] is not None else 1, 2, samples.RATE, 0, "NONE", ""))
+            w.writeframes(samples.pcm16_interleaved(zone))
+        credit = zone.get("credit", CREDIT)
+        sample = samplepack("pack", "-o", osp, "--credit", credit, wav).split()[0]
+        dst = TREE / SAMPLE / f"{sample}.osp"
+        if not dst.exists():
+            shutil.copyfile(osp, dst)
+        loop = bool(zone.get("loop"))
+        loop_start = zone.get("loop_start", 0) if loop else 0
+        loop_end = (zone.get("loop_end") or len(zone["left"])) if loop else 0
         # keys, velocities, root, transpose, loop, 0; then after the sample: 0, tune, level, pan, 0, start, end, loop start and end
-        bank = (zone["low"], zone["high"], 1, 127, zone["root"], 0, int(zone["loop"]), 0), (0, 0, 0, 0, 0, 0, 0, 0, end)
+        bank = (
+            (zone["low"], zone["high"], zone.get("vel_lo", 1), zone.get("vel_hi", 127), zone["root"], zone.get("transpose", 0), int(loop), 0),
+            (0, 0, 0, 0, 0, 0, 0, loop_start, loop_end),
+        )
         banks.append((bank, bytes.fromhex(sample)))
     banks.sort(key=lambda b: struct.pack("<5BbBB", *b[0][0]) + b[1])
     for _, sample in banks:
@@ -169,19 +176,30 @@ def make_waveform(zones, work):
     return waveform
 
 
+_SAMPLER_CACHE = {}
+
+
 def sampler_sound(instrument, patch, work):
     """The Sampler's text form of a sound on one of samples.INSTRUMENTS."""
-    zones = samples.INSTRUMENTS[instrument]()
-    lines, elements = [], []
-    if instrument == "drums":  # a waveform and an element a key
-        lines.append("part drum_kit=1")
-        for i, zone in enumerate(zones, 1):
-            lines.append(f"waveform {make_waveform([{**zone, 'low': 0, 'high': 127}], work)}")
-            cut = f" alternate_group={zone['group']}" if zone["group"] else ""
-            elements.append(f"element waveform={i} key_lo={zone['low']} key_hi={zone['high']}{cut}")
-    else:
-        lines.append(f"waveform {make_waveform(zones, work)}")
-        elements.append("element waveform=1")
+    if instrument not in _SAMPLER_CACHE:
+        zones = samples.INSTRUMENTS[instrument]()
+        lines, elements = [], []
+        if samples.is_drum_instrument(instrument):  # a waveform (with any velocity layers) and an element per MIDI key
+            lines.append("part drum_kit=1")
+            by_key = {}
+            for zone in zones:
+                by_key.setdefault(zone["low"], []).append(zone)
+            for i, (key, key_zones) in enumerate(by_key.items(), 1):
+                wf = make_waveform([{**z, "low": 0, "high": 127} for z in key_zones], work)
+                lines.append(f"waveform {wf}")
+                group = next((z.get("group", 0) for z in key_zones if z.get("group")), 0)
+                cut = f" alternate_group={group}" if group else ""
+                elements.append(f"element waveform={i} key_lo={key} key_hi={key}{cut}")
+        else:
+            lines.append(f"waveform {make_waveform(zones, work)}")
+            elements.append("element waveform=1")
+        _SAMPLER_CACHE[instrument] = (lines, elements)
+    lines, elements = _SAMPLER_CACHE[instrument]
     values = "".join(f" {k}={v}" for k, v in patch.items())
     return "\n".join(["oscairn-sampler-sound/1", *lines, *(e + values for e in elements)]) + "\n"
 
@@ -425,12 +443,18 @@ def mod_effect_control(nodes):
     return None
 
 
+def is_drum_recipe(recipe):
+    return recipe.get("category") in ("Drums", "Percussion") or (
+        "instrument" in recipe and samples.is_drum_instrument(recipe["instrument"])
+    )
+
+
 def sound_receive(recipe):
     if "receive" in recipe:
         return dict(recipe["receive"])
     if recipe["plugin"] == "org.oscairn.classical-organ":
         return {"pitchBend": "none"}
-    if recipe.get("category") in ("Drums", "Percussion") or recipe.get("instrument") == "drums":
+    if is_drum_recipe(recipe):
         return {"pitchBend": "none"}
     return {}
 
@@ -438,8 +462,8 @@ def sound_receive(recipe):
 def sound_brightness_target(sound, node_keys):
     """Primary tone/brightness target for multi-part Performance Brightness macro, or None (e.g. drums)."""
     inst = sound.nodes[0]
-    p, cat = inst.plugin, sound.recipe.get("category", "")
-    if cat in ("Drums", "Percussion") or sound.recipe.get("instrument") == "drums":
+    p = inst.plugin
+    if is_drum_recipe(sound.recipe):
         return None
     if p == "org.oscairn.piano":
         return param_target(node_keys[0], inst, "Tone/Tone", relative=True, start=0.25, end=0.75)[0]
@@ -588,8 +612,7 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
             wheel_spec = ("Mod Wheel", True, [(0, "Common/lfo_pitch_depth", 0.5, 0.85)])
 
     elif p == "org.oscairn.sampler":
-        is_drums = cat in ("Drums", "Percussion") or sound.recipe.get("instrument") == "drums"
-        if is_drums:
+        if is_drum_recipe(sound.recipe):
             knob_specs = [
                 ("Tone", 0, "Part Cutoff"),
                 ("Decay", 0, "Part AEG Decay"),
@@ -604,11 +627,24 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
                 ("Attack", 0, "Part AEG Attack"),
                 ("Release", 0, "Part AEG Release"),
             ]
+            if amp_node:
+                amp_t = amp_node.recipe.get("params", {}).get("Type", "")
+                amp_param = {
+                    "Clean Combo": "Clean Combo/Volume",
+                    "Two-Channel Combo": "Two-Channel Combo/Normal",
+                    "Lead Stack": "Lead Stack/Preamp",
+                    "High-Gain Head": "High-Gain Head/Gain",
+                }.get(amp_t)
+                if amp_param:
+                    knob_specs.append(("Amp Drive", amp_idx, amp_param))
             if mod_fx:
                 knob_specs.append(mod_fx)
             if rev_node:
                 knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
-            wheel_spec = ("Mod Wheel", True, [(0, "Element LFO Pitch Depth", 0.5, 0.65)])
+            if cat == "Bass":
+                wheel_spec = ("Mod Wheel", True, [(0, "Part Cutoff", 0.5, 0.80)])
+            else:
+                wheel_spec = ("Mod Wheel", True, [(0, "Element LFO Pitch Depth", 0.5, 0.65)])
 
     controls, assignments = [], []
     cid = start_id

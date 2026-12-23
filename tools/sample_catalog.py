@@ -81,6 +81,11 @@ def decode_pcm16(path: Path) -> tuple[list[float], list[float] | None]:
     """Decodes any WAV or FLAC file to 44.1 kHz float channels in [-1, 1] using ffmpeg."""
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
+        for cand in ("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"):
+            if Path(cand).is_file():
+                ffmpeg = cand
+                break
+    if not ffmpeg:
         raise SystemExit("ffmpeg is required to decode and resample upstream CC0 samples")
     # Probe channel count quickly via WAV header or FLAC STREAMINFO so mono stays mono and stereo stays stereo.
     head = path.read_bytes()[:64]
