@@ -1,0 +1,5 @@
+/build/
+/dist/
+/*.olib
+__pycache__/
+.DS_Store
