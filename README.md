@@ -15,7 +15,7 @@ Oscairn plugins.
 - **Self-contained**: every plugin uses a model it has built in, and the build refuses a state naming a maker's model.
 
 ## Building
-Needs Python 3.11 or later, git and a Rust toolchain, on macOS or Linux.
+Needs Python 3 (CI uses 3.13), git and a Rust toolchain, on macOS or Linux.
 
 ```sh
 tools/get-tools.sh       # builds oscairn-sign and samplepack at the pinned commits, once
