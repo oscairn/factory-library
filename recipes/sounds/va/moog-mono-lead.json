@@ -1,0 +1,57 @@
+{
+  "name": "Moog Mono Lead",
+  "category": "Lead",
+  "description": "Fat three-oscillator 24 dB ladder mono lead with smooth portamento glide.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 260,
+    "AmplitudeEGSustainLevel": 480
+  },
+  "params": {
+    "Level": 0.85,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 48,
+    "Osc 1 Level": 460,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 420,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 7,
+    "Osc 3 Level": 360,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 560,
+    "Resonance": 68,
+    "Filter 1 Saturator Drive": 28,
+    "Filter EG Depth": 360,
+    "Filter EG Attack": 8,
+    "Filter EG Decay": 150,
+    "Amp EG Attack": 4,
+    "Amp EG Release": 115
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.35,
+        "Wet": 0.2
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.1,
+        "Reverb 2/Decay Time": 1.1,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.16
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}

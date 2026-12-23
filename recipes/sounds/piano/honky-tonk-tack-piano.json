@@ -1,0 +1,31 @@
+{
+  "name": "Honky-Tonk Tack Piano",
+  "category": "Piano",
+  "description": "Detuned unison strings with bright, percussive tack hammers.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 2,
+    "Hammer Hardness": 85,
+    "Strike Point": 145,
+    "Unison Detune": 340,
+    "Tone": 45,
+    "Low": -3,
+    "High": 5,
+    "String Decay": 75,
+    "Stereo Width": 70
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.25,
+        "Reverb 1/Decay Time": -1.0,
+        "Reverb 1/HF Damping": 0.3,
+        "Reverb 1/Mix": 0.1
+      }
+    }
+  ]
+}

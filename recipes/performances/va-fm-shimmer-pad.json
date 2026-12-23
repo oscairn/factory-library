@@ -1,0 +1,42 @@
+{
+  "name": "VA + FM Shimmer Pad",
+  "category": "Layer",
+  "description": "Warm analog pad fused with an evolving crystalline FM pad.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "Warm Analog Pad",
+      "level": 0.65,
+      "sends": {
+        "Reverb": 0.25
+      }
+    },
+    {
+      "sound": "Evolving FM Pad",
+      "level": 0.65,
+      "sends": {
+        "Reverb": 0.3
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.4,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    48,
+    60,
+    64,
+    67,
+    72
+  ]
+}

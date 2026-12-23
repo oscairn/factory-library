@@ -1,0 +1,50 @@
+{
+  "name": "Dark Ambient Pad",
+  "category": "Pad",
+  "description": "Deep, moody 24 dB low-pass pad floating in a vast ambient cavern.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 180
+  },
+  "params": {
+    "Level": 1.0,
+    "Osc 1 Level": 420,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 400,
+    "Osc 2 Wave": "Triangle",
+    "Osc 2 Frequency (cents)": -1200,
+    "Osc 3 Level": 360,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": 7,
+    "Osc 3 Pulse Width": 100,
+    "Cutoff": 470,
+    "Resonance": 45,
+    "Filter EG Depth": 330,
+    "Filter EG Attack": 210,
+    "Filter EG Decay": 225,
+    "Amp EG Attack": 140,
+    "Amp EG Release": 215
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "2"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.8,
+        "Reverb 2/Decay Time": 3.6,
+        "Reverb 2/HF Damping": 0.4,
+        "Reverb 2/Mix": 0.38
+      }
+    }
+  ]
+}

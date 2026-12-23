@@ -1,0 +1,37 @@
+{
+  "name": "Plucked Electro-Reed",
+  "category": "Electric Piano",
+  "description": "Pianet-style plucked electro-reed with bell-like attack and tight decay.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Reed",
+    "Level": 0,
+    "Hardness": 0.7,
+    "Bell": 0.75,
+    "Decay": 0.4,
+    "Damper": 0.35,
+    "Treble": 2
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "1"
+      }
+    },
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.3,
+        "Reverb 1/Decay Time": -0.4,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Warm Synth Strings",
+  "category": "Strings",
+  "description": "Silky, understated analog synth strings that sit cleanly behind vocals or keys.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 0.68,
+    "Osc 1 Level": 420,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 400,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": -7,
+    "Osc 3 Level": 280,
+    "Osc 3 Wave": "Triangle",
+    "Osc 3 Frequency (cents)": 1200,
+    "Cutoff": 560,
+    "Resonance": 15,
+    "Filter EG Depth": 295,
+    "Filter EG Attack": 155,
+    "Amp EG Attack": 145,
+    "Amp EG Release": 180
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I",
+        "Noise": 0,
+        "Synth Chorus/Balance": 45
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.7,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.24
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "VA + FM Poly Keys",
+  "category": "Layer",
+  "description": "Analog synth pluck layered with glassy crystal FM electric piano.",
+  "tempo": 120.0,
+  "parts": [
+    {
+      "sound": "Pluck Synth",
+      "level": 0.65,
+      "sends": {
+        "Reverb": 0.16,
+        "Delay": 0.2
+      }
+    },
+    {
+      "sound": "Crystal FM EP",
+      "level": 0.7,
+      "sends": {
+        "Reverb": 0.18,
+        "Delay": 0.12
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.4,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    },
+    "Delay": {
+      "plugin": "org.oscairn.effects.delay",
+      "params": {
+        "Type": "Analog Delay",
+        "Analog Delay/Delay Time": 375,
+        "Analog Delay/Feedback": 48,
+        "Voicing": "Mellow",
+        "Analog Delay/Mix": 63
+      },
+      "role": "variation"
+    }
+  },
+  "test": [
+    48,
+    60,
+    64,
+    67,
+    72
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Soft Ballad Reed",
+  "category": "Electric Piano",
+  "description": "Gentle, mellow reed piano wrapped in dimension chorus and warm hall.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Reed",
+    "Level": 1,
+    "Hardness": 0.3,
+    "Bell": 0.25,
+    "Treble": -3,
+    "Bass": 2,
+    "Tremolo Depth": 0.2,
+    "Tremolo Rate": 3.8,
+    "Tremolo Mode": "Stereo"
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "1"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.25,
+        "Reverb 2/Decay Time": 1.5,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.22
+      }
+    }
+  ]
+}

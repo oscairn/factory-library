@@ -1,0 +1,54 @@
+{
+  "name": "Square Hollow Lead",
+  "category": "Lead",
+  "description": "Woody, hollow square-wave mono lead with gentle pulse-width motion.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 0.85,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 34,
+    "Osc 1 Level": 460,
+    "Osc 1 Wave": "Square",
+    "Osc 1 Pulse Width": 110,
+    "Osc 1 Pulse Width LFO Depth": 155,
+    "Osc 2 Level": 360,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Frequency (cents)": 6,
+    "Osc 2 Pulse Width": 145,
+    "Osc 3 Level": 240,
+    "Osc 3 Wave": "Triangle",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 660,
+    "Resonance": 35,
+    "Filter EG Depth": 300,
+    "Filter EG Decay": 160,
+    "Amp EG Attack": 10,
+    "Amp EG Release": 130
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.5,
+        "Feedback": 0.32,
+        "Wet": 0.22
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.1,
+        "Reverb 2/Decay Time": 1.0,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.18
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}

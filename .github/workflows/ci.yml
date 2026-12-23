@@ -10,12 +10,38 @@ permissions:
   contents: read
 
 jobs:
+  choose-macos-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    outputs:
+      runner: ${{ steps.pick.outputs.runner }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ secrets.ORG_RUNNERS_READ_TOKEN }}
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork }}
+        run: |
+          if [ "$IS_FORK" != "true" ] && [ -n "$GH_TOKEN" ]; then
+            online=$(curl -sf --max-time 10 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/orgs/oscairn/actions/runners?per_page=100" \
+              | jq '[.runners[] | select(.status == "online" and (.labels | map(.name) | index("oscairn-mini")))] | length' 2>/dev/null || echo 0)
+            if [ "${online:-0}" -gt 0 ]; then
+              echo 'runner=["self-hosted","macOS","ARM64","oscairn-mini"]' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'runner=["macos-15"]' >> "$GITHUB_OUTPUT"
+
   library:
+    needs: choose-macos-runner
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-15' && fromJSON(needs.choose-macos-runner.outputs.runner) || matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

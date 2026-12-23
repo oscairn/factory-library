@@ -1,0 +1,51 @@
+{
+  "name": "Ensemble String Machine",
+  "category": "Strings",
+  "description": "Classic 70s string-machine shimmer with lush ensemble chorus.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "Filter1FilterType": 3
+  },
+  "params": {
+    "Level": 0.62,
+    "Osc 1 Level": 430,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 400,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 1200,
+    "Osc 3 Level": 350,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": 8,
+    "Osc 3 Pulse Width": 165,
+    "Cutoff": 740,
+    "Resonance": 15,
+    "Filter EG Depth": 280,
+    "Filter EG Attack": 135,
+    "Amp EG Attack": 130,
+    "Amp EG Release": 175
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I+II",
+        "Noise": 0,
+        "Synth Chorus/Balance": 65
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.25
+      }
+    }
+  ]
+}

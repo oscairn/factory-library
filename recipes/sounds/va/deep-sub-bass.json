@@ -1,0 +1,30 @@
+{
+  "name": "Deep Sub Bass",
+  "category": "Bass",
+  "description": "Chest-thumping sine and triangle mono sub bass with warm 24 dB low-pass weight.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 1.0,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 18,
+    "Osc 1 Level": 480,
+    "Osc 1 Wave": "Sine",
+    "Osc 2 Level": 420,
+    "Osc 2 Wave": "Triangle",
+    "Osc 2 Frequency (cents)": -1200,
+    "Osc 3 Level": 220,
+    "Osc 3 Wave": "Saw",
+    "Cutoff": 430,
+    "Resonance": 15,
+    "Filter 1 Saturator Drive": 28,
+    "Filter EG Depth": 280,
+    "Filter EG Decay": 110,
+    "Amp EG Attack": 2,
+    "Amp EG Release": 100
+  },
+  "effects": [],
+  "test": [
+    36
+  ]
+}
