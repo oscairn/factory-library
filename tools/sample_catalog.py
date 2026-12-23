@@ -20,6 +20,8 @@ import random
 import shutil
 import struct
 import subprocess
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import wave
@@ -62,8 +64,22 @@ def fetch_source_file(manifest: dict, source_key: str, rel_path: str, expected_s
             return dest, digest
     url = source_url(src, rel_path)
     req = urllib.request.Request(url, headers={"User-Agent": "oscairn-factory-library"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = resp.read()
+    data = None
+    for attempt in range(7):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = resp.read()
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 6:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            delay = min(60.0, float(retry_after)) if retry_after and retry_after.isdigit() else min(60.0, 2.0 * (2 ** attempt))
+            time.sleep(delay)
+        except urllib.error.URLError:
+            if attempt == 6:
+                raise
+            time.sleep(min(30.0, 2.0 * (2 ** attempt)))
     digest = sha256_bytes(data)
     if expected_sha256:
         if digest != expected_sha256:
