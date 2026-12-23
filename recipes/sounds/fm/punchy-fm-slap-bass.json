@@ -1,0 +1,73 @@
+{
+  "name": "Punchy FM Slap Bass",
+  "category": "Bass",
+  "description": "Snappy, metallic FM slap bass with bright thumb-pop transient.",
+  "plugin": "org.oscairn.fm",
+  "model": "Oscairn",
+  "params": {
+    "algorithm": 67,
+    "feedback": 7,
+    "op7.level": 0,
+    "op7.coarse": 1,
+    "op8.level": 0,
+    "op8.coarse": 1,
+    "op1.level": 94,
+    "op1.coarse": 3,
+    "op1.level_velocity": 5,
+    "op1.eg_level_attack": 99,
+    "op1.eg_level_decay1": 35,
+    "op1.eg_level_decay2": 0,
+    "op1.eg_time_attack": 0,
+    "op1.eg_time_decay1": 28,
+    "op1.eg_time_decay2": 48,
+    "op1.eg_time_release": 28,
+    "op2.level": 90,
+    "op2.coarse": 1,
+    "op2.eg_level_attack": 99,
+    "op2.eg_level_decay1": 85,
+    "op2.eg_level_decay2": 50,
+    "op2.eg_time_attack": 0,
+    "op2.eg_time_decay1": 45,
+    "op2.eg_time_decay2": 68,
+    "op2.eg_time_release": 30,
+    "op3.level": 88,
+    "op3.coarse": 7,
+    "op3.level_velocity": 5,
+    "op3.eg_level_attack": 99,
+    "op3.eg_level_decay1": 15,
+    "op3.eg_level_decay2": 0,
+    "op3.eg_time_attack": 0,
+    "op3.eg_time_decay1": 18,
+    "op3.eg_time_decay2": 32,
+    "op3.eg_time_release": 20,
+    "op4.level": 82,
+    "op4.coarse": 1,
+    "op4.eg_level_attack": 99,
+    "op4.eg_level_decay1": 80,
+    "op4.eg_level_decay2": 40,
+    "op4.eg_time_attack": 0,
+    "op4.eg_time_decay1": 42,
+    "op4.eg_time_decay2": 62,
+    "op4.eg_time_release": 28,
+    "op5.level": 0,
+    "op5.coarse": 1,
+    "op6.level": 0,
+    "op6.coarse": 1
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.25,
+        "Reverb 1/Decay Time": -1.0,
+        "Reverb 1/HF Damping": 0.35,
+        "Reverb 1/Mix": 0.08
+      }
+    }
+  ],
+  "test": [
+    36
+  ]
+}

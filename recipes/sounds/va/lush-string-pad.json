@@ -1,0 +1,46 @@
+{
+  "name": "Lush String Pad",
+  "category": "Pad",
+  "description": "Wide, slow-blooming analog string pad with dimension chorus and deep hall.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 0.65,
+    "Osc 1 Level": 420,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 420,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 11,
+    "Osc 3 Level": 340,
+    "Osc 3 Wave": "Saw",
+    "Osc 3 Frequency (cents)": -11,
+    "Cutoff": 600,
+    "Resonance": 22,
+    "Filter EG Depth": 315,
+    "Filter EG Attack": 195,
+    "Filter EG Decay": 210,
+    "Amp EG Attack": 175,
+    "Amp EG Release": 200
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "3"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.55,
+        "Reverb 2/Decay Time": 2.5,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.32
+      }
+    }
+  ]
+}

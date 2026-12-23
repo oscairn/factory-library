@@ -1,0 +1,28 @@
+{
+  "name": "Funky Dry Clavinet",
+  "category": "Clavinet",
+  "description": "Crisp, percussive dry clavinet through a clean combo amp.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Clavinet",
+    "Level": -1,
+    "Hardness": 0.85,
+    "Velocity": 0.7,
+    "Treble": 4,
+    "Damper": 0.4,
+    "Drive": 0.2
+  },
+  "effects": [
+    {
+      "name": "Clean Combo",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Clean Combo",
+        "Clean Combo/Volume": 5,
+        "Clean Combo/Treble": 6,
+        "Clean Combo/Output Level": 74
+      }
+    }
+  ]
+}

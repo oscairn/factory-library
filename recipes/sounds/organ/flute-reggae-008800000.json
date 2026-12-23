@@ -1,0 +1,44 @@
+{
+  "name": "Flute Reggae 008800000",
+  "category": "Organ",
+  "description": "Clean 8' and 4' reggae bubble organ on a stopped rotary cabinet.",
+  "plugin": "org.oscairn.organ",
+  "model": "Oscairn",
+  "params": {
+    "Drawbar 16'": 0,
+    "Drawbar 5 1/3'": 0,
+    "Drawbar 8'": 8,
+    "Drawbar 4'": 8,
+    "Drawbar 2 2/3'": 0,
+    "Drawbar 2'": 0,
+    "Drawbar 1 3/5'": 0,
+    "Drawbar 1 1/3'": 0,
+    "Drawbar 1'": 0,
+    "Volume": 1,
+    "Key Click": 3,
+    "Vibrato/Chorus": "Off"
+  },
+  "effects": [
+    {
+      "name": "Rotary",
+      "plugin": "org.oscairn.rotary",
+      "params": {
+        "Speed/Speed": "Slow",
+        "Drive/Drive": 0.0,
+        "Output/Output": 9,
+        "Speed/Stop": "On"
+      }
+    },
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.55,
+        "Reverb 1/Decay Time": 0.4,
+        "Reverb 1/HF Damping": 0.35,
+        "Reverb 1/Mix": 0.22
+      }
+    }
+  ]
+}

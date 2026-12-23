@@ -1,0 +1,38 @@
+{
+  "name": "Electric Grand",
+  "category": "Electric Piano",
+  "description": "Resonant CP-style electro-acoustic grand with crisp attack and stereo chorus.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Tine",
+    "Level": -2,
+    "Hardness": 0.85,
+    "Bell": 0.2,
+    "Decay": 0.8,
+    "Pickup Distance": 0.75,
+    "Treble": 3,
+    "Bass": -1
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "2"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.15,
+        "Reverb 2/Decay Time": 1.2,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.18
+      }
+    }
+  ]
+}

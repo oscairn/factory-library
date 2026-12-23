@@ -1,0 +1,31 @@
+{
+  "name": "Upright Parlor Piano",
+  "category": "Piano",
+  "description": "An intimate parlor upright with warm wood resonance and narrower stereo image.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 3,
+    "Hammer Hardness": -20,
+    "Strike Point": 80,
+    "Unison Detune": 165,
+    "Tone": -18,
+    "Low": 2,
+    "High": -2.5,
+    "Stereo Width": 55,
+    "Damper Noise": 2
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.28,
+        "Reverb 1/Decay Time": -0.6,
+        "Reverb 1/HF Damping": 0.45,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

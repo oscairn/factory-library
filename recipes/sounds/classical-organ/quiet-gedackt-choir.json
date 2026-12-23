@@ -1,0 +1,31 @@
+{
+  "name": "Quiet Gedackt & Choir",
+  "category": "Pipe Organ",
+  "description": "Intimate Swell stopped flute and gentle oboe coupled to Great.",
+  "plugin": "org.oscairn.classical-organ",
+  "model": "Oscairn",
+  "params": {
+    "Volume": 8,
+    "Principal 8'": "Off",
+    "Octave 4'": "Off",
+    "Stopped Flute 8'": "On",
+    "Stops/Swell/Flute 4'": "On",
+    "Oboe 8'": "On",
+    "Swell to Great": "On",
+    "Expression/Swell": 75,
+    "Chiff": 70
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.5,
+        "Reverb 2/Decay Time": 2.0,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.3
+      }
+    }
+  ]
+}
