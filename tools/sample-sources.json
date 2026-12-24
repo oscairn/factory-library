@@ -50,6 +50,27 @@
       "license": "CC0-1.0",
       "license_path": "LICENSE.txt",
       "credit": "FreePats Synth Pad Choir (CC0-1.0)"
+    },
+    "vcsl": {
+      "repo": "sgossner/VCSL",
+      "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "license": "CC0-1.0",
+      "license_path": "LICENSE",
+      "credit": "Versilian Community Sample Library (CC0-1.0)"
+    },
+    "freepats_timpani": {
+      "repo": "freepats/timpani",
+      "commit": "21e505407fc6c43bdaa801ce57ff6a3a16dbe8b0",
+      "license": "CC0-1.0",
+      "license_path": "LICENSE.txt",
+      "credit": "FreePats Timpani (CC0-1.0)"
+    },
+    "freepats_tubular_bells": {
+      "repo": "freepats/tubular-bells1",
+      "commit": "7809b71545dab785a424280c67642a4b8c7b1cdd",
+      "license": "CC0-1.0",
+      "license_path": "LICENSE.txt",
+      "credit": "FreePats Tubular Bells (CC0-1.0)"
     }
   },
   "instruments": {
@@ -1381,6 +1402,366 @@
           "source": "vsco2_ce",
           "path": "Woodwinds/Flute/susvib/LDFlute_susvib_A5_v1_1.wav",
           "sha256": "067a42df19ec1864389c28235a6794033471c0ffa3d7e16637396a505ca7d7fd"
+        }
+      ]
+    },
+    "vibraphone": {
+      "kind": "melodic",
+      "description": "Concert vibraphone played with soft yarn mallets (VCSL, CC0-1.0).",
+      "mode": "oneshot",
+      "max_sec": 3.0,
+      "peak": 0.78,
+      "zones": [
+        {
+          "root": 53,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F2_v2_rr1_Main.wav",
+          "sha256": "14c3f7a2492f6a87aecd6463611bbbbfe2094383bfa267a2df67f94766e00df5"
+        },
+        {
+          "root": 57,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A2_v2_rr1_Main.wav",
+          "sha256": "683d2b5a9ece5e5bcf421a9ae62d74e5004b40493e1b5893f125bb96fd52cb64"
+        },
+        {
+          "root": 60,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C3_v2_rr1_Main.wav",
+          "sha256": "83950902ab4323f372bbf81b924fc05c6bd0ea42c9742db44464d562c20414bf"
+        },
+        {
+          "root": 64,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E3_v2_rr1_Main.wav",
+          "sha256": "268f0a703ca5e394533913bce3760e8c06661a5d72841601ade887ea72a00312"
+        },
+        {
+          "root": 67,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_G3_v2_rr1_Main.wav",
+          "sha256": "ecd350b0fec96ce465a185c44a9c3b2ee966d6b56784c27c17d42e9b5d887882"
+        },
+        {
+          "root": 71,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_B3_v2_rr1_Main.wav",
+          "sha256": "9d2466c4d3375f2eb24c57f17e15736052a5492d6c84b876c1d0a4997eea99a0"
+        },
+        {
+          "root": 74,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_D4_v2_rr1_Main.wav",
+          "sha256": "aa5626038a653de08057e1dae8a7160b12f2ce26c85a525bc545b8d14843ce80"
+        },
+        {
+          "root": 77,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F4_v2_rr1_Main.wav",
+          "sha256": "76c2813ea1e87870dfbf3035360af46aee54214eda5e95b03bffb83f64a89b1c"
+        },
+        {
+          "root": 81,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A4_v2_rr1_Main.wav",
+          "sha256": "fb507c5cb2f2023289fdf1384092f3c5e13f03a2b5b1c39f6792cc57aa77d58d"
+        },
+        {
+          "root": 84,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C5_v2_rr1_Main.wav",
+          "sha256": "129c5661e386f3c08a4f777c108815f174d96e02f5fb4b4026a9437905327847"
+        },
+        {
+          "root": 88,
+          "source": "vcsl",
+          "path": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E5_v2_rr1_Main.wav",
+          "sha256": "7e854b01269cd206cd863025c5b61416bba90362fa965597a7b174851d07648e"
+        }
+      ]
+    },
+    "marimba": {
+      "kind": "melodic",
+      "description": "Concert rosewood marimba (VSCO 2 CE, CC0-1.0).",
+      "mode": "oneshot",
+      "max_sec": 2.2,
+      "peak": 0.8,
+      "zones": [
+        {
+          "root": 41,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav",
+          "sha256": "c5cb5ce59540b0a23628a919e90153a6cee9bb35325b056e0710c12b64f0b193"
+        },
+        {
+          "root": 48,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav",
+          "sha256": "bfad3b0e57d04c31e6079aba11fb0a6c5c84627fd4bc46e4e0923663586c460c"
+        },
+        {
+          "root": 55,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav",
+          "sha256": "3bd173f56481e537c3489a94d1e4dd59c304f9f98679c7c90890fc9f5795c25d"
+        },
+        {
+          "root": 59,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav",
+          "sha256": "a329138008daae1c03652822d7079c0e1e9941071b8c22195e1985f0c685fdeb"
+        },
+        {
+          "root": 65,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+          "sha256": "379e749add43b12959fae06cc272f1871899cc05460faf41ead77b93e5d01843"
+        },
+        {
+          "root": 72,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+          "sha256": "4af539d47a452d7fad26e171b1c8adcca272cee97191f040d192680462c880b8"
+        },
+        {
+          "root": 79,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav",
+          "sha256": "36f39f9f24789001add2b4c440defb7641178b0e8449c5cb7f1960bccaf0aaaf"
+        },
+        {
+          "root": 83,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav",
+          "sha256": "d04aed26222822d14435fa61b88cdcce95606a5e94bb5e7167d266875343a39c"
+        },
+        {
+          "root": 89,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav",
+          "sha256": "a434c15978b2ea4b8921feeb3fd1f177447324d06c177801e0e46c12a97abc86"
+        },
+        {
+          "root": 96,
+          "source": "vsco2_ce",
+          "path": "Percussion/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav",
+          "sha256": "2e42b1b6f6923f32e3daadc12b063e94d15af20fa410ddcb267eb906fd6e0e89"
+        }
+      ]
+    },
+    "xylophone": {
+      "kind": "melodic",
+      "description": "Bright orchestral xylophone with medium mallets (VSCO 2 CE, CC0-1.0).",
+      "mode": "oneshot",
+      "max_sec": 1.4,
+      "peak": 0.8,
+      "zones": [
+        {
+          "root": 67,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_G3_ff_01_far.wav",
+          "sha256": "7fd42d4a659886367b7a54275e4050328385294e680de33eba5ee0007e53eb7c"
+        },
+        {
+          "root": 72,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_C4_ff_01_far.wav",
+          "sha256": "ef8650516f0734369c5f409f726315db13544e508f59cb82cf46f4206c10518d"
+        },
+        {
+          "root": 79,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_G4_ff_01_far.wav",
+          "sha256": "f7e72d629db9b1f7d37b050cc1abf18bbde9629d616c91647d7abe5d7fb249b8"
+        },
+        {
+          "root": 84,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_C5_ff_01_far.wav",
+          "sha256": "b2ceeb64877d9975afbdf2fafb8892c416ac760c63bb2bc544007ef2331d35fd"
+        },
+        {
+          "root": 91,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_G5_ff_01_far.wav",
+          "sha256": "d5b45edd0c164356c0425b663b9307bbb77a647ba7554423c6a8aa455ac8b2b3"
+        },
+        {
+          "root": 96,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_C6_ff_01_far.wav",
+          "sha256": "183d04381c44705f65c3750383f28695f4b2576311ace8fdbe567134f416ff27"
+        },
+        {
+          "root": 103,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_G6_ff_01_far.wav",
+          "sha256": "8d46e7cb1d2f61f466458f042bd20ce6086802a2396cfc1dab13a5d72232d8bf"
+        },
+        {
+          "root": 108,
+          "source": "vsco2_ce",
+          "path": "Percussion/Xylo/Xylo_Medium_C7_ff_01_far.wav",
+          "sha256": "f922a9ca996341c3cd6d54d3f3c569812e5c4c3325b1bb19de503b113b9a9197"
+        }
+      ]
+    },
+    "glockenspiel": {
+      "kind": "melodic",
+      "description": "Sparkling concert glockenspiel steel bars (VSCO 2 CE, CC0-1.0).",
+      "mode": "oneshot",
+      "max_sec": 2.4,
+      "peak": 0.78,
+      "zones": [
+        {
+          "root": 79,
+          "source": "vsco2_ce",
+          "path": "Percussion/Glock/glock_medium_G4.wav",
+          "sha256": "6c4649b13e24fa01e4634edad8fe8edf18aef33facc5d49fe53097b376bac4da"
+        },
+        {
+          "root": 84,
+          "source": "vsco2_ce",
+          "path": "Percussion/Glock/glock_medium_C5.wav",
+          "sha256": "635f898e0bcb6975b96b18efd9c896f6f1b97ff12174a339ada4814e49675660"
+        },
+        {
+          "root": 91,
+          "source": "vsco2_ce",
+          "path": "Percussion/Glock/glock_medium_G5.wav",
+          "sha256": "7045c0ef7260e2f1ad11a64406cf7575ed898d1207a91104d33d78caefac63e4"
+        },
+        {
+          "root": 96,
+          "source": "vsco2_ce",
+          "path": "Percussion/Glock/glock_medium_C6.wav",
+          "sha256": "e942cbf502cf6731df2925945fe3234c876cb63f047d91007b6929887f9e4904"
+        },
+        {
+          "root": 103,
+          "source": "vsco2_ce",
+          "path": "Percussion/Glock/glock_medium_G6.wav",
+          "sha256": "a2ba94e59119cd5272c1161fc8b8fbfb94c7b44de45a9a6cc5973b1c332103af"
+        },
+        {
+          "root": 108,
+          "source": "vsco2_ce",
+          "path": "Percussion/Glock/glock_medium_C7.wav",
+          "sha256": "b2ecbe0e60c983bbfaa49a1f45f8a11559f7dba27b8c8a032eb2cb7366a36910"
+        }
+      ]
+    },
+    "timpani": {
+      "kind": "melodic",
+      "description": "Orchestral concert timpani kettle drums (FreePats, CC0-1.0).",
+      "mode": "oneshot",
+      "max_sec": 2.8,
+      "peak": 0.82,
+      "zones": [
+        {
+          "root": 38,
+          "source": "freepats_timpani",
+          "path": "samples/1B_v5_rr1.flac",
+          "sha256": "bf596283e4ae80ae24368f2781333ba35217dc0e9dfd684e7c740613216b9eb4"
+        },
+        {
+          "root": 42,
+          "source": "freepats_timpani",
+          "path": "samples/1D_v5_rr1.flac",
+          "sha256": "caff03801e2016331066c9ed46f6d671e983fae72e9e3333f44f1163b77320ba"
+        },
+        {
+          "root": 45,
+          "source": "freepats_timpani",
+          "path": "samples/2B_v5_rr1.flac",
+          "sha256": "442193f3225b3ec876b2d6d0d2d9ab9d795eff3fd0af9d833084b0435e3dfd72"
+        },
+        {
+          "root": 49,
+          "source": "freepats_timpani",
+          "path": "samples/3C_v5_rr1.flac",
+          "sha256": "ec608918d092ab23f2cb5a737f38d7cf1006b73db9e68e6424ec3e971c480d9a"
+        },
+        {
+          "root": 53,
+          "source": "freepats_timpani",
+          "path": "samples/4A_v5_rr1.flac",
+          "sha256": "ad9a12e187c0a20811a9147debcc1ea52f8e67b696a9fe6c7000bee47fb54c45"
+        },
+        {
+          "root": 57,
+          "source": "freepats_timpani",
+          "path": "samples/5B_v5_rr1.flac",
+          "sha256": "072bcfe8bf31f6b5527e541f7379376dfc01602937b2adc3ce8c8332833f2263"
+        }
+      ]
+    },
+    "tubular_bells": {
+      "kind": "melodic",
+      "description": "Concert orchestral tubular bells / chimes (FreePats, CC0-1.0).",
+      "mode": "oneshot",
+      "max_sec": 3.4,
+      "peak": 0.78,
+      "zones": [
+        {
+          "root": 60,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/C4.flac",
+          "sha256": "738502fbe89ca20bc680e3c301fd8cfd045f8eedd04b76bcfe8182a2623d61b9"
+        },
+        {
+          "root": 62,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/D4.flac",
+          "sha256": "08c13d23a2da45df7e84bd0326d6a6c4349ce91f96f75c7154ac5e97acc99a64"
+        },
+        {
+          "root": 64,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/E4.flac",
+          "sha256": "ea004619c56bb3faeb95f1835774a00ec4f639d630c73596851b4f7866efc7ff"
+        },
+        {
+          "root": 66,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/F#4.flac",
+          "sha256": "1fb5e266aaaf7afe15dfba049141135b438247ad74a2a80839726a4d92c803d5"
+        },
+        {
+          "root": 68,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/G#4.flac",
+          "sha256": "fd6119bc2c304133f167f85d1107f140e5fea10c330e28ab75a8dfceed70cb98"
+        },
+        {
+          "root": 70,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/A#4.flac",
+          "sha256": "b7e77700fa4b5b6a0242ceaea2131d5816bc8758be0bc798a4dcaa2d3bf2b981"
+        },
+        {
+          "root": 72,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/C5.flac",
+          "sha256": "598f235788cf9f5bdadc18b971a79105ded0d5a19bb9bac5ff0cfb8ad5b4d3ef"
+        },
+        {
+          "root": 74,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/D5.flac",
+          "sha256": "3459fd2d5a08e5a4514ee217e95b9fce34a9a1834674ac75123ce98ecf543f43"
+        },
+        {
+          "root": 76,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/E5.flac",
+          "sha256": "e9792ba3e18ed3d1b8da0e72c41cd8affa239f8ec61453e50c6641f36cf229a9"
+        },
+        {
+          "root": 82,
+          "source": "freepats_tubular_bells",
+          "path": "samples/small/A#5.flac",
+          "sha256": "e215eb393c8ed9a24575222d5cd2d8ad154e5797e49f289b1c3777305f35d8e6"
         }
       ]
     }

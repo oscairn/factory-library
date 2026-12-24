@@ -1,13 +1,14 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 30 effects-dressed **Sounds**, 14 **Performances**
-(splits, layers and arpeggios with reverb and delay sends) and the **Factory Showcase** Setlist, for all nine official
-Oscairn plugins.
+The official starter sound pack for [Oscairn](https://oscairn.org): 104 effects-dressed **Sounds**, 125 **Performances**
+(104 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
+**Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
 - **Recipes, not blobs**: each Sound, Performance and Setlist is a JSON file under `recipes/`, with the plugins'
-  parameters by name; arpeggio phrases are `recipes/phrases/*.ophr`. The drum, string, choir and harp samples are
-  computed by `tools/samples.py`.
+  parameters by name; arpeggio phrases are `recipes/phrases/*.ophr`. Sampled instruments are fetched from pinned
+  CC0-1.0 upstream repositories listed in [`tools/sample-sources.json`](tools/sample-sources.json) (with SHA-256
+  verification) and packed to 48 kHz `.osp`/`.owf` waveforms by `tools/sample_catalog.py`.
 - **Real plugins**: `tools/build.py` downloads the official signed packages that `release.json` pins by commit and
   SHA-256 (from the [oscairn/packages](https://github.com/oscairn/packages) repository), loads each plugin, sets it as
   the recipe says and saves its own CLAP state. It then plays every Sound and Performance from those states and refuses
@@ -34,5 +35,25 @@ version publishes them as a GitHub release.
 - Up to two insertion `effects` follow the instrument. A Performance's `buses` are effects its parts send to; a part's
   `keys` are its zone and its `arpeggio` names a phrase.
 
+## Sample Sources & Credits
+
+All audio samples packaged in the Oscairn Factory Library are dedicated to the public domain under **CC0-1.0 Universal**
+and pinned by commit and SHA-256 in [`tools/sample-sources.json`](tools/sample-sources.json). Full license text is in
+[`LICENSE-SAMPLES`](LICENSE-SAMPLES).
+
+| Source | Upstream Repository | License | Instruments |
+| --- | --- | --- | --- |
+| **Versilian Studios Chamber Orchestra 2 CE (VSCO 2 CE)** | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) | [CC0-1.0](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE) | Orchestral Strings, Concert Harp, Acoustic Upright Bass, Orchestral Brass, Solo Flute, Concert Marimba, Xylophone, Glockenspiel |
+| **Versilian Community Sample Library (VCSL)** | [sgossner/VCSL](https://github.com/sgossner/VCSL) | [CC0-1.0](https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE) | Vibraphone |
+| **Versilian Studios & Karoryfer Virtuosity Drums** | [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | [CC0-1.0](https://github.com/sfzinstruments/virtuosity_drums/blob/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/LICENSE) | Acoustic Drum Kit, Jazz Drum Kit |
+| **FreePats Electric Bass YR** | [freepats/electric-bass-YR](https://github.com/freepats/electric-bass-YR) | [CC0-1.0](https://github.com/freepats/electric-bass-YR/blob/8dcb7ea9116f417273ef8c030d15e7b3aa654301/LICENSE.txt) | Fingered Electric Bass, Picked Electric Bass |
+| **FreePats Spanish Classical Guitar** | [freepats/spanish-classical-guitar](https://github.com/freepats/spanish-classical-guitar) | [CC0-1.0](https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/LICENSE) | Nylon Classical Guitar |
+| **FreePats Electric Guitar FSBS Clean** | [freepats/electric-guitar-FSBS-clean](https://github.com/freepats/electric-guitar-FSBS-clean) | [CC0-1.0](https://github.com/freepats/electric-guitar-FSBS-clean/blob/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/LICENSE.txt) | Clean Electric Guitar, Overdriven Rock Guitar |
+| **FreePats Synthesizer Percussion** | [freepats/synthesizer-percussion](https://github.com/freepats/synthesizer-percussion) | [CC0-1.0](https://github.com/freepats/synthesizer-percussion/blob/39bbabce8e0e10aa259d5d94fca329f668733185/LICENSE) | Electronic 808 Kit, Acoustic Drum Kit (clap) |
+| **FreePats Synth Pad Choir** | [freepats/synth-pad-choir](https://github.com/freepats/synth-pad-choir) | [CC0-1.0](https://github.com/freepats/synth-pad-choir/blob/b801f7fc3eee44f575cd480750aea4f6a16a07a9/LICENSE.txt) | Synth Choir |
+| **FreePats Timpani** | [freepats/timpani](https://github.com/freepats/timpani) | [CC0-1.0](https://github.com/freepats/timpani/blob/21e505407fc6c43bdaa801ce57ff6a3a16dbe8b0/LICENSE.txt) | Concert Timpani |
+| **FreePats Tubular Bells** | [freepats/tubular-bells1](https://github.com/freepats/tubular-bells1) | [CC0-1.0](https://github.com/freepats/tubular-bells1/blob/7809b71545dab785a424280c67642a4b8c7b1cdd/LICENSE.txt) | Tubular Bells |
+| **Oscairn Procedural Drum Synthesis** | [`tools/sample_catalog.py`](tools/sample_catalog.py) | [CC0-1.0](LICENSE-SAMPLES) | Electronic 909 Kit, 808 Cowbell |
+
 ## License
-The recipes, phrases and tools: MIT ([LICENSE](LICENSE)). The generated samples: CC0 1.0 ([LICENSE-SAMPLES](LICENSE-SAMPLES)).
+The recipes, phrases and tools: MIT ([LICENSE](LICENSE)). The packaged samples: CC0 1.0 ([LICENSE-SAMPLES](LICENSE-SAMPLES)).

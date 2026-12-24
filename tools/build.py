@@ -434,6 +434,8 @@ def mod_effect_control(nodes):
                 return ("Chorus", idx, "Dimension/Effect Level")
             if t == "Phaser":
                 return ("Phaser", idx, "2306 Depth")
+            if t == "Ensemble Tremolo":
+                return ("Tremolo", idx, "Ensemble Tremolo/Tremolo Depth")
         if n.plugin == "org.oscairn.effects.eq":
             t = n.recipe.get("params", {}).get("Type", "")
             if t == "Touch Wah":
@@ -643,6 +645,8 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
                 knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
             if cat == "Bass":
                 wheel_spec = ("Mod Wheel", True, [(0, "Part Cutoff", 0.5, 0.80)])
+            elif mod_fx and mod_fx[0] == "Tremolo":
+                wheel_spec = ("Mod Wheel", False, [(mod_fx[1], mod_fx[2], 0.5, 1.0)])
             else:
                 wheel_spec = ("Mod Wheel", True, [(0, "Element LFO Pitch Depth", 0.5, 0.65)])
 

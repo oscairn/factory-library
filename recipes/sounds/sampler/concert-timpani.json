@@ -1,0 +1,28 @@
+{
+  "name": "Concert Timpani",
+  "category": "Mallet",
+  "description": "Deep, resonant multi-sampled orchestral timpani kettle drums in a concert hall.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "timpani",
+  "patch": {
+    "ampeg_release": 84
+  },
+  "params": {
+    "Level": 0.84
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.42,
+        "Reverb 2/Decay Time": 2.0,
+        "Reverb 2/HF Damping": 0.38,
+        "Reverb 2/Mix": 0.26
+      }
+    }
+  ],
+  "test": [38, 45, 50]
+}

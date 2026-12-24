@@ -486,6 +486,12 @@ INSTRUMENTS = {
         "choir",
         "brass",
         "flute",
+        "vibraphone",
+        "marimba",
+        "xylophone",
+        "glockenspiel",
+        "timpani",
+        "tubular_bells",
     )
 }
 

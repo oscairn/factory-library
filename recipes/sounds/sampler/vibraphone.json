@@ -1,0 +1,40 @@
+{
+  "name": "Vibraphone",
+  "category": "Mallet",
+  "description": "Multi-sampled concert vibraphone with soft yarn mallets, motor tremolo (Mod Wheel controls depth) and warm hall ambience.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "vibraphone",
+  "patch": {
+    "ampeg_release": 78
+  },
+  "params": {
+    "Level": 0.8
+  },
+  "effects": [
+    {
+      "name": "Motor Tremolo",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Ensemble Tremolo",
+        "Ensemble Tremolo/Ensemble Mix": 0,
+        "Ensemble Tremolo/Drive": 0,
+        "Ensemble Tremolo/Tremolo": "On",
+        "Ensemble Tremolo/Tremolo Depth": 38,
+        "Ensemble Tremolo/Tremolo Speed": 5.2
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.35,
+        "Reverb 2/Decay Time": 1.6,
+        "Reverb 2/HF Damping": 0.32,
+        "Reverb 2/Mix": 0.24
+      }
+    }
+  ],
+  "test": [60, 64, 67, 71]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Glockenspiel",
+  "category": "Mallet",
+  "description": "Sparkling, crystalline concert glockenspiel steel bars with shimmering hall ambience.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "glockenspiel",
+  "patch": {
+    "ampeg_release": 82
+  },
+  "params": {
+    "Level": 0.78
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.36,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.25,
+        "Reverb 2/Mix": 0.26
+      }
+    }
+  ],
+  "test": [79, 84, 88, 91]
+}

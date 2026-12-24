@@ -9,7 +9,13 @@ Upstream CC0-1.0 sample sources (pinned by commit and SHA-256 in tools/sample-so
   Repository: https://github.com/sgossner/VSCO-2-CE
   Commit:     440300901dfe9275fd84e0b7763af1f8443ae62e
   License:    CC0-1.0 (LICENSE)
-  Used for:   strings, harp, bass_upright, brass, flute
+  Used for:   strings, harp, bass_upright, brass, flute, marimba, xylophone, glockenspiel
+
+- Versilian Community Sample Library (VCSL)
+  Repository: https://github.com/sgossner/VCSL
+  Commit:     c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
+  License:    CC0-1.0 (LICENSE)
+  Used for:   vibraphone
 
 - Versilian Studios & Karoryfer Virtuosity Drums
   Repository: https://github.com/sfzinstruments/virtuosity_drums
@@ -46,6 +52,18 @@ Upstream CC0-1.0 sample sources (pinned by commit and SHA-256 in tools/sample-so
   Commit:     b801f7fc3eee44f575cd480750aea4f6a16a07a9
   License:    CC0-1.0 (LICENSE.txt)
   Used for:   choir
+
+- FreePats Timpani
+  Repository: https://github.com/freepats/timpani
+  Commit:     21e505407fc6c43bdaa801ce57ff6a3a16dbe8b0
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   timpani
+
+- FreePats Tubular Bells
+  Repository: https://github.com/freepats/tubular-bells1
+  Commit:     7809b71545dab785a424280c67642a4b8c7b1cdd
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   tubular_bells
 
 - Oscairn Factory Library procedural drum synthesis (drums_909, 808 cowbell)
   License:    CC0-1.0
