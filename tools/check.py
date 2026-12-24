@@ -13,9 +13,6 @@ import jsonschema
 ROOT = Path(__file__).resolve().parent.parent
 RELEASE = json.loads((ROOT / "release.json").read_text())
 ZIP, MANIFEST = ROOT / "dist/oscairn-factory-library.zip", ROOT / "dist/oscairn-release.json"
-# shortcut: the importer's schema has no place yet for a library of Sounds and Performances, so these two refusals are
-# expected and any other fails; empty this list once oscairn/packages takes a `library` part in a library release.
-EXPECTED = ["manifest has no `files`", "manifest has `library`, which the schema does not allow"]
 
 
 def fetch(repository, commit, path):
@@ -61,9 +58,9 @@ def main():
         raise SystemExit(f"{ZIP.name}: {problems}")
     print(f"{ZIP.name}: the importer finds no problem in the zip")
     refusals = importer.validate(json.loads(MANIFEST.read_text()), json.loads(importer.LIBRARY_SCHEMA.read_bytes()))
-    if refusals != EXPECTED:
-        raise SystemExit(f"{MANIFEST.name}: the importer's schema says {refusals}, not the known {EXPECTED}")
-    print(f"{MANIFEST.name}: NOT importable yet, only for the known reasons: {refusals}")
+    if refusals:
+        raise SystemExit(f"{MANIFEST.name}: the importer's schema refused: {refusals}")
+    print(f"{MANIFEST.name}: valid by the importer's schema")
 
 
 if __name__ == "__main__":

@@ -7,18 +7,18 @@
   "license": "MIT AND CC0-1.0",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
-    "commit": "97b00b50c6e2614b92a23b442dfe8ebfb7f15b42",
+    "commit": "4e409596b56b5a987174d00bc1c3ba1699a60df2",
     "archives": {
-      "org.oscairn.arpeggiator": {"version": "0.3.0", "sha256": "970cca079fadf06c38f70a8e4d171391d48f472ad99f60f2b256c49c9e11e572"},
+      "org.oscairn.arpeggiator": {"version": "0.3.2", "sha256": "461cb0d11f7b685ba53df7455795c0713f64ca813b102517c96ccfce8c154f66"},
       "org.oscairn.classical-organ": {"version": "0.1.0", "sha256": "cbf298de20377b74fee9efba19be701b73aba6482e059e50db883465a0c6af8a"},
       "org.oscairn.effects": {"version": "0.7.1", "sha256": "2202ab5f0624b14ef41f373c4390c6a8184f079cc7017206a7b8e64a336f7207"},
-      "org.oscairn.ep": {"version": "0.1.0", "sha256": "b20f54f9a60d5cc25b15c4cd1bf45cf73002aa808df0e1c6ecbf48267a9192d5"},
-      "org.oscairn.fm": {"version": "0.6.14", "sha256": "81cb8a7bf97edd1752c07988a45945255268f984457a75841b5006380bd2ddb7"},
-      "org.oscairn.organ": {"version": "0.2.5", "sha256": "18761c65a01bb1fc0562213f06e5197f27c9d34c1eb04c720429b22eca1230d7"},
+      "org.oscairn.ep": {"version": "0.2.0", "sha256": "56d7646fd3594aff92dcce20d03b7704826eff079dd0b8dc8e6e82b7f4f21c74"},
+      "org.oscairn.fm": {"version": "0.6.16", "sha256": "2261987331a75dd2d6fad4c944887625ec1a10ae8767412e6de627e6948d1182"},
+      "org.oscairn.organ": {"version": "0.2.6", "sha256": "d4bd56b5b81a5f2887531320f401add603eddede8a5e3002c77ce6e4ac7b070c"},
       "org.oscairn.piano": {"version": "0.1.0", "sha256": "1975672ccbc7fbab6cd4c40513c6634b48af84faffb2acf36e9e4c5eaf8b224e"},
       "org.oscairn.sample-types": {"version": "1.0.2", "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"},
-      "org.oscairn.sampler": {"version": "0.13.0", "sha256": "2d0a5943b09235b14b7246be5569ee3c3d338593d5e8ea8494e6592f24298fe2"},
-      "org.oscairn.va": {"version": "0.17.0", "sha256": "42ea47de69d3457ffcdbcb4b63db15320e3114e9c378b61176cd6bd51e81c183"}
+      "org.oscairn.sampler": {"version": "0.13.2", "sha256": "4d91f569fc87200c28332f6d6cb6c6fbf8c6e99c65bf5a390ebde306b303c4ca"},
+      "org.oscairn.va": {"version": "0.18.2", "sha256": "08280f9a7e6e1d3eac325c5fcacc6e6d2835660f3830d4b1642956e742fdfb00"}
     }
   },
   "tools": {
