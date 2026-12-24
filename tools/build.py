@@ -793,6 +793,30 @@ class Performance:
             node = Node({"plugin": "org.oscairn.arpeggiator", "params": arp.get("params", {})}, arp["phrase"], "arpeggiator",
                         phrase=arp["phrase"]) if arp else None
             self.parts.append((part, sounds[part["sound"]], node))
+        self.scenes = recipe.get("scenes", [])
+        if self.scenes:  # shortcut: scenes switch one part's instrument; name a part in each when a recipe needs more
+            if len(self.parts) != 1 or self.buses:
+                raise SystemExit(f"{self.name}: scenes need a Performance of one part, without buses")
+            for key, value in self.switches(self.scenes[0]).items():
+                if self.parts[0][1].nodes[0].param_info(key)[2]["value"] != (value == "On"):
+                    raise SystemExit(f"{self.name}: the first scene is not the Sound as it loads: {key} is not {value}")
+
+    def switches(self, scene):
+        """Every switch some scene has on, On or Off in this one."""
+        return {key: "On" if key in scene["on"] else "Off" for s in self.scenes for key in s["on"]}
+
+    def play_scenes(self, seconds=2.5):
+        """(name, audio) of each scene: the keys on channels 1 and 2 (an organ's manuals), and an octave below them on 3 (its pedals)."""
+        frames, keys, sound = int(seconds * host.RATE), self.recipe["test"], self.parts[0][1]
+        notes = [(*n, channel) for channel, ks in enumerate((keys, keys, [min(keys) - 12])) for n in chord(ks, seconds)]
+        for scene in self.scenes:
+            with open_plugin(sound.nodes[0].plugin) as p:
+                p.load(sound.nodes[0].state)
+                set_params(p, self.switches(scene))
+                audio = p.render(frames, notes, tempo=self.tempo)
+            for effect in sound.nodes[1:]:
+                audio = effect.play(frames, audio=audio, tempo=self.tempo)
+            yield scene["name"], audio
 
     def play(self, seconds=5.0):
         """The parts and buses mixed as the wires say; each part has to sound."""
@@ -924,12 +948,18 @@ class Performance:
                 controls.extend(c)
                 assignments.extend(a)
 
+        # A scene sets its switches only, so the knobs stay where the player left them.
+        scenes = [{"id": i, "name": scene["name"], "scope": ["parameters"], "off": [], "offWires": [], "parts": [], "wires": [],
+                   "values": [{"node": part_sound_keys[0][3][0], "param": self.parts[0][1].nodes[0].param_info(key)[0], "value": float(value == "On")}
+                              for key, value in self.switches(scene).items()],
+                   "controls": [], "glide": 0, "curve": "linear", "launch": "now", "master": {"level": 1.0, "pan": 0.0}}
+                  for i, scene in enumerate(self.scenes, 1)]
         pads = [[{"note": (36 + 16 * b + i) % 128, "channel": -1, "velocity": 0.0, "pressure": "poly"} for i in range(16)] for b in range(8)]
         document = {"format": "oscairn.performance", "version": 14, "info": None, "libraries": [], "dependencies": {"items": []},
                     "transport": {"tempo": self.tempo, "clockSource": "internal"}, "audioInputs": [],
                     "audioOutputs": [{"id": 0, "channels": 2, "flags": 0}], "nodes": nodes, "wires": wires, "parts": parts, "mappings": [],
                     "pads": {"bank": 0, "banks": pads}, "key": {"root": 0, "scale": [0, 2, 4, 5, 7, 9, 11]}, "master": {"level": 1.0, "pan": 0.0},
-                    "scenes": [], "sceneUntouched": [], "scene": 0, "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
+                    "scenes": scenes, "sceneUntouched": [], "scene": 1 if scenes else 0, "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
         write_item("Performances", ".oscairn", document, new_info("performance", self.recipe, [self.recipe["category"]]), files)
 
 
@@ -1004,6 +1034,8 @@ def main():
     for name, recipe in recipes("performances").items():
         performance = performances[name] = Performance(recipe, sounds)
         good &= judge(name, performance.play())
+        for scene, audio in performance.play_scenes():
+            good &= judge(f"  {scene}", audio)
         performance.write()
     for name, sound in sounds.items():
         if name in performances:
@@ -1020,7 +1052,7 @@ def main():
         performance.write()
     for recipe in recipes("setlists").values():
         write_setlist(recipe, performances)
-    print(f"{len(sounds)} Sounds, {len(performances)} Performances ({len(sounds)} standalone + {len(performances) - len(sounds)} multi-part)")
+    print(f"{len(sounds)} Sounds, {len(performances)} Performances ({len(sounds)} standalone + {len(performances) - len(sounds)} of their own recipes)")
     if not good:
         raise SystemExit("not packed: see above")
     if not args.no_pack:

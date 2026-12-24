@@ -1,0 +1,46 @@
+{
+  "name": "Chapel Hymn Organ",
+  "category": "Organ",
+  "description": "Eight registrations for a hymn service, one a Scene, from a soft prelude to full organ. Channel 1 plays the Great, 2 the Swell, 3 the pedals.",
+  "tempo": 84.0,
+  "parts": [
+    {
+      "sound": "Chapel Flutes & Celeste"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Soft Prelude",
+      "on": ["Stopped Flute 8'", "Viola 8'", "Viola Celeste 8'", "Swell to Great", "Bourdon 16'", "Swell to Pedal"]
+    },
+    {
+      "name": "Quiet Sacrament Hymn",
+      "on": ["Open Flute 8'", "Stopped Flute 8'", "Viola 8'", "Flute 4'", "Swell to Great", "Bourdon 16'", "Flute 8'"]
+    },
+    {
+      "name": "Reflective Hymn",
+      "on": ["Principal 8'", "Gamba 8'", "Octave 4'", "Stopped Flute 8'", "Viola 8'", "Flute 4'", "Bourdon 16'", "Octave 8'"]
+    },
+    {
+      "name": "Medium Congregational Hymn",
+      "on": ["Principal 8'", "Open Flute 8'", "Octave 4'", "Fifteenth 2'", "Stopped Flute 8'", "Viola 8'", "Principal 4'", "Swell to Great", "Bourdon 16'", "Octave 8'", "Great to Pedal"]
+    },
+    {
+      "name": "Warm Reed Verse",
+      "on": ["Principal 8'", "Open Flute 8'", "Octave 4'", "Fifteenth 2'", "Stopped Flute 8'", "Viola 8'", "Principal 4'", "Oboe 8'", "Swell to Great", "Principal 16'", "Bourdon 16'", "Octave 8'", "Great to Pedal"]
+    },
+    {
+      "name": "Energetic Hymn",
+      "on": ["Principal 8'", "Open Flute 8'", "Octave 4'", "Twelfth 2 2/3'", "Fifteenth 2'", "Mixture III", "Stopped Flute 8'", "Viola 8'", "Principal 4'", "Oboe 8'", "Swell to Great", "Principal 16'", "Bourdon 16'", "Octave 8'", "Choral Bass 4'", "Great to Pedal"]
+    },
+    {
+      "name": "Festive Hymn",
+      "on": ["Principal 8'", "Open Flute 8'", "Octave 4'", "Twelfth 2 2/3'", "Fifteenth 2'", "Mixture III", "Trumpet 8'", "Stopped Flute 8'", "Viola 8'", "Principal 4'", "Piccolo 2'", "Oboe 8'", "Swell to Great", "Principal 16'", "Bourdon 16'", "Octave 8'", "Choral Bass 4'", "Trombone 16'", "Great to Pedal"]
+    },
+    {
+      "name": "Full Organ Postlude",
+      "on": ["Principal 8'", "Open Flute 8'", "Gamba 8'", "Octave 4'", "Twelfth 2 2/3'", "Fifteenth 2'", "Mixture III", "Trumpet 8'", "Stopped Flute 8'", "Viola 8'", "Principal 4'", "Flute 4'", "Nazard 2 2/3'", "Piccolo 2'", "Oboe 8'", "Swell to Great", "Swell to Great 4'", "Principal 16'", "Bourdon 16'", "Octave 8'", "Flute 8'", "Choral Bass 4'", "Trombone 16'", "Great to Pedal", "Swell to Pedal"]
+    }
+  ],
+  "test": [48, 60, 64, 67, 72]
+}

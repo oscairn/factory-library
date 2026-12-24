@@ -1,7 +1,8 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 135 effects-dressed **Sounds**, 156 **Performances**
-(135 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
+The official starter sound pack for [Oscairn](https://oscairn.org): 136 effects-dressed **Sounds**, 158 **Performances**
+(136 standalone Sound Performances, 21 multi-part splits, layers and arpeggios with reverb and delay sends, and
+**Chapel Hymn Organ** with its eight Scenes) and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
@@ -36,6 +37,8 @@ version publishes them as a GitHub release.
   and, if it names one, its own `instrument`; drum kits cannot be layers.
 - Up to two insertion `effects` follow the instrument. A Performance's `buses` are effects its parts send to; a part's
   `keys` are its zone and its `arpeggio` names a phrase.
+- A Performance of one part can have `scenes`, each a `name` and the switches (an organ's stops and couplers) that are `on` in
+  it; a switch another scene names is off. The first must be the Sound as it loads. Knobs keep their place across scenes.
 
 ## Sample Sources & Credits
 
