@@ -5,15 +5,16 @@
   "plugin": "org.oscairn.fm",
   "model": "Oscairn",
   "params": {
+    "portamento": 0,
     "algorithm": 67,
     "feedback": 3,
     "pitch_eg_depth": 0,
-    "pitch_eg_level_initial": 4,
+    "pitch_eg_level_initial": 0,
     "pitch_eg_level_attack": 0,
     "pitch_eg_level_decay1": 0,
     "pitch_eg_level_decay2": 0,
-    "pitch_eg_time_attack": 18,
-    "pitch_eg_time_decay1": 20,
+    "pitch_eg_time_attack": 0,
+    "pitch_eg_time_decay1": 0,
     "op1.level": 66,
     "op1.coarse": 1,
     "op1.level_velocity": 5,
@@ -118,5 +119,10 @@
       }
     }
   ],
-  "test": [60, 64, 67, 72]
+  "test": [
+    60,
+    64,
+    67,
+    72
+  ]
 }

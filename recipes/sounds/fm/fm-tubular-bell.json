@@ -5,6 +5,7 @@
   "plugin": "org.oscairn.fm",
   "model": "Oscairn",
   "params": {
+    "portamento": 0,
     "algorithm": 67,
     "feedback": 0,
     "op1.level": 82,
@@ -83,5 +84,9 @@
       }
     }
   ],
-  "test": [60, 67, 72]
+  "test": [
+    60,
+    67,
+    72
+  ]
 }
