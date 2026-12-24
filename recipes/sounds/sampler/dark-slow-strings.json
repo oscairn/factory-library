@@ -9,10 +9,11 @@
     "ampeg_attack": 92,
     "ampeg_release": 96,
     "fil_type": 0,
-    "fil_cutoff": 440
+    "fil_cutoff": 620,
+    "fileg_depth": 0
   },
   "params": {
-    "Level": 0.88
+    "Level": 1
   },
   "effects": [
     {

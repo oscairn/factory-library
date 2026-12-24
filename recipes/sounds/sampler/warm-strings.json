@@ -9,7 +9,8 @@
     "ampeg_attack": 62,
     "ampeg_release": 76,
     "fil_type": 0,
-    "fil_cutoff": 720
+    "fil_cutoff": 720,
+    "fileg_depth": 0
   },
   "params": {
     "Level": 0.85
