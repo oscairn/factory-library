@@ -1,6 +1,6 @@
 {
   "id": "org.oscairn.factory-library",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": "Oscairn Factory Library",
   "summary": "Starter Sounds, Performances and a Setlist for every official Oscairn instrument, effect and arpeggiator.",
   "tags": ["library", "sounds", "performances"],

@@ -1,7 +1,7 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 105 effects-dressed **Sounds**, 126 **Performances**
-(105 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
+The official starter sound pack for [Oscairn](https://oscairn.org): 135 effects-dressed **Sounds**, 156 **Performances**
+(135 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
@@ -32,6 +32,8 @@ version publishes them as a GitHub release.
 - A parameter is `"Name"`, `"Module/Name"` where several modules have that name, or `"id Name"`. A choice is its label
   (`"Type": "Hall"`), any other value the plugin's own number. An unknown name or a value out of range stops the build.
 - `patch` holds what a plugin's parameters do not reach: Oscairn VA's patch values, or the Sampler's element parameters.
+- A Sampler recipe's `layers` sound together on every key, each with its own `patch` over the recipe's (`amp_pan`, `fine`...)
+  and, if it names one, its own `instrument`; drum kits cannot be layers.
 - Up to two insertion `effects` follow the instrument. A Performance's `buses` are effects its parts send to; a part's
   `keys` are its zone and its `arpeggio` names a phrase.
 

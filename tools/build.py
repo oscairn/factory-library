@@ -179,8 +179,8 @@ def make_waveform(zones, work):
 _SAMPLER_CACHE = {}
 
 
-def sampler_sound(instrument, patch, work):
-    """The Sampler's text form of a sound on one of samples.INSTRUMENTS."""
+def sampler_parts(instrument, work):
+    """(waveform lines, element lines) of one of samples.INSTRUMENTS, made once."""
     if instrument not in _SAMPLER_CACHE:
         zones = samples.INSTRUMENTS[instrument]()
         lines, elements = [], []
@@ -199,9 +199,26 @@ def sampler_sound(instrument, patch, work):
             lines.append(f"waveform {make_waveform(zones, work)}")
             elements.append("element waveform=1")
         _SAMPLER_CACHE[instrument] = (lines, elements)
-    lines, elements = _SAMPLER_CACHE[instrument]
-    values = "".join(f" {k}={v}" for k, v in patch.items())
-    return "\n".join(["oscairn-sampler-sound/1", *lines, *(e + values for e in elements)]) + "\n"
+    return _SAMPLER_CACHE[instrument]
+
+
+def sampler_sound(recipe, work):
+    """The Sampler's text form of a recipe's sound: its instrument's elements, or one element for each of its layers."""
+    def values(patch):
+        return "".join(f" {k}={v}" for k, v in patch.items())
+    patch = recipe.get("patch", {})
+    if "layers" in recipe:
+        names = [layer.get("instrument", recipe["instrument"]) for layer in recipe["layers"]]
+        drums = [n for n in names if samples.is_drum_instrument(n)]
+        if drums:
+            raise SystemExit(f"{recipe['name']}: {drums} cannot be a layer: a drum kit has an element per key")
+        order = list(dict.fromkeys(names))
+        lines = [sampler_parts(n, work)[0][0] for n in order]
+        elements = [f"element waveform={order.index(n) + 1}" + values({**patch, **layer.get("patch", {})}) for n, layer in zip(names, recipe["layers"])]
+    else:
+        lines, elements = sampler_parts(recipe["instrument"], work)
+        elements = [e + values(patch) for e in elements]
+    return "\n".join(["oscairn-sampler-sound/1", *lines, *elements]) + "\n"
 
 
 # The host's oscairn.assets/draft-5: where the Sampler finds the tree's samples and waveforms.
@@ -434,6 +451,8 @@ def mod_effect_control(nodes):
                 return ("Chorus", idx, "Dimension/Effect Level")
             if t == "Phaser":
                 return ("Phaser", idx, "2306 Depth")
+            if t == "Ensemble Tremolo" and n.recipe["params"].get("Ensemble Tremolo/Tremolo", "Off") == "Off":
+                return ("Ensemble", idx, "Ensemble Tremolo/Ensemble Mix")
             if t == "Ensemble Tremolo":
                 return ("Tremolo", idx, "Ensemble Tremolo/Tremolo Depth")
         if n.plugin == "org.oscairn.effects.eq":
@@ -649,6 +668,8 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
                 knob_specs.append(mod_fx)
             if rev_node:
                 knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+                if "layers" in sound.recipe:
+                    knob_specs.append(("Room Size", rev_idx, reverb_params(rev_node)[0]))
             if cat == "Bass":
                 wheel_spec = ("Mod Wheel", True, [(0, "Part Cutoff", 0.5, 0.80)])
             elif mod_fx and mod_fx[0] == "Tremolo":
@@ -732,7 +753,7 @@ class Sound:
         if recipe["model"] != "Oscairn":
             raise SystemExit(f"{recipe['name']}: the model is {recipe['model']}; this library uses only Oscairn's own")
         self.recipe, self.name = recipe, recipe["name"]
-        text = sampler_sound(recipe["instrument"], recipe.get("patch", {}), work) if "instrument" in recipe else None
+        text = sampler_sound(recipe, work) if "instrument" in recipe else None
         effects = recipe.get("effects", [])
         if len(effects) > len(self.ROLES):
             raise SystemExit(f"{self.name}: more than {len(self.ROLES)} insertion effects")

@@ -1,0 +1,53 @@
+{
+  "name": "Warm Juno Pad",
+  "category": "Pad",
+  "description": "80s polysynth pad: saw, slowly swept pulse and sub-octave through a stereo chorus.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 300
+  },
+  "params": {
+    "Level": 0.74,
+    "Osc 1 Level": 420,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 390,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Pulse Width": 140,
+    "Osc 2 Pulse Width LFO Depth": 176,
+    "Osc 3 Level": 300,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 645,
+    "Resonance": 24,
+    "Filter EG Depth": 290,
+    "Filter EG Attack": 150,
+    "Filter EG Decay": 190,
+    "Amp EG Attack": 138,
+    "Amp EG Release": 190
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I",
+        "Noise": 0,
+        "Synth Chorus/Balance": 55
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.42,
+        "Reverb 2/Decay Time": 2.0,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.26,
+        "Reverb 2/Width": 3
+      }
+    }
+  ]
+}

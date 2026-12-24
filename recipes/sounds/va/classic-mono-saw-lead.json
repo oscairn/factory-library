@@ -1,0 +1,56 @@
+{
+  "name": "Classic Mono Saw Lead",
+  "category": "Lead",
+  "description": "Bold unison saw lead over a sub octave, with a snappy filter, light glide and a dotted echo.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "Unison": 1,
+    "FilterCutoffEGSustainLevel": 300
+  },
+  "params": {
+    "Level": 1.0,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 22,
+    "Unison Detune": 5,
+    "Unison Spread": 9,
+    "Osc 1 Level": 511,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 400,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": -1200,
+    "Osc 3 Level": 0,
+    "Cutoff": 750,
+    "Resonance": 58,
+    "Filter 1 Saturator Drive": 30,
+    "Filter EG Depth": 330,
+    "Filter EG Attack": 3,
+    "Filter EG Decay": 150,
+    "Amp EG Release": 108
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.34,
+        "Wet": 0.2
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.15,
+        "Reverb 2/Decay Time": 1.1,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.14
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}
