@@ -481,6 +481,12 @@ def sound_brightness_target(sound, node_keys):
         return param_target(node_keys[0], inst, "Common/macro_depth", relative=True, start=0.25, end=0.75)[0]
     if p == "org.oscairn.sampler":
         return param_target(node_keys[0], inst, "Part Cutoff", relative=True, start=0.20, end=0.80)[0]
+    if p == "org.oscairn.matriarch":
+        return param_target(node_keys[0], inst, "Filter/Cutoff", relative=True, start=0.20, end=0.80)[0]
+    if p == "org.oscairn.la":
+        struct_val = sound.recipe.get("params", {}).get("Upper Structure", "1: S+S")
+        cutoff_key = "Upper P2/TVF/Upper P2 TVF Cutoff" if struct_val in ("3: P+S", "4: P+S Ring") else "Upper P1/TVF/Upper P1 TVF Cutoff"
+        return param_target(node_keys[0], inst, cutoff_key, relative=True, start=0.20, end=0.80)[0]
     return None
 
 
@@ -649,6 +655,49 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
                 wheel_spec = ("Mod Wheel", False, [(mod_fx[1], mod_fx[2], 0.5, 1.0)])
             else:
                 wheel_spec = ("Mod Wheel", True, [(0, "Element LFO Pitch Depth", 0.5, 0.65)])
+
+    elif p == "org.oscairn.matriarch":
+        knob_specs = [
+            ("Cutoff", 0, "Filter/Cutoff"),
+            ("Resonance", 0, "Filter/Resonance 1"),
+            ("CP3 Drive", 0, "Mixer/CP3 Drive"),
+            ("Filter Env", 0, "Filter/Filter Env Amt"),
+            ("Delay Mix", 0, "Delay/Delay Mix"),
+        ]
+        if rev_node:
+            knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+        else:
+            knob_specs.append(("Delay Time", 0, "Delay/Delay Time"))
+        if cat in ("Bass", "Synth"):
+            wheel_spec = ("Mod Wheel", True, [(0, "Filter/Cutoff", 0.5, 0.80)])
+        else:
+            wheel_spec = ("Mod Wheel", True, [
+                (0, "LFO/LFO Pitch Mod", 0.5, 0.65),
+                (0, "LFO/LFO Cutoff Mod", 0.5, 0.70),
+            ])
+
+    elif p == "org.oscairn.la":
+        la_params = sound.recipe.get("params", {})
+        struct_val = la_params.get("Upper Structure", "1: S+S")
+        key_mode = la_params.get("Key Mode", "Whole")
+        use_p2 = struct_val in ("3: P+S", "4: P+S Ring")
+        p_prefix = "Upper P2" if use_p2 else "Upper P1"
+        knob_specs = [
+            ("Cutoff", 0, f"{p_prefix}/TVF/{p_prefix} TVF Cutoff"),
+            ("Resonance", 0, f"{p_prefix}/TVF/{p_prefix} TVF Resonance"),
+            ("Tone Balance" if key_mode == "Dual" else "Partial Bal", 0,
+             "Patch/Tone Balance" if key_mode == "Dual" else "Upper/Common/Upper Partial Balance"),
+            ("Chorus", 0, "Upper/Common/Upper Chorus Balance"),
+            ("Reverb", rev_idx, reverb_params(rev_node)[1]) if rev_node else ("Reverb", 0, "Patch/Reverb Balance"),
+            ("Release", 0, f"{p_prefix}/TVA/{p_prefix} TVA ENV T5"),
+        ]
+        if key_mode == "Dual":
+            wheel_spec = ("Mod Wheel", True, [
+                (0, "Upper/Common/Upper Pitch LFO Depth", 0.5, 0.70),
+                (0, "Lower/Common/Lower Pitch LFO Depth", 0.5, 0.70),
+            ])
+        else:
+            wheel_spec = ("Mod Wheel", True, [(0, "Upper/Common/Upper Pitch LFO Depth", 0.5, 0.70)])
 
     controls, assignments = [], []
     cid = start_id
