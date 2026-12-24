@@ -49,11 +49,14 @@ def source_url(source_cfg: dict, rel_path: str) -> str:
     return f"https://raw.githubusercontent.com/{source_cfg['repo']}/{source_cfg['commit']}/{quoted}"
 
 
+ALLOWED_LICENSES = ("CC0-1.0", "Unlicense")
+
+
 def fetch_source_file(manifest: dict, source_key: str, rel_path: str, expected_sha256: str = "", allow_unpinned: bool = False) -> tuple[Path, str]:
-    """Fetches a pinned CC0-1.0 sample into build/cache/samples/, verifying its SHA-256."""
+    """Fetches a pinned public-domain (CC0-1.0 / Unlicense) sample into build/cache/samples/, verifying its SHA-256."""
     src = manifest["sources"][source_key]
-    if src.get("license") != "CC0-1.0":
-        raise SystemExit(f"refusing non-CC0 source {source_key}: {src.get('license')}")
+    if src.get("license") not in ALLOWED_LICENSES:
+        raise SystemExit(f"refusing non-public-domain source {source_key}: {src.get('license')}")
     safe_name = rel_path.replace("/", "__")
     dest = CACHE_DIR / source_key / safe_name
     if dest.is_file():
@@ -387,16 +390,23 @@ def build_instrument(name: str, manifest: dict | None = None, allow_unpinned: bo
             })
         return out
 
-    # Melodic instrument: zones sorted by root, meeting halfway across 0..127
-    raw_zones = sorted(spec["zones"], key=lambda x: x["root"])
-    roots = [z["root"] for z in raw_zones]
+    # Melodic instrument: zones sorted by (root, vel_lo), unique roots meeting halfway across 0..127
+    raw_zones = sorted(spec["zones"], key=lambda x: (x["root"], x.get("vel_lo", 1)))
+    unique_roots = sorted({z["root"] for z in raw_zones})
+    key_ranges = {}
+    for idx, r in enumerate(unique_roots):
+        lo = 0 if idx == 0 else (unique_roots[idx - 1] + r) // 2 + 1
+        hi = 127 if idx == len(unique_roots) - 1 else (r + unique_roots[idx + 1]) // 2
+        key_ranges[r] = (lo, hi)
     mode = spec.get("mode", "oneshot")
-    peak = spec.get("peak", 0.76)
+    default_peak = spec.get("peak", 0.76)
 
-    for i, z in enumerate(raw_zones):
+    for z in raw_zones:
         root = z["root"]
-        low = 0 if i == 0 else (roots[i - 1] + root) // 2 + 1
-        high = 127 if i == len(roots) - 1 else (root + roots[i + 1]) // 2
+        low, high = key_ranges[root]
+        vel_lo = z.get("vel_lo", 1)
+        vel_hi = z.get("vel_hi", 127)
+        peak = z.get("peak", default_peak)
         path, _ = fetch_source_file(manifest, z["source"], z["path"], z.get("sha256", ""), allow_unpinned)
         left, right = decode_pcm16(path)
         credit = manifest["sources"][z["source"]]["credit"]
@@ -413,7 +423,7 @@ def build_instrument(name: str, manifest: dict | None = None, allow_unpinned: bo
             left, right = normalize(left, right, peak)
             out.append({
                 "left": left, "right": right, "root": root, "low": low, "high": high,
-                "vel_lo": 1, "vel_hi": 127, "transpose": 0, "loop": True,
+                "vel_lo": vel_lo, "vel_hi": vel_hi, "transpose": 0, "loop": True,
                 "loop_start": ls, "loop_end": le, "group": 0, "credit": credit,
             })
         elif mode == "loop":
@@ -426,16 +436,16 @@ def build_instrument(name: str, manifest: dict | None = None, allow_unpinned: bo
             left, right = normalize(left, right, peak)
             out.append({
                 "left": left, "right": right, "root": root, "low": low, "high": high,
-                "vel_lo": 1, "vel_hi": 127, "transpose": 0, "loop": True,
+                "vel_lo": vel_lo, "vel_hi": vel_hi, "transpose": 0, "loop": True,
                 "loop_start": ls, "loop_end": le, "group": 0, "credit": credit,
             })
         else:
             left, right = trim_leading_silence(left, right, threshold=0.0015, preroll_ms=2.0)
-            left, right = trim_trailing_silence(left, right, threshold=0.0008, max_sec=spec.get("max_sec", 3.2), fade_ms=40.0)
+            left, right = trim_trailing_silence(left, right, threshold=0.0008, max_sec=z.get("max_sec", spec.get("max_sec", 3.2)), fade_ms=40.0)
             left, right = normalize(left, right, peak)
             out.append({
                 "left": left, "right": right, "root": root, "low": low, "high": high,
-                "vel_lo": 1, "vel_hi": 127, "transpose": 0, "loop": False,
+                "vel_lo": vel_lo, "vel_hi": vel_hi, "transpose": 0, "loop": False,
                 "loop_start": 0, "loop_end": 0, "group": 0, "credit": credit,
             })
 
@@ -492,6 +502,7 @@ INSTRUMENTS = {
         "glockenspiel",
         "timpani",
         "tubular_bells",
+        "steel_drums",
     )
 }
 

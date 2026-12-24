@@ -71,6 +71,13 @@
       "license": "CC0-1.0",
       "license_path": "LICENSE.txt",
       "credit": "FreePats Tubular Bells (CC0-1.0)"
+    },
+    "jlearman_steeldrum": {
+      "repo": "sfzinstruments/jlearman.SteelDrum",
+      "commit": "dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e",
+      "license": "Unlicense",
+      "license_path": "LICENSE",
+      "credit": "Jeff Learman jSteelDrum (Unlicense / Public Domain)"
     }
   },
   "instruments": {
@@ -1762,6 +1769,177 @@
           "source": "freepats_tubular_bells",
           "path": "samples/small/A#5.flac",
           "sha256": "e215eb393c8ed9a24575222d5cd2d8ad154e5797e49f289b1c3777305f35d8e6"
+        }
+      ]
+    },
+    "steel_drums": {
+      "kind": "melodic",
+      "description": "Hand-made Trinidadian C-tenor steelpan, 2 velocity layers across C4-B5 (Jeff Learman jSteelDrum, Unlicense).",
+      "mode": "oneshot",
+      "max_sec": 1.8,
+      "peak": 0.78,
+      "zones": [
+        {
+          "root": 60,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_060__C4_2.flac",
+          "sha256": "6e6b015fa710d7c56941adb1831ac8174d92c59edce979f4e1b3f948086d2afa"
+        },
+        {
+          "root": 60,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_060__C4_3.flac",
+          "sha256": "f16be723b06d918a11688b9ffa2813c4a9c81e6dc366d3bee69fcfcc765d5ad8"
+        },
+        {
+          "root": 63,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_063_Eb4_2.flac",
+          "sha256": "e3e50aa433c5e1dfa6d572317713fa55dca27d39b775ace8bf9ef2ca3ae8e5da"
+        },
+        {
+          "root": 63,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_063_Eb4_3.flac",
+          "sha256": "84cae8563554518f0e67d246a0dde48943aacc11ab7effd81838913a140d82ed"
+        },
+        {
+          "root": 66,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_066_Gb4_2.flac",
+          "sha256": "49e2d1dceba5b6e0a55008c499e83b429f0c8e589a9e35f143223427b4369374"
+        },
+        {
+          "root": 66,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_066_Gb4_3.flac",
+          "sha256": "44ca2ad454854b041b69c4b571d130bfdd17ad56faa93ce359ce8e3a5437dcd3"
+        },
+        {
+          "root": 69,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_069__A4_2.flac",
+          "sha256": "0742d7f48ff856caf290124625a1ef3c44353c0d06a7c99bbc955293afe0a5ed"
+        },
+        {
+          "root": 69,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/jsdb_069__A4_3.flac",
+          "sha256": "d1090c1aa561d262dd50b1cf86320161c14d04c3b6b7ac4a95343307af46e646"
+        },
+        {
+          "root": 72,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_072__C5_2.flac",
+          "sha256": "6f21cdb84a6d1a8310ab4a45cd8917c3b98ad42620f7204e8318ce36fbcd2ef4"
+        },
+        {
+          "root": 72,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_072__C5_3.flac",
+          "sha256": "db49fe21eb39a8e55d2427f2739bda4736e1ff38dfa57cb9f75360f77995a37e"
+        },
+        {
+          "root": 75,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_075_Eb5_2.flac",
+          "sha256": "862e23c304c5d8d26de63d765e79514559d26493c334103ed75c7c9a0e218b54"
+        },
+        {
+          "root": 75,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_075_Eb5_3.flac",
+          "sha256": "7d0b049cb418b813aa7069f62eae1d5a0e640bdbc6b2e616ae5b1581106ae2fd"
+        },
+        {
+          "root": 78,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_078_Gb5_2.flac",
+          "sha256": "0d602af07e4c22319d82a790d7c644d36ae69319e001c60fd5b04b8be1645e4d"
+        },
+        {
+          "root": 78,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_078_Gb5_3.flac",
+          "sha256": "fffdbcf6fa4b940503da68f0d28e9a57967f93e5a2e04a39e73be5137d5d1532"
+        },
+        {
+          "root": 81,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_081__A5_2.flac",
+          "sha256": "727dbb9cc98b27a38b3b0f2a3c142b8c8755241c328f1ac5218eb5759042f398"
+        },
+        {
+          "root": 81,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_081__A5_3.flac",
+          "sha256": "9f22d5f625c69fd398697b7ba8a9a0afe67e2383bca671df5b00402bb0d50757"
+        },
+        {
+          "root": 83,
+          "vel_lo": 1,
+          "vel_hi": 76,
+          "peak": 0.72,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_083__B5_2.flac",
+          "sha256": "eae636037934c7d0113e21bdf5d67a3c56452c7d5ffae94d08884ac4c49933b6"
+        },
+        {
+          "root": 83,
+          "vel_lo": 77,
+          "vel_hi": 127,
+          "peak": 0.82,
+          "source": "jlearman_steeldrum",
+          "path": "flac/SteelDrum_083__B5_3.flac",
+          "sha256": "cf1f3198aa811794599b438965186313fd7ed2bb1f800396b04d3f4275a42bc3"
         }
       ]
     }

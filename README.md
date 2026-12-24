@@ -1,7 +1,7 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 104 effects-dressed **Sounds**, 125 **Performances**
-(104 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
+The official starter sound pack for [Oscairn](https://oscairn.org): 105 effects-dressed **Sounds**, 126 **Performances**
+(105 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
@@ -38,8 +38,8 @@ version publishes them as a GitHub release.
 ## Sample Sources & Credits
 
 All audio samples packaged in the Oscairn Factory Library are dedicated to the public domain under **CC0-1.0 Universal**
-and pinned by commit and SHA-256 in [`tools/sample-sources.json`](tools/sample-sources.json). Full license text is in
-[`LICENSE-SAMPLES`](LICENSE-SAMPLES).
+or **The Unlicense** and pinned by commit and SHA-256 in [`tools/sample-sources.json`](tools/sample-sources.json). Full
+license text is in [`LICENSE-SAMPLES`](LICENSE-SAMPLES).
 
 | Source | Upstream Repository | License | Instruments |
 | --- | --- | --- | --- |
@@ -53,7 +53,8 @@ and pinned by commit and SHA-256 in [`tools/sample-sources.json`](tools/sample-s
 | **FreePats Synth Pad Choir** | [freepats/synth-pad-choir](https://github.com/freepats/synth-pad-choir) | [CC0-1.0](https://github.com/freepats/synth-pad-choir/blob/b801f7fc3eee44f575cd480750aea4f6a16a07a9/LICENSE.txt) | Synth Choir |
 | **FreePats Timpani** | [freepats/timpani](https://github.com/freepats/timpani) | [CC0-1.0](https://github.com/freepats/timpani/blob/21e505407fc6c43bdaa801ce57ff6a3a16dbe8b0/LICENSE.txt) | Concert Timpani |
 | **FreePats Tubular Bells** | [freepats/tubular-bells1](https://github.com/freepats/tubular-bells1) | [CC0-1.0](https://github.com/freepats/tubular-bells1/blob/7809b71545dab785a424280c67642a4b8c7b1cdd/LICENSE.txt) | Tubular Bells |
+| **Jeff Learman jSteelDrum** | [sfzinstruments/jlearman.SteelDrum](https://github.com/sfzinstruments/jlearman.SteelDrum) | [Unlicense](https://github.com/sfzinstruments/jlearman.SteelDrum/blob/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/LICENSE) | Steel Drums |
 | **Oscairn Procedural Drum Synthesis** | [`tools/sample_catalog.py`](tools/sample_catalog.py) | [CC0-1.0](LICENSE-SAMPLES) | Electronic 909 Kit, 808 Cowbell |
 
 ## License
-The recipes, phrases and tools: MIT ([LICENSE](LICENSE)). The packaged samples: CC0 1.0 ([LICENSE-SAMPLES](LICENSE-SAMPLES)).
+The recipes, phrases and tools: MIT ([LICENSE](LICENSE)). The packaged samples: CC0-1.0 & Unlicense ([LICENSE-SAMPLES](LICENSE-SAMPLES)).
