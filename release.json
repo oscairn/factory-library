@@ -4,7 +4,7 @@
   "name": "Oscairn Factory Library",
   "summary": "Starter Sounds, Performances and a Setlist for every official Oscairn instrument, effect and arpeggiator.",
   "tags": ["library", "sounds", "performances"],
-  "license": "MIT AND CC0-1.0",
+  "license": "MIT AND CC0-1.0 AND Unlicense",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
     "commit": "a4ec22af597ee059c2fc1a752992546a7da4bd6a",
