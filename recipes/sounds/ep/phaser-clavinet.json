@@ -1,0 +1,38 @@
+{
+  "name": "Phaser Clavinet",
+  "category": "Clavinet",
+  "description": "Funky clavinet swirling through a stereo phaser and combo amp.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Clavinet",
+    "Level": 2,
+    "Hardness": 0.75,
+    "Velocity": 0.7,
+    "Treble": 3,
+    "Damper": 0.55,
+    "Drive": 0.25
+  },
+  "effects": [
+    {
+      "name": "Phaser",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Phaser",
+        "2304 Speed": 0.45,
+        "2306 Depth": 82,
+        "2307 Feedback": 55
+      }
+    },
+    {
+      "name": "Clean Combo",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Clean Combo",
+        "Clean Combo/Volume": 5,
+        "Clean Combo/Treble": 5,
+        "Clean Combo/Output Level": 78
+      }
+    }
+  ]
+}

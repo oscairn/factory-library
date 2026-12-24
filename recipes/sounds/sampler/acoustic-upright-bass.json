@@ -1,0 +1,28 @@
+{
+  "name": "Acoustic Upright Bass",
+  "category": "Bass",
+  "description": "Woody pizzicato acoustic double bass recorded in a natural room.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "bass_upright",
+  "patch": {
+    "ampeg_release": 52
+  },
+  "params": {
+    "Level": 0.9
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.25,
+        "Reverb 1/Decay Time": -1.1,
+        "Reverb 1/HF Damping": 0.45,
+        "Reverb 1/Mix": 0.1
+      }
+    }
+  ],
+  "test": [36]
+}

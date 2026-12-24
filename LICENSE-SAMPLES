@@ -1,3 +1,82 @@
+Oscairn Factory Library — Sample Licenses (CC0-1.0 & Unlicense)
+
+All audio samples packaged in the Oscairn Factory Library are dedicated to the
+public domain under Creative Commons Zero 1.0 Universal (CC0-1.0) or The
+Unlicense.
+
+Upstream public-domain sample sources (pinned by commit and SHA-256 in tools/sample-sources.json):
+
+- Versilian Studios Chamber Orchestra 2 Community Edition (VSCO 2 CE)
+  Repository: https://github.com/sgossner/VSCO-2-CE
+  Commit:     440300901dfe9275fd84e0b7763af1f8443ae62e
+  License:    CC0-1.0 (LICENSE)
+  Used for:   strings, harp, bass_upright, brass, flute, marimba, xylophone, glockenspiel
+
+- Versilian Community Sample Library (VCSL)
+  Repository: https://github.com/sgossner/VCSL
+  Commit:     c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
+  License:    CC0-1.0 (LICENSE)
+  Used for:   vibraphone
+
+- Versilian Studios & Karoryfer Virtuosity Drums
+  Repository: https://github.com/sfzinstruments/virtuosity_drums
+  Commit:     9f04cf9a734527edfbb0a4eee1f674e45bbf71bc
+  License:    CC0-1.0 (LICENSE)
+  Used for:   drums_acoustic, drums_jazz
+
+- FreePats Electric Bass YR
+  Repository: https://github.com/freepats/electric-bass-YR
+  Commit:     8dcb7ea9116f417273ef8c030d15e7b3aa654301
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   bass_finger, bass_pick
+
+- FreePats Spanish Classical Guitar
+  Repository: https://github.com/freepats/spanish-classical-guitar
+  Commit:     6f4eb1b092acc88f5448cea1a0001bd07b971af8
+  License:    CC0-1.0 (LICENSE)
+  Used for:   guitar_nylon
+
+- FreePats Electric Guitar FSBS Clean
+  Repository: https://github.com/freepats/electric-guitar-FSBS-clean
+  Commit:     192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   guitar_clean
+
+- FreePats Synthesizer Percussion
+  Repository: https://github.com/freepats/synthesizer-percussion
+  Commit:     39bbabce8e0e10aa259d5d94fca329f668733185
+  License:    CC0-1.0 (LICENSE)
+  Used for:   drums_808, drums_acoustic (clap)
+
+- FreePats Synth Pad Choir
+  Repository: https://github.com/freepats/synth-pad-choir
+  Commit:     b801f7fc3eee44f575cd480750aea4f6a16a07a9
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   choir
+
+- FreePats Timpani
+  Repository: https://github.com/freepats/timpani
+  Commit:     21e505407fc6c43bdaa801ce57ff6a3a16dbe8b0
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   timpani
+
+- FreePats Tubular Bells
+  Repository: https://github.com/freepats/tubular-bells1
+  Commit:     7809b71545dab785a424280c67642a4b8c7b1cdd
+  License:    CC0-1.0 (LICENSE.txt)
+  Used for:   tubular_bells
+
+- Jeff Learman jSteelDrum (Hand-made Trinidadian C-Tenor Steelpan)
+  Repository: https://github.com/sfzinstruments/jlearman.SteelDrum
+  Commit:     dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e
+  License:    Unlicense (LICENSE)
+  Used for:   steel_drums
+
+- Oscairn Factory Library procedural drum synthesis (drums_909, 808 cowbell)
+  License:    CC0-1.0
+
+--------------------------------------------------------------------------------
+
 Creative Commons Legal Code
 
 CC0 1.0 Universal
@@ -119,3 +198,32 @@ express Statement of Purpose.
  d. Affirmer understands and acknowledges that Creative Commons is not a
     party to this document and has no duty or obligation with respect to
     this CC0 or use of the Work.
+
+--------------------------------------------------------------------------------
+
+The Unlicense
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>

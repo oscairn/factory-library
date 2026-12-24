@@ -1,0 +1,29 @@
+{
+  "name": "Ambient Ballad Grand",
+  "category": "Piano",
+  "description": "Soft hammers and rich string resonance blooming in a lush concert hall.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 2,
+    "Hammer Hardness": -40,
+    "Velocity Curve": -15,
+    "String Resonance": 4,
+    "Tone": -15,
+    "Stereo Width": 150,
+    "Board Decay": 130
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.65,
+        "Reverb 2/Decay Time": 3.2,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.34
+      }
+    }
+  ]
+}

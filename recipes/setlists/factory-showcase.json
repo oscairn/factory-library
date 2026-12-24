@@ -1,6 +1,6 @@
 {
   "name": "Factory Showcase",
-  "description": "Every Performance of the factory library, in an order to try them in.",
+  "description": "Key starter Sounds, multi-part layers, splits and VA+FM hybrids to try first.",
   "display": {
     "mode": "grid",
     "columns": 4,
@@ -9,11 +9,42 @@
   "pages": [
     {
       "name": "Keys and layers",
-      "performances": ["Solo Concert Grand", "Piano + Warm Pad", "EP + Strings Layer", "Felt Piano + Choir", "FM Bell + Pad", "Harp Arpeggio + Strings", "Cathedral Organ", "Rock Organ"]
+      "performances": [
+        "Concert Grand",
+        "Piano + Warm Pad",
+        "EP + Strings Layer",
+        "Felt Piano + Choir",
+        "FM Bell + Pad",
+        "Harp Arpeggio + Strings",
+        "Cathedral Organ",
+        "Rock Organ"
+      ]
     },
     {
       "name": "Splits and grooves",
-      "performances": ["Bass / EP Split", "Lead / Pad Split", "Funky Clav + Brass", "Jazz Organ Trio", "Synthwave Arp + Bass", "Full Band Split"]
+      "performances": [
+        "Bass / EP Split",
+        "Lead / Pad Split",
+        "Funky Clav + Brass",
+        "Jazz Organ Trio",
+        "Synthwave Arp + Bass",
+        "Full Band Split",
+        "Moog Mono Lead",
+        "Moog Fat Sub Bass"
+      ]
+    },
+    {
+      "name": "VA + FM hybrids",
+      "performances": [
+        "VA + FM Shimmer Pad",
+        "VA + FM Screaming Lead",
+        "VA + FM Hybrid Synth Strings",
+        "VA + FM Super Brass",
+        "VA + FM Poly Keys",
+        "FM Lately Solid Bass",
+        "Ensemble String Machine",
+        "Rock Stage Grand"
+      ]
     }
   ]
 }

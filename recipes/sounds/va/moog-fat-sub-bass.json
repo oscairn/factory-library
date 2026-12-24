@@ -1,0 +1,37 @@
+{
+  "name": "Moog Fat Sub Bass",
+  "category": "Bass",
+  "description": "Classic punchy 24 dB ladder synth bass with saturated low end.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 120,
+    "AmplitudeEGSustainLevel": 420
+  },
+  "params": {
+    "Level": 0.85,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 12,
+    "Osc 1 Level": 480,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 440,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Frequency (cents)": -1200,
+    "Osc 3 Level": 380,
+    "Osc 3 Wave": "Triangle",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 360,
+    "Resonance": 55,
+    "Filter 1 Saturator Drive": 35,
+    "Filter EG Depth": 370,
+    "Filter EG Attack": 0,
+    "Filter EG Decay": 125,
+    "Amp EG Attack": 0,
+    "Amp EG Decay": 165,
+    "Amp EG Release": 85
+  },
+  "effects": [],
+  "test": [
+    36
+  ]
+}

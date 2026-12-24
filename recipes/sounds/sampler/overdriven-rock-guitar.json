@@ -1,0 +1,41 @@
+{
+  "name": "Overdriven Rock Guitar",
+  "category": "Guitar",
+  "description": "Crunchy rock electric guitar driven hard through a British lead stack.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "guitar_clean",
+  "patch": {
+    "ampeg_release": 55
+  },
+  "params": {
+    "Level": 0.85
+  },
+  "effects": [
+    {
+      "name": "Lead Stack",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Lead Stack",
+        "Lead Stack/Preamp": 6.5,
+        "Lead Stack/Bass": 5.5,
+        "Lead Stack/Middle": 6.0,
+        "Lead Stack/Treble": 6.2,
+        "Lead Stack/Master": 6.5,
+        "Lead Stack/Output Level": 78
+      }
+    },
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.3,
+        "Reverb 1/Decay Time": -0.8,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ],
+  "test": [45, 52, 57]
+}

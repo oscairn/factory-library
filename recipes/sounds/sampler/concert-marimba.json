@@ -1,0 +1,28 @@
+{
+  "name": "Concert Marimba",
+  "category": "Mallet",
+  "description": "Warm, woody multi-sampled rosewood concert marimba with natural hall resonance.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "marimba",
+  "patch": {
+    "ampeg_release": 68
+  },
+  "params": {
+    "Level": 0.82
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.32,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.2
+      }
+    }
+  ],
+  "test": [48, 55, 60, 64]
+}

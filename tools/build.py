@@ -29,7 +29,7 @@ import zipfile
 from pathlib import Path
 
 import clap_host as host
-import samples
+import sample_catalog as samples
 
 ROOT = Path(__file__).resolve().parent.parent
 RELEASE = json.loads((ROOT / "release.json").read_text())
@@ -144,14 +144,21 @@ def make_waveform(zones, work):
         wav, osp = work / "zone.wav", work / "zone.osp"
         osp.unlink(missing_ok=True)
         with wave.open(str(wav), "wb") as w:
-            data = samples.pcm(zone)
-            w.setparams((2 if zone["right"] else 1, 2, samples.RATE, 0, "NONE", ""))
-            w.writeframes(struct.pack(f"<{len(data)}h", *data))
-        sample = samplepack("pack", "-o", osp, "--credit", CREDIT, wav).split()[0]
-        shutil.copyfile(osp, TREE / SAMPLE / f"{sample}.osp")
-        end = len(zone["left"]) if zone["loop"] else 0
+            w.setparams((2 if zone["right"] is not None else 1, 2, samples.RATE, 0, "NONE", ""))
+            w.writeframes(samples.pcm16_interleaved(zone))
+        credit = zone.get("credit", CREDIT)
+        sample = samplepack("pack", "-o", osp, "--credit", credit, wav).split()[0]
+        dst = TREE / SAMPLE / f"{sample}.osp"
+        if not dst.exists():
+            shutil.copyfile(osp, dst)
+        loop = bool(zone.get("loop"))
+        loop_start = zone.get("loop_start", 0) if loop else 0
+        loop_end = (zone.get("loop_end") or len(zone["left"])) if loop else 0
         # keys, velocities, root, transpose, loop, 0; then after the sample: 0, tune, level, pan, 0, start, end, loop start and end
-        bank = (zone["low"], zone["high"], 1, 127, zone["root"], 0, int(zone["loop"]), 0), (0, 0, 0, 0, 0, 0, 0, 0, end)
+        bank = (
+            (zone["low"], zone["high"], zone.get("vel_lo", 1), zone.get("vel_hi", 127), zone["root"], zone.get("transpose", 0), int(loop), 0),
+            (0, 0, 0, 0, 0, 0, 0, loop_start, loop_end),
+        )
         banks.append((bank, bytes.fromhex(sample)))
     banks.sort(key=lambda b: struct.pack("<5BbBB", *b[0][0]) + b[1])
     for _, sample in banks:
@@ -169,19 +176,30 @@ def make_waveform(zones, work):
     return waveform
 
 
+_SAMPLER_CACHE = {}
+
+
 def sampler_sound(instrument, patch, work):
     """The Sampler's text form of a sound on one of samples.INSTRUMENTS."""
-    zones = samples.INSTRUMENTS[instrument]()
-    lines, elements = [], []
-    if instrument == "drums":  # a waveform and an element a key
-        lines.append("part drum_kit=1")
-        for i, zone in enumerate(zones, 1):
-            lines.append(f"waveform {make_waveform([{**zone, 'low': 0, 'high': 127}], work)}")
-            cut = f" alternate_group={zone['group']}" if zone["group"] else ""
-            elements.append(f"element waveform={i} key_lo={zone['low']} key_hi={zone['high']}{cut}")
-    else:
-        lines.append(f"waveform {make_waveform(zones, work)}")
-        elements.append("element waveform=1")
+    if instrument not in _SAMPLER_CACHE:
+        zones = samples.INSTRUMENTS[instrument]()
+        lines, elements = [], []
+        if samples.is_drum_instrument(instrument):  # a waveform (with any velocity layers) and an element per MIDI key
+            lines.append("part drum_kit=1")
+            by_key = {}
+            for zone in zones:
+                by_key.setdefault(zone["low"], []).append(zone)
+            for i, (key, key_zones) in enumerate(by_key.items(), 1):
+                wf = make_waveform([{**z, "low": 0, "high": 127} for z in key_zones], work)
+                lines.append(f"waveform {wf}")
+                group = next((z.get("group", 0) for z in key_zones if z.get("group")), 0)
+                cut = f" alternate_group={group}" if group else ""
+                elements.append(f"element waveform={i} key_lo={key} key_hi={key}{cut}")
+        else:
+            lines.append(f"waveform {make_waveform(zones, work)}")
+            elements.append("element waveform=1")
+        _SAMPLER_CACHE[instrument] = (lines, elements)
+    lines, elements = _SAMPLER_CACHE[instrument]
     values = "".join(f" {k}={v}" for k, v in patch.items())
     return "\n".join(["oscairn-sampler-sound/1", *lines, *(e + values for e in elements)]) + "\n"
 
@@ -279,8 +297,19 @@ def make_state(recipe, phrase=None, sound_text=None):
         set_params(p, recipe.get("params", {}))
         state = p.save()
         inputs, outputs = p.ports(True), p.ports(False)
+        param_meta = {}
+        for i, info in p.params().items():
+            param_meta[i] = {
+                "id": i,
+                "module": info.module.decode(),
+                "name": info.name.decode(),
+                "min": float(info.min),
+                "max": float(info.max),
+                "value": float(p.value(i)),
+                "stepped": bool(info.flags & 1),
+            }
         facts = {"version": p.version, "inputs": inputs, "outputs": outputs, "instrument": bool(outputs) and not inputs,
-                 "contexts": p.contexts() is not None}
+                 "contexts": p.contexts() is not None, "params": param_meta}
     maker = MAKER_MODEL.search(state)
     if maker:
         raise SystemExit(f"{plugin}: its model is {maker[0].decode()}: choose a type whose built-in model is Oscairn's own")
@@ -293,8 +322,23 @@ def make_state(recipe, phrase=None, sound_text=None):
 
 class Node:
     def __init__(self, recipe, name, role=None, **extra):
-        self.plugin, self.name, self.role = recipe["plugin"], name, role
+        self.recipe, self.plugin, self.name, self.role = recipe, recipe["plugin"], name, role
         self.state, self.facts = make_state(recipe, **extra)
+
+    def param_info(self, key):
+        """(param_id, normalized_value, meta) for a parameter key matching Name, Module/Name, or 'id Name'."""
+        params = self.facts["params"]
+        hits = [i for i, m in params.items() if key in (m["name"], f"{m['module']}/{m['name']}", f"{i} {m['name']}")]
+        if len(hits) != 1:
+            raise SystemExit(f"{self.plugin}: {len(hits)} parameters match control key {key!r}")
+        m = params[hits[0]]
+        span = m["max"] - m["min"]
+        norm = max(0.0, min(1.0, (m["value"] - m["min"]) / span)) if span > 0 else 0.0
+        return hits[0], round(norm, 6), m
+
+    def has_param(self, key):
+        params = self.facts["params"]
+        return sum(1 for i, m in params.items() if key in (m["name"], f"{m['module']}/{m['name']}", f"{i} {m['name']}")) == 1
 
     def document(self, key):
         node = {"key": key, "name": self.name,
@@ -353,6 +397,285 @@ def judge(name, audio):
     return not wrong
 
 
+# ---- controls, mod wheel and pitch bend ----
+
+def param_target(node_key, node, param_key, relative=False, start=0.0, end=1.0, curve="linear"):
+    param_id, norm, _ = node.param_info(param_key)
+    return {"kind": "parameter", "node": node_key, "param": param_id, "start": float(start), "end": float(end),
+            "curve": curve, "relative": bool(relative), "base": norm, "offIn": []}, norm
+
+
+def find_effect(nodes, *plugins):
+    for idx in range(1, len(nodes)):
+        if nodes[idx].plugin in plugins:
+            return idx, nodes[idx]
+    return None, None
+
+
+def reverb_params(node):
+    kind = node.recipe.get("params", {}).get("Type", "Hall")
+    if kind == "Room":
+        return "Reverb 1/Size", "Reverb 1/Mix"
+    return "Reverb 2/Room Size", "Reverb 2/Mix"
+
+
+def mod_effect_control(nodes):
+    for idx in range(1, len(nodes)):
+        n = nodes[idx]
+        if n.plugin == "org.oscairn.delay":
+            return ("Delay", idx, "Wet")
+        if n.plugin == "org.oscairn.effects.delay":
+            return ("Delay", idx, "Analog Delay/Mix")
+        if n.plugin == "org.oscairn.effects.chorus":
+            t = n.recipe.get("params", {}).get("Type", "")
+            if t == "Synth Chorus":
+                return ("Chorus", idx, "Synth Chorus/Balance")
+            if t == "Dimension":
+                return ("Chorus", idx, "Dimension/Effect Level")
+            if t == "Phaser":
+                return ("Phaser", idx, "2306 Depth")
+            if t == "Ensemble Tremolo":
+                return ("Tremolo", idx, "Ensemble Tremolo/Tremolo Depth")
+        if n.plugin == "org.oscairn.effects.eq":
+            t = n.recipe.get("params", {}).get("Type", "")
+            if t == "Touch Wah":
+                return ("Wah Sens", idx, "Touch Wah/Sensitivity")
+            if t == "Auto Wah":
+                return ("Wah Speed", idx, "Auto Wah/Speed")
+    return None
+
+
+def is_drum_recipe(recipe):
+    return recipe.get("category") in ("Drums", "Percussion") or (
+        "instrument" in recipe and samples.is_drum_instrument(recipe["instrument"])
+    )
+
+
+def sound_receive(recipe):
+    if "receive" in recipe:
+        return dict(recipe["receive"])
+    if recipe["plugin"] == "org.oscairn.classical-organ":
+        return {"pitchBend": "none"}
+    if is_drum_recipe(recipe):
+        return {"pitchBend": "none"}
+    return {}
+
+
+def sound_brightness_target(sound, node_keys):
+    """Primary tone/brightness target for multi-part Performance Brightness macro, or None (e.g. drums)."""
+    inst = sound.nodes[0]
+    p = inst.plugin
+    if is_drum_recipe(sound.recipe):
+        return None
+    if p == "org.oscairn.piano":
+        return param_target(node_keys[0], inst, "Tone/Tone", relative=True, start=0.25, end=0.75)[0]
+    if p == "org.oscairn.ep":
+        return param_target(node_keys[0], inst, "Preamp/Treble", relative=True, start=0.25, end=0.75)[0]
+    if p == "org.oscairn.organ":
+        return param_target(node_keys[0], inst, "Key Click", relative=True, start=0.25, end=0.75)[0]
+    if p == "org.oscairn.classical-organ":
+        return param_target(node_keys[0], inst, "Expression/Swell", relative=True, start=0.25, end=0.75)[0]
+    if p == "org.oscairn.va":
+        return param_target(node_keys[0], inst, "Cutoff", relative=True, start=0.20, end=0.80)[0]
+    if p == "org.oscairn.fm":
+        return param_target(node_keys[0], inst, "Common/macro_depth", relative=True, start=0.25, end=0.75)[0]
+    if p == "org.oscairn.sampler":
+        return param_target(node_keys[0], inst, "Part Cutoff", relative=True, start=0.20, end=0.80)[0]
+    return None
+
+
+def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1, include_part_on_assign=True):
+    """Returns (controls, assignments, next_id) for a Sound's 4-6 knobs and Mod Wheel (wheel:2)."""
+    nodes = sound.nodes
+    inst = nodes[0]
+    p = inst.plugin
+    cat = sound.recipe.get("category", "")
+    rev_idx, rev_node = find_effect(nodes, "org.oscairn.effects.reverb")
+    rot_idx, rot_node = find_effect(nodes, "org.oscairn.rotary")
+    amp_idx, amp_node = find_effect(nodes, "org.oscairn.effects.amp-chain")
+    mod_fx = mod_effect_control(nodes)
+
+    knob_specs = []
+    wheel_spec = None  # (name, passes, [(node_idx, param_key, start, end), ...])
+
+    if p == "org.oscairn.piano":
+        knob_specs = [
+            ("Tone", 0, "Tone/Tone"),
+            ("Hammer", 0, "Hammer/Hammer Hardness"),
+            ("Resonance", 0, "Strings/String Resonance"),
+            ("Width", 0, "Soundboard/Stereo Width"),
+        ]
+        if rev_node:
+            knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+        wheel_spec = ("Mod Wheel", True, [(0, "Tone/Tone", 0.5, 0.65)])
+
+    elif p == "org.oscairn.ep":
+        ep_type = sound.recipe.get("params", {}).get("Type", "Tine")
+        if ep_type == "Clavinet":
+            knob_specs = [
+                ("Hardness", 0, "Tone/Hardness"),
+                ("Damper", 0, "Damper/Damper"),
+                ("Drive", 0, "Preamp/Drive"),
+            ]
+            if mod_fx:
+                knob_specs.append(mod_fx)
+            if amp_node:
+                amp_t = amp_node.recipe.get("params", {}).get("Type", "")
+                if amp_t == "Clean Combo":
+                    knob_specs.append(("Amp Drive", amp_idx, "Clean Combo/Volume"))
+                elif amp_t == "Two-Channel Combo":
+                    knob_specs.append(("Amp Drive", amp_idx, "Two-Channel Combo/Normal"))
+            if rev_node:
+                knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+            if mod_fx:
+                wheel_spec = ("Mod Wheel", False, [(mod_fx[1], mod_fx[2], 0.5, 1.0)])
+            else:
+                wheel_spec = ("Mod Wheel", True, [(0, "Preamp/Treble", 0.5, 0.8)])
+        else:
+            knob_specs = [
+                ("Tremolo", 0, "Tremolo/Tremolo Depth"),
+                ("Trem Rate", 0, "Tremolo/Tremolo Rate"),
+                ("Drive", 0, "Preamp/Drive"),
+                ("Bell" if ep_type == "Tine" else "Hardness", 0, "Tone/Bell" if ep_type == "Tine" else "Tone/Hardness"),
+            ]
+            if mod_fx:
+                knob_specs.append(mod_fx)
+            if rev_node:
+                knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+            wheel_spec = ("Mod Wheel", False, [(0, "Tremolo/Tremolo Depth", 0.5, 1.0)])
+
+    elif p == "org.oscairn.organ":
+        if rot_node:
+            knob_specs.append(("Rotary Speed", rot_idx, "Speed/Speed"))
+            knob_specs.append(("Drive", rot_idx, "Drive/Drive"))
+        knob_specs.append(("Key Click", 0, "Key Click"))
+        knob_specs.append(("Percussion", 0, "Percussion"))
+        if rev_node:
+            knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+        if rot_node:
+            _, rot_norm, _ = rot_node.param_info("Speed/Speed")
+            end = -0.5 if rot_norm >= 0.5 else 1.5
+            wheel_spec = ("Mod Wheel", False, [(rot_idx, "Speed/Speed", 0.5, end)])
+
+    elif p == "org.oscairn.classical-organ":
+        knob_specs = [
+            ("Swell", 0, "Expression/Swell"),
+            ("Chiff", 0, "Wind/Chiff"),
+        ]
+        if rev_node:
+            size_p, mix_p = reverb_params(rev_node)
+            knob_specs.append(("Room Size", rev_idx, size_p))
+            knob_specs.append(("Reverb", rev_idx, mix_p))
+        knob_specs.append(("Tremulant", 0, "Tremulants/Swell Tremulant"))
+        _, sw_norm, _ = inst.param_info("Expression/Swell")
+        sw_end = 0.0 if sw_norm >= 0.9 else 1.0
+        wheel_spec = ("Mod Wheel", False, [(0, "Expression/Swell", 0.5, sw_end)])
+
+    elif p == "org.oscairn.va":
+        knob_specs = [
+            ("Cutoff", 0, "Cutoff"),
+            ("Resonance", 0, "Resonance"),
+            ("Attack", 0, "Amp EG Attack"),
+            ("Release", 0, "Amp EG Release"),
+        ]
+        if mod_fx:
+            knob_specs.append(mod_fx)
+        else:
+            knob_specs.append(("Filter Env", 0, "Filter EG Depth"))
+        if rev_node:
+            knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+        else:
+            knob_specs.append(("Drive", 0, "Filter 1 Saturator Drive"))
+        if cat in ("Bass", "Synth"):
+            wheel_spec = ("Mod Wheel", True, [(0, "Cutoff", 0.5, 0.80)])
+        else:
+            wheel_spec = ("Mod Wheel", True, [
+                (0, "Osc 1 Pitch LFO Depth", 0.5, 0.62),
+                (0, "Osc 2 Pitch LFO Depth", 0.5, 0.62),
+                (0, "Osc 3 Pitch LFO Depth", 0.5, 0.62),
+            ])
+
+    elif p == "org.oscairn.fm":
+        knob_specs = [
+            ("Brightness", 0, "Common/macro_depth"),
+            ("Feedback", 0, "Common/feedback"),
+            ("Attack", 0, "Common/macro_attack"),
+            ("Release", 0, "Common/macro_release"),
+        ]
+        if mod_fx:
+            knob_specs.append(mod_fx)
+        else:
+            knob_specs.append(("Texture", 0, "Common/macro_texture"))
+        if rev_node:
+            knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+        if cat in ("Bass", "Pluck"):
+            wheel_spec = ("Mod Wheel", True, [(0, "Common/macro_depth", 0.5, 0.75)])
+        else:
+            wheel_spec = ("Mod Wheel", True, [(0, "Common/lfo_pitch_depth", 0.5, 0.85)])
+
+    elif p == "org.oscairn.sampler":
+        if is_drum_recipe(sound.recipe):
+            knob_specs = [
+                ("Tone", 0, "Part Cutoff"),
+                ("Decay", 0, "Part AEG Decay"),
+                ("Release", 0, "Part AEG Release"),
+            ]
+            if rev_node:
+                knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+            wheel_spec = None  # intentionally unmapped on drums
+        else:
+            knob_specs = [
+                ("Cutoff", 0, "Part Cutoff"),
+                ("Attack", 0, "Part AEG Attack"),
+                ("Release", 0, "Part AEG Release"),
+            ]
+            if amp_node:
+                amp_t = amp_node.recipe.get("params", {}).get("Type", "")
+                amp_param = {
+                    "Clean Combo": "Clean Combo/Volume",
+                    "Two-Channel Combo": "Two-Channel Combo/Normal",
+                    "Lead Stack": "Lead Stack/Preamp",
+                    "High-Gain Head": "High-Gain Head/Gain",
+                }.get(amp_t)
+                if amp_param:
+                    knob_specs.append(("Amp Drive", amp_idx, amp_param))
+            if mod_fx:
+                knob_specs.append(mod_fx)
+            if rev_node:
+                knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+            if cat == "Bass":
+                wheel_spec = ("Mod Wheel", True, [(0, "Part Cutoff", 0.5, 0.80)])
+            elif mod_fx and mod_fx[0] == "Tremolo":
+                wheel_spec = ("Mod Wheel", False, [(mod_fx[1], mod_fx[2], 0.5, 1.0)])
+            else:
+                wheel_spec = ("Mod Wheel", True, [(0, "Element LFO Pitch Depth", 0.5, 0.65)])
+
+    controls, assignments = [], []
+    cid = start_id
+    for k_idx, (label, n_idx, p_key) in enumerate(knob_specs[:6], 1):
+        tgt, norm = param_target(node_keys[n_idx], nodes[n_idx], p_key, relative=False, start=0.0, end=1.0)
+        controls.append({"id": cid, "part": knob_part, "name": label, "value": norm, "targets": [tgt]})
+        a = {"control": f"knob:{k_idx}", "kind": "control", "id": cid}
+        if include_part_on_assign:
+            a["part"] = knob_part
+        assignments.append(a)
+        cid += 1
+
+    if wheel_spec:
+        w_name, passes, w_targets = wheel_spec
+        tgts = [param_target(node_keys[ni], nodes[ni], pk, relative=True, start=st, end=en)[0] for ni, pk, st, en in w_targets]
+        controls.append({"id": cid, "part": wheel_part, "name": w_name, "value": 0.0, "targets": tgts})
+        a = {"control": "wheel:2", "kind": "control", "id": cid}
+        if include_part_on_assign:
+            a["part"] = wheel_part
+        if passes:
+            a["passes"] = True
+        assignments.append(a)
+        cid += 1
+
+    return controls, assignments, cid
+
+
 class Sound:
     ROLES = ("insertion-a", "insertion-b")
 
@@ -366,6 +689,7 @@ class Sound:
             raise SystemExit(f"{self.name}: more than {len(self.ROLES)} insertion effects")
         self.nodes = [Node(recipe, self.name, sound_text=text)]
         self.nodes += [Node(e, e["name"], role) for e, role in zip(effects, self.ROLES)]
+        self.receive = sound_receive(recipe)
         self.info = new_info("sound", recipe, [recipe["category"], self.nodes[0].plugin])
 
     def play(self, frames, notes, tempo=120.0):
@@ -376,9 +700,10 @@ class Sound:
 
     def write(self):
         keys = [f"node-{i}" for i in range(1, len(self.nodes) + 1)]
+        controls, assignments, _ = build_sound_controls(self, keys, start_id=1, knob_part=1, wheel_part=1, include_part_on_assign=False)
         document = {"format": "oscairn.sound", "version": 9, "info": None, "libraries": [], "dependencies": {"items": []},
                     "nodes": [n.document(k) for n, k in zip(self.nodes, keys)], "wires": [], "part": {"chain": keys, "splits": []},
-                    "mappings": [], "controls": [], "assignments": [], "lock": {"plugins": []}}
+                    "mappings": [], "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
         write_item("Sounds", ".osound", document, self.info, {p: d for n, k in zip(self.nodes, keys) for p, d in n.files(k).items()})
 
 
@@ -436,19 +761,24 @@ class Performance:
             files.update(node.files(key))
             return key
 
-        def seat(number, name, kind, chain, level=1.0, pan=0.0, zones=(), sends=(), came_from=None):
-            parts.append({"id": number, "name": name,
-                          "input": {"kind": kind, "port": 0, "zones": list(zones), "devices": [], "maxNotes": 0, "reserve": 0, "priority": 0},
+        def seat(number, name, kind, chain, level=1.0, pan=0.0, zones=(), sends=(), came_from=None, receive=None):
+            inp = {"kind": kind, "port": 0, "zones": list(zones), "devices": [], "maxNotes": 0, "reserve": 0, "priority": 0}
+            if receive:
+                inp["receive"] = receive
+            parts.append({"id": number, "name": name, "input": inp,
                           "chain": chain, "splits": [], "output": 0, "level": level, "pan": pan, "mute": False, "solo": False, "bus": 0,
                           "sends": [{"bus": b, "level": x} for b, x in sends], "midiOut": {"devices": [], "channel": 0}, "key": None, "from": came_from})
         bus_chains = [(bus_ids[name], name, [add(node)]) for name, node in self.buses.items()]
         bus_keys = {number: chain[0] for number, _, chain in bus_chains}
+        part_sound_keys = []
         for number, (part, sound, arp) in enumerate(self.parts, 1):
             low, high = part.get("keys", (0, 127))
             zone = {"keys": [low, high], "velocities": [1 / 127, 1.0], "channels": 65535, "transpose": part.get("transpose", 0), "curve": 1.0, "fixedVelocity": 0.0}
             level, pan = part.get("level", 1.0), part.get("pan", 0.0)
             chain = [add(arp)] if arp else []
-            chain += [add(n) for n in sound.nodes]
+            sound_keys = [add(n) for n in sound.nodes]
+            chain += sound_keys
+            part_sound_keys.append((number, part, sound, sound_keys))
             wires.append(wire("notes", number, "input", chain[0], zones=[zone]))
             if arp:
                 wires.append(wire("notes", number, chain[0], chain[1]))
@@ -457,17 +787,79 @@ class Performance:
             wires.append(wire("audio", number, audio[-1], "output", level=level, pan=pan, fader=True))
             sends = [(bus_ids[name], x) for name, x in part.get("sends", {}).items()]
             wires += [wire("audio", number, audio[-1], bus_keys[bus], level=level * x, send=bus) for bus, x in sends]
+            recv = part.get("receive", sound.receive)
             seat(number, sound.name, "notes", chain, level, pan, [zone], sends,
-                 {"sound": sound.info["id"], "revision": sound.info["revision"], "name": sound.name, "modified": False})
+                 {"sound": sound.info["id"], "revision": sound.info["revision"], "name": sound.name, "modified": False}, receive=recv)
         for number, name, chain in bus_chains:
             wires.append(wire("audio", number, chain[-1], "output", fader=True))
             seat(number, name, "bus", chain)
+
+        controls, assignments = [], []
+        cid = 1
+        if len(part_sound_keys) == 1 and not self.buses:
+            # 1-to-1 standalone Performance: Performance-screen knobs (part 0) + Sound Mod Wheel (part 1)
+            number, _, sound, sound_keys = part_sound_keys[0]
+            c, a, cid = build_sound_controls(sound, sound_keys, start_id=cid, knob_part=0, wheel_part=number, include_part_on_assign=True)
+            controls.extend(c)
+            assignments.extend(a)
+        else:
+            # Multi-part Performance: Performance-level macros on knob:1..6 (part 0) + each part's Sound controls/wheel
+            perf_knobs = []
+            # Knob 1: Part 2 Balance (or Part 1 Level)
+            if len(part_sound_keys) >= 2:
+                p2_num, p2_cfg, p2_snd, _ = part_sound_keys[1]
+                lvl = min(1.0, float(p2_cfg.get("level", 1.0)))
+                perf_knobs.append((f"{p2_snd.name} Level", lvl, [{"kind": "partLevel", "part": p2_num, "start": 0.0, "end": 1.0, "curve": "linear", "relative": False, "base": round(lvl, 6), "offIn": []}]))
+            # Knob 2: Master Brightness across melodic parts
+            bright_tgts = [t for _, _, s, sk in part_sound_keys if (t := sound_brightness_target(s, sk))]
+            if bright_tgts:
+                perf_knobs.append(("Brightness", 0.5, bright_tgts))
+            # Knob 3: Part 3 Level if >=3 parts, else Part 1 Level
+            p_pick = part_sound_keys[2] if len(part_sound_keys) >= 3 else part_sound_keys[0]
+            p_num, p_cfg, p_snd, _ = p_pick
+            lvl = min(1.0, float(p_cfg.get("level", 1.0)))
+            perf_knobs.append((f"{p_snd.name} Level", lvl, [{"kind": "partLevel", "part": p_num, "start": 0.0, "end": 1.0, "curve": "linear", "relative": False, "base": round(lvl, 6), "offIn": []}]))
+            # Knob 4: Reverb Send (if Reverb bus exists)
+            if "Reverb" in bus_ids:
+                rb = bus_ids["Reverb"]
+                rev_tgts = [{"kind": "sendLevel", "part": num, "bus": rb, "start": 0.2, "end": 0.8, "curve": "linear", "relative": True, "base": round(float(pc["sends"]["Reverb"]), 6), "offIn": []}
+                            for num, pc, _, _ in part_sound_keys if "Reverb" in pc.get("sends", {})]
+                if rev_tgts:
+                    perf_knobs.append(("Reverb", 0.5, rev_tgts))
+            # Knob 5: Delay Send (if Delay bus exists)
+            if "Delay" in bus_ids:
+                db = bus_ids["Delay"]
+                del_tgts = [{"kind": "sendLevel", "part": num, "bus": db, "start": 0.2, "end": 0.8, "curve": "linear", "relative": True, "base": round(float(pc["sends"]["Delay"]), 6), "offIn": []}
+                            for num, pc, _, _ in part_sound_keys if "Delay" in pc.get("sends", {})]
+                if del_tgts:
+                    perf_knobs.append(("Delay", 0.5, del_tgts))
+            # Knob 6 (or 5): Rotary Speed if any organ has rotary, else Part 4 Level if 4 parts
+            for _, _, s, sk in part_sound_keys:
+                r_idx, r_node = find_effect(s.nodes, "org.oscairn.rotary")
+                if r_node and len(perf_knobs) < 6:
+                    tgt, norm = param_target(sk[r_idx], r_node, "Speed/Speed", relative=False, start=0.0, end=1.0)
+                    perf_knobs.append(("Rotary Speed", norm, [tgt]))
+                    break
+            if len(part_sound_keys) >= 4 and len(perf_knobs) < 6:
+                p4_num, p4_cfg, p4_snd, _ = part_sound_keys[3]
+                lvl = min(1.0, float(p4_cfg.get("level", 1.0)))
+                perf_knobs.append((f"{p4_snd.name} Level", lvl, [{"kind": "partLevel", "part": p4_num, "start": 0.0, "end": 1.0, "curve": "linear", "relative": False, "base": round(lvl, 6), "offIn": []}]))
+            for k_idx, (label, val, tgts) in enumerate(perf_knobs[:6], 1):
+                controls.append({"id": cid, "part": 0, "name": label, "value": round(val, 6), "targets": tgts})
+                assignments.append({"control": f"knob:{k_idx}", "kind": "control", "id": cid, "part": 0})
+                cid += 1
+            # Each part's own Sound controls & Mod Wheel (part: number)
+            for number, _, sound, sound_keys in part_sound_keys:
+                c, a, cid = build_sound_controls(sound, sound_keys, start_id=cid, knob_part=number, wheel_part=number, include_part_on_assign=True)
+                controls.extend(c)
+                assignments.extend(a)
+
         pads = [[{"note": (36 + 16 * b + i) % 128, "channel": -1, "velocity": 0.0, "pressure": "poly"} for i in range(16)] for b in range(8)]
         document = {"format": "oscairn.performance", "version": 14, "info": None, "libraries": [], "dependencies": {"items": []},
                     "transport": {"tempo": self.tempo, "clockSource": "internal"}, "audioInputs": [],
                     "audioOutputs": [{"id": 0, "channels": 2, "flags": 0}], "nodes": nodes, "wires": wires, "parts": parts, "mappings": [],
                     "pads": {"bank": 0, "banks": pads}, "key": {"root": 0, "scale": [0, 2, 4, 5, 7, 9, 11]}, "master": {"level": 1.0, "pan": 0.0},
-                    "scenes": [], "sceneUntouched": [], "scene": 0, "controls": [], "assignments": [], "lock": {"plugins": []}}
+                    "scenes": [], "sceneUntouched": [], "scene": 0, "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
         write_item("Performances", ".oscairn", document, new_info("performance", self.recipe, [self.recipe["category"]]), files)
 
 
@@ -543,9 +935,22 @@ def main():
         performance = performances[name] = Performance(recipe, sounds)
         good &= judge(name, performance.play())
         performance.write()
+    for name, sound in sounds.items():
+        if name in performances:
+            raise SystemExit(f"Standalone Performance name {name!r} collides with a recipe in recipes/performances/")
+        standalone_recipe = {
+            "name": sound.name,
+            "category": sound.recipe["category"],
+            "description": sound.recipe["description"],
+            "tempo": 120.0,
+            "parts": [{"sound": sound.name, "level": 1.0}],
+            "test": sound.recipe.get("test", [48, 60, 64, 67]),
+        }
+        performance = performances[name] = Performance(standalone_recipe, sounds)
+        performance.write()
     for recipe in recipes("setlists").values():
         write_setlist(recipe, performances)
-    print(f"{len(sounds)} Sounds, {len(performances)} Performances")
+    print(f"{len(sounds)} Sounds, {len(performances)} Performances ({len(sounds)} standalone + {len(performances) - len(sounds)} multi-part)")
     if not good:
         raise SystemExit("not packed: see above")
     if not args.no_pack:

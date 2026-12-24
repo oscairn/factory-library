@@ -1,0 +1,41 @@
+{
+  "name": "Chorus Ballad Tine",
+  "category": "Electric Piano",
+  "description": "Shimmering ballad tines bathed in stereo synth chorus and hall reverb.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Tine",
+    "Level": -4,
+    "Hardness": 0.45,
+    "Bell": 0.65,
+    "Pickup Distance": 0.55,
+    "Treble": 2,
+    "Tremolo Depth": 0.15,
+    "Tremolo Rate": 3.5,
+    "Tremolo Mode": "Stereo"
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "II",
+        "Noise": 0,
+        "Synth Chorus/Balance": 55
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.2,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.24
+      }
+    }
+  ]
+}

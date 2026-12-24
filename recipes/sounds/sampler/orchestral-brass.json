@@ -1,0 +1,29 @@
+{
+  "name": "Orchestral Brass",
+  "category": "Brass",
+  "description": "Bold multi-sampled brass ensemble with smooth sustained loop and concert hall reverb.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "brass",
+  "patch": {
+    "ampeg_attack": 24,
+    "ampeg_release": 58
+  },
+  "params": {
+    "Level": 0.78
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.4,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.25
+      }
+    }
+  ],
+  "test": [48, 60, 64, 67]
+}

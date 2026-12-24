@@ -1,0 +1,29 @@
+{
+  "name": "Fingered Electric Bass",
+  "category": "Bass",
+  "description": "Round, warm fingerstyle electric bass played through a clean combo amplifier.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "bass_finger",
+  "patch": {
+    "ampeg_release": 45
+  },
+  "params": {
+    "Level": 0.85
+  },
+  "effects": [
+    {
+      "name": "Clean Combo",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Clean Combo",
+        "Clean Combo/Volume": 5.5,
+        "Clean Combo/Bass": 7.5,
+        "Clean Combo/Middle": 5.0,
+        "Clean Combo/Treble": 4.5,
+        "Clean Combo/Output Level": 90
+      }
+    }
+  ],
+  "test": [36]
+}

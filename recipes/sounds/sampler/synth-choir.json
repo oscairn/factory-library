@@ -1,7 +1,7 @@
 {
   "name": "Synth Choir",
   "category": "Choir",
-  "description": "Many synthesised voices on an open vowel.",
+  "description": "Multi-sampled vocal choir ensemble on an open vowel with stereo dimension chorus.",
   "plugin": "org.oscairn.sampler",
   "model": "Oscairn",
   "instrument": "choir",

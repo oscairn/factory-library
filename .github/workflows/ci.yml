@@ -10,31 +10,77 @@ permissions:
   contents: read
 
 jobs:
+  choose-macos-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    outputs:
+      runner: ${{ steps.pick.outputs.runner }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ secrets.ORG_RUNNERS_READ_TOKEN }}
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork }}
+        run: |
+          if [ "$IS_FORK" != "true" ] && [ -n "$GH_TOKEN" ]; then
+            online=$(curl -sf --max-time 10 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/orgs/oscairn/actions/runners?per_page=100" \
+              | jq '[.runners[] | select(.status == "online" and (.labels | map(.name) | index("oscairn-mini")))] | length' 2>/dev/null || echo 0)
+            if [ "${online:-0}" -gt 0 ]; then
+              echo 'runner=["self-hosted","macOS","ARM64","oscairn-mini"]' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'runner=["macos-15"]' >> "$GITHUB_OUTPUT"
+
   library:
+    needs: choose-macos-runner
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-15' && fromJSON(needs.choose-macos-runner.outputs.runner) || matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: ${{ !(matrix.os == 'macos-15' && contains(needs.choose-macos-runner.outputs.runner, 'self-hosted')) }}
         with:
           python-version: '3.13'
-      - name: Cache the pinned packages and tools
+      - name: Cache the pinned packages, tools and CC0 samples
         uses: actions/cache@v4
         with:
           path: build/cache
-          key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('release.json', 'tools/get-tools.sh', 'tools/build.py') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('release.json', 'tools/get-tools.sh', 'tools/build.py', 'tools/sample-sources.json', 'tools/sample_catalog.py') }}
+      - name: Ensure ffmpeg and python3 are available
+        run: |
+          if [ -d /opt/homebrew/bin ]; then
+            echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+            export PATH="/opt/homebrew/bin:$PATH"
+          fi
+          python3 --version
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            if [ "${{ runner.os }}" = "Linux" ]; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+            else
+              brew install ffmpeg
+            fi
+          fi
+          ffmpeg -version | head -n 1
       - run: tools/get-tools.sh
-      - run: python3 tools/samples.py
       - name: Build, and play every Sound and Performance
         run: python3 tools/build.py
       - name: Check the release files
         run: |
-          python3 -m pip install --quiet jsonschema==4.25.1
-          python3 tools/check.py
+          if python3 -c "import jsonschema" 2>/dev/null; then
+            python3 tools/check.py
+          else
+            python3 -m venv build/check-venv
+            build/check-venv/bin/pip install --quiet jsonschema==4.25.1
+            build/check-venv/bin/python tools/check.py
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: library-${{ matrix.os }}

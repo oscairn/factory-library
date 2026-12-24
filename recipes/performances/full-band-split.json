@@ -5,7 +5,7 @@
   "tempo": 108.0,
   "parts": [
     {
-      "sound": "Starter Drum Kit",
+      "sound": "Acoustic Drum Kit",
       "keys": [0, 47],
       "level": 0.6,
       "arpeggio": {

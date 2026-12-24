@@ -1,0 +1,56 @@
+{
+  "name": "Warm Triangle Lead",
+  "category": "Lead",
+  "description": "Silky, singing triangle and sine mono lead with smooth legato glide and warm echo.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 240,
+    "AmplitudeEGSustainLevel": 490
+  },
+  "params": {
+    "Level": 0.9,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 42,
+    "Osc 1 Level": 480,
+    "Osc 1 Wave": "Triangle",
+    "Osc 2 Level": 360,
+    "Osc 2 Wave": "Triangle",
+    "Osc 2 Frequency (cents)": 5,
+    "Osc 3 Level": 280,
+    "Osc 3 Wave": "Sine",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 540,
+    "Resonance": 28,
+    "Filter EG Depth": 295,
+    "Filter EG Attack": 16,
+    "Filter EG Decay": 155,
+    "Amp EG Attack": 14,
+    "Amp EG Release": 135
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.34,
+        "Wet": 0.22
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.22,
+        "Reverb 2/Decay Time": 1.4,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.2
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}

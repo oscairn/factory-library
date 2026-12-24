@@ -1,7 +1,7 @@
 {
   "name": "Plucked Harp",
   "category": "Harp",
-  "description": "A synthesised harp that rings on.",
+  "description": "Multi-sampled concert harp with ringing natural decay.",
   "plugin": "org.oscairn.sampler",
   "model": "Oscairn",
   "instrument": "harp",

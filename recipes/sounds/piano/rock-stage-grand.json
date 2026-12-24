@@ -1,0 +1,30 @@
+{
+  "name": "Rock Stage Grand",
+  "category": "Piano",
+  "description": "Punchy, bright stage grand with hard hammers to cut through loud guitars.",
+  "plugin": "org.oscairn.piano",
+  "model": "Oscairn",
+  "params": {
+    "Level": 3,
+    "Hammer Hardness": 65,
+    "Tone": 35,
+    "Mid": 2.5,
+    "Mid Frequency": 1600,
+    "High": 3.5,
+    "Board Decay": 75,
+    "Stereo Width": 100
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.3,
+        "Reverb 1/Decay Time": -0.8,
+        "Reverb 1/HF Damping": 0.35,
+        "Reverb 1/Mix": 0.1
+      }
+    }
+  ]
+}

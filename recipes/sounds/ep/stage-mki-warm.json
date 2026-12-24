@@ -1,0 +1,30 @@
+{
+  "name": "Stage MkI Warm",
+  "category": "Electric Piano",
+  "description": "Warm, woody MkI stage tine with mellow bark and natural room air.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Tine",
+    "Level": 1,
+    "Hardness": 0.35,
+    "Bell": 0.3,
+    "Pickup Distance": 0.4,
+    "Bass": 3,
+    "Treble": -2,
+    "Drive": 0.15
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.35,
+        "Reverb 1/Decay Time": -0.4,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

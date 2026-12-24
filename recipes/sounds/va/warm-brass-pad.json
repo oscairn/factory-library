@@ -1,0 +1,52 @@
+{
+  "name": "Warm Brass Pad",
+  "category": "Pad",
+  "description": "Velvety polyphonic analog brass pad with gentle filter swell and rich chorus.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 320
+  },
+  "params": {
+    "Level": 0.72,
+    "Osc 1 Level": 440,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 440,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 8,
+    "Osc 3 Level": 260,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": -1200,
+    "Osc 3 Pulse Width": 140,
+    "Cutoff": 490,
+    "Resonance": 26,
+    "Filter EG Depth": 345,
+    "Filter EG Attack": 155,
+    "Filter EG Decay": 195,
+    "Amp EG Attack": 135,
+    "Amp EG Release": 175
+  },
+  "effects": [
+    {
+      "name": "Chorus",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Synth Chorus",
+        "Chorus Mode": "I+II",
+        "Noise": 0,
+        "Synth Chorus/Balance": 48
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.42,
+        "Reverb 2/Decay Time": 2.0,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.28
+      }
+    }
+  ]
+}

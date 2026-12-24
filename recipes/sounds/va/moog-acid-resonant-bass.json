@@ -1,0 +1,44 @@
+{
+  "name": "Moog Acid Resonant Bass",
+  "category": "Bass",
+  "description": "Squelchy, high-resonance 24 dB ladder bass with snappy envelope bite.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 60,
+    "AmplitudeEGSustainLevel": 340
+  },
+  "params": {
+    "Level": 0.78,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 26,
+    "Osc 1 Level": 480,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 280,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Frequency (cents)": 4,
+    "Cutoff": 310,
+    "Resonance": 165,
+    "Filter 1 Saturator Drive": 42,
+    "Filter EG Depth": 410,
+    "Filter EG Attack": 0,
+    "Filter EG Decay": 115,
+    "Amp EG Attack": 0,
+    "Amp EG Decay": 150,
+    "Amp EG Release": 75
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.375,
+        "Feedback": 0.25,
+        "Wet": 0.14
+      }
+    }
+  ],
+  "test": [
+    36
+  ]
+}

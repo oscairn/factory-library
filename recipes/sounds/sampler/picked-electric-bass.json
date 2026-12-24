@@ -1,0 +1,29 @@
+{
+  "name": "Picked Electric Bass",
+  "category": "Bass",
+  "description": "Tight, articulate picked electric bass with bright attack through a combo amp.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "bass_pick",
+  "patch": {
+    "ampeg_release": 42
+  },
+  "params": {
+    "Level": 0.85
+  },
+  "effects": [
+    {
+      "name": "Clean Combo",
+      "plugin": "org.oscairn.effects.amp-chain",
+      "params": {
+        "Type": "Clean Combo",
+        "Clean Combo/Volume": 6.0,
+        "Clean Combo/Bass": 7.0,
+        "Clean Combo/Middle": 5.5,
+        "Clean Combo/Treble": 6.5,
+        "Clean Combo/Output Level": 88
+      }
+    }
+  ],
+  "test": [36]
+}

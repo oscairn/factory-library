@@ -1,0 +1,45 @@
+{
+  "name": "Epic Strings & Choir",
+  "category": "Layer",
+  "description": "Grand stereo cinematic strings layered with lush vocal choir in a cathedral hall.",
+  "tempo": 92.0,
+  "parts": [
+    {
+      "sound": "Wide Cinematic Strings",
+      "level": 0.62,
+      "pan": -0.15,
+      "sends": {
+        "Reverb": 0.3
+      }
+    },
+    {
+      "sound": "Synth Choir",
+      "level": 0.58,
+      "pan": 0.15,
+      "sends": {
+        "Reverb": 0.35
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.85,
+        "Reverb 2/Decay Time": 3.5,
+        "Reverb 2/HF Damping": 0.28,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    48,
+    55,
+    60,
+    64,
+    67,
+    72
+  ]
+}

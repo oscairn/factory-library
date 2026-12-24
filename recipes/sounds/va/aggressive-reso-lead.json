@@ -1,0 +1,58 @@
+{
+  "name": "Aggressive Reso Lead",
+  "category": "Lead",
+  "description": "Searing high-resonance 24 dB analog mono lead with saturated filter bite.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 220,
+    "AmplitudeEGSustainLevel": 480
+  },
+  "params": {
+    "Level": 0.8,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 26,
+    "Osc 1 Level": 460,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 410,
+    "Osc 2 Wave": "Square",
+    "Osc 2 Frequency (cents)": 9,
+    "Osc 2 Pulse Width": 92,
+    "Osc 3 Level": 300,
+    "Osc 3 Wave": "Saw",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 520,
+    "Resonance": 122,
+    "Filter 1 Saturator Drive": 42,
+    "Filter EG Depth": 395,
+    "Filter EG Attack": 4,
+    "Filter EG Decay": 135,
+    "Amp EG Attack": 2,
+    "Amp EG Release": 105
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.5,
+        "Feedback": 0.36,
+        "Wet": 0.2
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.12,
+        "Reverb 2/Decay Time": 1.0,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.15
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Tremolo Vibrato Reed",
+  "category": "Electric Piano",
+  "description": "Classic 200A reed electric piano with deep mono tremolo.",
+  "plugin": "org.oscairn.ep",
+  "model": "Oscairn",
+  "params": {
+    "Type": "Reed",
+    "Level": 0,
+    "Hardness": 0.55,
+    "Bell": 0.4,
+    "Drive": 0.18,
+    "Tremolo Depth": 0.55,
+    "Tremolo Rate": 5.8,
+    "Tremolo Mode": "Mono"
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.3,
+        "Reverb 1/Decay Time": -0.5,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.12
+      }
+    }
+  ]
+}

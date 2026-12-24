@@ -1,0 +1,49 @@
+{
+  "name": "Analog Brassy Strings",
+  "category": "Strings",
+  "description": "Bold polyphonic analog strings with a warm brassy filter swell.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 340
+  },
+  "params": {
+    "Level": 0.6,
+    "Osc 1 Level": 440,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 440,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 9,
+    "Osc 3 Level": 320,
+    "Osc 3 Wave": "Saw",
+    "Osc 3 Frequency (cents)": -9,
+    "Cutoff": 520,
+    "Resonance": 32,
+    "Filter EG Depth": 345,
+    "Filter EG Attack": 140,
+    "Filter EG Decay": 185,
+    "Amp EG Attack": 120,
+    "Amp EG Release": 165
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "2"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.3,
+        "Reverb 2/Decay Time": 1.6,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.22
+      }
+    }
+  ]
+}

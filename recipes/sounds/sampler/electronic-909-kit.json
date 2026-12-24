@@ -1,0 +1,25 @@
+{
+  "name": "Electronic 909 Kit",
+  "category": "Drums",
+  "description": "Punchy 909-style electronic house and techno drum kit with crisp hats and clap.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "drums_909",
+  "params": {
+    "Level": 0.85
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.2,
+        "Reverb 1/Decay Time": -1.4,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.07
+      }
+    }
+  ],
+  "test": [36, 38, 42, 46]
+}

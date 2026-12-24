@@ -1,0 +1,25 @@
+{
+  "name": "Electronic 808 Kit",
+  "category": "Drums",
+  "description": "Classic analog 808-style drum machine kit with booming sub kick, snappy clap and cowbell.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "drums_808",
+  "params": {
+    "Level": 0.85
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.18,
+        "Reverb 1/Decay Time": -1.6,
+        "Reverb 1/HF Damping": 0.45,
+        "Reverb 1/Mix": 0.06
+      }
+    }
+  ],
+  "test": [36, 38, 39, 42]
+}
