@@ -36,6 +36,8 @@ Params = struct("Params", ("count", fn(U32, P)), ("info", fn(BOOL, P, U32, P)), 
 PortInfo = struct("PortInfo", ("id", U32), ("name", c.c_char * 256), ("flags", U32), ("channels", U32), ("type", STR), ("pair", U32))
 Ports = struct("Ports", ("count", fn(U32, P, BOOL)), ("get", fn(BOOL, P, U32, BOOL, P)))
 State = struct("State", ("save", fn(BOOL, P, P)), ("load", fn(BOOL, P, P)))
+Render = struct("Render", ("has_hard_realtime_requirement", fn(BOOL, P)), ("set", fn(BOOL, P, I32)))
+CLAP_RENDER_OFFLINE = 1
 Contexts = struct("Contexts", *((n, P) for n in ("capacity", "get", "prepare", "select", "discard")), ("state", c.POINTER(State)),
                   ("prepare_preset", P))  # oscairn.sound-contexts/draft-5
 Stream = struct("Stream", ("ctx", P), ("call", fn(c.c_int64, P, P, c.c_uint64)))  # clap_istream_t and clap_ostream_t
@@ -209,6 +211,9 @@ class Instance:
         """The main output, (left, right) arrays of `frames` floats; a note effect's: the notes it plays. `notes`:
         [(frame, on, key, velocity)]; `audio`: (left, right) into the main input."""
         if not self.active:
+            render = self.ext("clap.render", Render)
+            if render and render.set:
+                render.set(self.p, CLAP_RENDER_OFFLINE)
             if not (self.plugin.activate(self.p, RATE, 1, BLOCK) and self.plugin.start(self.p)):
                 raise RuntimeError(f"{self.id}: cannot be activated")
             self.active = True
