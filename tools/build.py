@@ -23,6 +23,8 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import wave
 import zipfile
@@ -79,8 +81,15 @@ def fetch(package):
     if not olib.exists() or sha256(olib.read_bytes()) != pin["sha256"]:
         url = f"https://raw.githubusercontent.com/oscairn/packages/{RELEASE['packages']['commit']}/packages/{package}/{pin['version']}.olib"
         print(f"fetching {url}")
-        with urllib.request.urlopen(url, timeout=120) as answer:
-            data = answer.read()
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(url, timeout=120) as answer:
+                    data = answer.read()
+                break
+            except (urllib.error.HTTPError, urllib.error.URLError) as err:
+                if isinstance(err, urllib.error.HTTPError) and err.code < 500 or attempt == 5:
+                    raise
+                time.sleep(2 ** attempt)
         if sha256(data) != pin["sha256"]:
             raise SystemExit(f"{url}: SHA-256 {sha256(data)}, not the {pin['sha256']} release.json pins")
         CACHE.mkdir(parents=True, exist_ok=True)

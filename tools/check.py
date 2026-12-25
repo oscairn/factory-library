@@ -4,6 +4,8 @@
 Needs the jsonschema package; the schema and the importer come from the commits release.json pins."""
 import importlib.util
 import json
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -18,8 +20,16 @@ ZIP, MANIFEST = ROOT / "dist/oscairn-factory-library.zip", ROOT / "dist/oscairn-
 def fetch(repository, commit, path):
     out = ROOT / "build/cache" / f"{repository}-{commit}" / path
     if not out.exists():
-        with urllib.request.urlopen(f"https://raw.githubusercontent.com/oscairn/{repository}/{commit}/{path}", timeout=60) as answer:
-            data = answer.read()
+        url = f"https://raw.githubusercontent.com/oscairn/{repository}/{commit}/{path}"
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(url, timeout=60) as answer:
+                    data = answer.read()
+                break
+            except (urllib.error.HTTPError, urllib.error.URLError) as err:
+                if isinstance(err, urllib.error.HTTPError) and err.code < 500 or attempt == 5:
+                    raise
+                time.sleep(2 ** attempt)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
     return out
