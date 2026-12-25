@@ -7,7 +7,8 @@
   "instrument": "choir",
   "patch": {
     "ampeg_attack": 58,
-    "ampeg_release": 70
+    "ampeg_release": 70,
+    "amp_velsens": 16
   },
   "params": {
     "Level": 0.6

@@ -41,8 +41,11 @@
     "Amp Decay": 0.3,
     "Amp Sustain": 0.75,
     "Amp Release": 0.14,
-    "Delay Mix": 0.0
+    "Delay Mix": 0.0,
+    "Play/Velocity": 0.65
   },
   "effects": [],
-  "test": [36]
+  "test": [
+    36
+  ]
 }

@@ -75,7 +75,10 @@
     "op7.level": 0,
     "op7.coarse": 1,
     "op8.level": 0,
-    "op8.coarse": 1
+    "op8.coarse": 1,
+    "op2.level_velocity": 2,
+    "op4.level_velocity": 2,
+    "op6.level_velocity": 2
   },
   "effects": [
     {

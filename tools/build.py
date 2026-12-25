@@ -592,6 +592,7 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
             knob_specs.append(("Room Size", rev_idx, size_p))
             knob_specs.append(("Reverb", rev_idx, mix_p))
         knob_specs.append(("Tremulant", 0, "Tremulants/Swell Tremulant"))
+        knob_specs.append(("Bass Coupler", 0, "Main/Bass Coupler"))
         _, sw_norm, _ = inst.param_info("Expression/Swell")
         sw_end = 0.0 if sw_norm >= 0.9 else 1.0
         wheel_spec = ("Mod Wheel", False, [(0, "Expression/Swell", 0.5, sw_end)])

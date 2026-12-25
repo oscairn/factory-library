@@ -7,7 +7,8 @@
   "instrument": "flute",
   "patch": {
     "ampeg_attack": 18,
-    "ampeg_release": 54
+    "ampeg_release": 54,
+    "amp_velsens": 18
   },
   "params": {
     "Level": 0.82
@@ -25,5 +26,10 @@
       }
     }
   ],
-  "test": [60, 64, 67, 72]
+  "test": [
+    60,
+    64,
+    67,
+    72
+  ]
 }

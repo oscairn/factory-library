@@ -8,7 +8,8 @@
   "patch": {
     "ampeg_release": 90,
     "fil_type": 0,
-    "fileg_depth": 0
+    "fileg_depth": 0,
+    "amp_velsens": 16
   },
   "layers": [
     {

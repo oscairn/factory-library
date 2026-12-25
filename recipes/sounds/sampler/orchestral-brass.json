@@ -7,7 +7,8 @@
   "instrument": "brass",
   "patch": {
     "ampeg_attack": 24,
-    "ampeg_release": 58
+    "ampeg_release": 58,
+    "amp_velsens": 18
   },
   "params": {
     "Level": 0.78
@@ -25,5 +26,10 @@
       }
     }
   ],
-  "test": [48, 60, 64, 67]
+  "test": [
+    48,
+    60,
+    64,
+    67
+  ]
 }

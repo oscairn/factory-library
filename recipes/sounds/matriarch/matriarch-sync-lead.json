@@ -50,8 +50,12 @@
     "Delay Mode": "Ping-Pong",
     "Patch 1 Src": "Filter EG",
     "Patch 1 Dst": "Osc 2 Pitch In",
-    "Patch 1 Amt": 0.45
+    "Patch 1 Amt": 0.45,
+    "Play/Velocity": 0.65
   },
   "effects": [],
-  "test": [60, 67]
+  "test": [
+    60,
+    67
+  ]
 }

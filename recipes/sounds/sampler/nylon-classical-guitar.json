@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "guitar_nylon",
   "patch": {
-    "ampeg_release": 68
+    "ampeg_release": 68,
+    "amp_velsens": 20
   },
   "params": {
     "Level": 0.8
@@ -24,5 +25,10 @@
       }
     }
   ],
-  "test": [48, 55, 60, 64]
+  "test": [
+    48,
+    55,
+    60,
+    64
+  ]
 }

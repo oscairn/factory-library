@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "harp",
   "patch": {
-    "ampeg_release": 80
+    "ampeg_release": 80,
+    "amp_velsens": 20
   },
   "params": {
     "Level": 0.7

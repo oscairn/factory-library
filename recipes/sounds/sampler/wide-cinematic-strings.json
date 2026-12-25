@@ -10,7 +10,8 @@
     "ampeg_release": 88,
     "fil_type": 0,
     "fil_cutoff": 780,
-    "fileg_depth": 0
+    "fileg_depth": 0,
+    "amp_velsens": 16
   },
   "params": {
     "Level": 0.82

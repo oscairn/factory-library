@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "xylophone",
   "patch": {
-    "ampeg_release": 56
+    "ampeg_release": 56,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.82
@@ -24,5 +25,10 @@
       }
     }
   ],
-  "test": [72, 76, 79, 84]
+  "test": [
+    72,
+    76,
+    79,
+    84
+  ]
 }

@@ -47,7 +47,8 @@
     "Delay Spacing": 0.28,
     "Delay Feedback": 0.45,
     "Delay Mix": 0.34,
-    "Delay Mode": "Stereo"
+    "Delay Mode": "Stereo",
+    "Play/Velocity": 0.5
   },
   "effects": [],
   "test": [

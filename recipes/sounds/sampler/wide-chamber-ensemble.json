@@ -9,7 +9,8 @@
     "ampeg_release": 62,
     "fil_type": 0,
     "fil_cutoff": 840,
-    "fileg_depth": 0
+    "fileg_depth": 0,
+    "amp_velsens": 16
   },
   "layers": [
     {

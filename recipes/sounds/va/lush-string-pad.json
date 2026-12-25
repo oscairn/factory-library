@@ -42,5 +42,9 @@
         "Reverb 2/Mix": 0.32
       }
     }
-  ]
+  ],
+  "patch": {
+    "AmplitudeLevelVelocitySensitivity": 304,
+    "Filter1FilterCutoffVelocitySensitivity": 276
+  }
 }

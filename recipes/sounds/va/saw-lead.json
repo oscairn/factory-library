@@ -41,5 +41,11 @@
       }
     }
   ],
-  "test": [72]
+  "test": [
+    72
+  ],
+  "patch": {
+    "AmplitudeLevelVelocitySensitivity": 316,
+    "Filter1FilterCutoffVelocitySensitivity": 292
+  }
 }

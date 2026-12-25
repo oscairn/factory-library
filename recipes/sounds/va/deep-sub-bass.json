@@ -26,5 +26,9 @@
   "effects": [],
   "test": [
     36
-  ]
+  ],
+  "patch": {
+    "AmplitudeLevelVelocitySensitivity": 320,
+    "Filter1FilterCutoffVelocitySensitivity": 264
+  }
 }

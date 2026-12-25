@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "marimba",
   "patch": {
-    "ampeg_release": 68
+    "ampeg_release": 68,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.82
@@ -24,5 +25,10 @@
       }
     }
   ],
-  "test": [48, 55, 60, 64]
+  "test": [
+    48,
+    55,
+    60,
+    64
+  ]
 }
