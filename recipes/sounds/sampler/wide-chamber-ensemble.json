@@ -1,0 +1,55 @@
+{
+  "name": "Wide Chamber Ensemble",
+  "category": "Strings",
+  "description": "Close, articulate chamber group spread across the stage: detuned left and right desks in a bright room-sized hall.",
+  "plugin": "org.oscairn.sampler",
+  "model": "Oscairn",
+  "instrument": "strings",
+  "patch": {
+    "ampeg_release": 62,
+    "fil_type": 0,
+    "fil_cutoff": 840,
+    "fileg_depth": 0,
+    "amp_velsens": 16
+  },
+  "layers": [
+    {
+      "patch": {
+        "amp_pan": 20,
+        "fine": -4,
+        "ampeg_attack": 14
+      }
+    },
+    {
+      "patch": {
+        "amp_pan": 108,
+        "fine": 4,
+        "ampeg_attack": 20
+      }
+    }
+  ],
+  "params": {
+    "Level": 0.95
+  },
+  "effects": [
+    {
+      "name": "Dimension",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Dimension",
+        "Dimension Mode": "1"
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.25,
+        "Reverb 2/Decay Time": 1.3,
+        "Reverb 2/HF Damping": 0.25,
+        "Reverb 2/Mix": 0.22
+      }
+    }
+  ]
+}

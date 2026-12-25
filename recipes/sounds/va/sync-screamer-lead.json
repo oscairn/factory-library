@@ -1,0 +1,61 @@
+{
+  "name": "Sync Screamer Lead",
+  "category": "Lead",
+  "description": "Ripping hard-sync lead: an envelope sweeps the sync pitch into a driven, resonant filter.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 240,
+    "AmplitudeLevelVelocitySensitivity": 316,
+    "Filter1FilterCutoffVelocitySensitivity": 292
+  },
+  "params": {
+    "Level": 1.0,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 30,
+    "Osc 1 Level": 511,
+    "Osc 1 Wave": "Saw",
+    "Osc 1 Sync Pitch": 84,
+    "Osc 1 Sync EG Depth": 400,
+    "Osc 2 Level": 420,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 7,
+    "Osc 2 Sync Pitch": 46,
+    "Osc 2 Sync EG Depth": 370,
+    "Osc 3 Level": 230,
+    "Osc 3 Wave": "Square",
+    "Osc 3 Frequency (cents)": -1200,
+    "Cutoff": 780,
+    "Resonance": 70,
+    "Filter 1 Saturator Drive": 36,
+    "Filter EG Depth": 300,
+    "Filter EG Attack": 8,
+    "Filter EG Decay": 178,
+    "Amp EG Release": 104
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.5,
+        "Feedback": 0.32,
+        "Wet": 0.18
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.12,
+        "Reverb 2/Decay Time": 1.0,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.14
+      }
+    }
+  ],
+  "test": [
+    72
+  ]
+}

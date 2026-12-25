@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "tubular_bells",
   "patch": {
-    "ampeg_release": 88
+    "ampeg_release": 88,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.8
@@ -24,5 +25,10 @@
       }
     }
   ],
-  "test": [60, 64, 67, 72]
+  "test": [
+    60,
+    64,
+    67,
+    72
+  ]
 }

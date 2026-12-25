@@ -6,7 +6,9 @@
   "model": "Oscairn",
   "patch": {
     "FilterCutoffEGSustainLevel": 60,
-    "AmplitudeEGSustainLevel": 340
+    "AmplitudeEGSustainLevel": 340,
+    "AmplitudeLevelVelocitySensitivity": 320,
+    "Filter1FilterCutoffVelocitySensitivity": 296
   },
   "params": {
     "Level": 0.78,

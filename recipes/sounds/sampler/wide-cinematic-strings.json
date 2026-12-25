@@ -1,7 +1,7 @@
 {
   "name": "Wide Cinematic Strings",
   "category": "Strings",
-  "description": "Widescreen film-score string section with lush stereo ensemble chorus and grand concert hall.",
+  "description": "Widescreen film-score string section with lush stereo Dimension chorus and grand concert hall.",
   "plugin": "org.oscairn.sampler",
   "model": "Oscairn",
   "instrument": "strings",
@@ -9,20 +9,20 @@
     "ampeg_attack": 72,
     "ampeg_release": 88,
     "fil_type": 0,
-    "fil_cutoff": 880
+    "fil_cutoff": 780,
+    "fileg_depth": 0,
+    "amp_velsens": 16
   },
   "params": {
     "Level": 0.82
   },
   "effects": [
     {
-      "name": "Chorus",
+      "name": "Dimension",
       "plugin": "org.oscairn.effects.chorus",
       "params": {
-        "Type": "Synth Chorus",
-        "Chorus Mode": "I+II",
-        "Noise": 0,
-        "Synth Chorus/Balance": 44
+        "Type": "Dimension",
+        "Dimension Mode": "2"
       }
     },
     {

@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "guitar_clean",
   "patch": {
-    "ampeg_release": 55
+    "ampeg_release": 55,
+    "amp_velsens": 18
   },
   "params": {
     "Level": 0.85
@@ -37,5 +38,9 @@
       }
     }
   ],
-  "test": [45, 52, 57]
+  "test": [
+    45,
+    52,
+    57
+  ]
 }

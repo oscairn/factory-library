@@ -50,8 +50,14 @@
     "Delay Mode": "Stereo",
     "Patch 1 Src": "LFO Out",
     "Patch 1 Dst": "PW In",
-    "Patch 1 Amt": 0.35
+    "Patch 1 Amt": 0.35,
+    "Play/Velocity": 0.5
   },
   "effects": [],
-  "test": [48, 55, 60, 64]
+  "test": [
+    48,
+    55,
+    60,
+    64
+  ]
 }

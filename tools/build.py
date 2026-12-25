@@ -23,6 +23,8 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import wave
 import zipfile
@@ -79,8 +81,15 @@ def fetch(package):
     if not olib.exists() or sha256(olib.read_bytes()) != pin["sha256"]:
         url = f"https://raw.githubusercontent.com/oscairn/packages/{RELEASE['packages']['commit']}/packages/{package}/{pin['version']}.olib"
         print(f"fetching {url}")
-        with urllib.request.urlopen(url, timeout=120) as answer:
-            data = answer.read()
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(url, timeout=120) as answer:
+                    data = answer.read()
+                break
+            except (urllib.error.HTTPError, urllib.error.URLError) as err:
+                if isinstance(err, urllib.error.HTTPError) and err.code < 500 or attempt == 5:
+                    raise
+                time.sleep(2 ** attempt)
         if sha256(data) != pin["sha256"]:
             raise SystemExit(f"{url}: SHA-256 {sha256(data)}, not the {pin['sha256']} release.json pins")
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -179,8 +188,8 @@ def make_waveform(zones, work):
 _SAMPLER_CACHE = {}
 
 
-def sampler_sound(instrument, patch, work):
-    """The Sampler's text form of a sound on one of samples.INSTRUMENTS."""
+def sampler_parts(instrument, work):
+    """(waveform lines, element lines) of one of samples.INSTRUMENTS, made once."""
     if instrument not in _SAMPLER_CACHE:
         zones = samples.INSTRUMENTS[instrument]()
         lines, elements = [], []
@@ -199,9 +208,26 @@ def sampler_sound(instrument, patch, work):
             lines.append(f"waveform {make_waveform(zones, work)}")
             elements.append("element waveform=1")
         _SAMPLER_CACHE[instrument] = (lines, elements)
-    lines, elements = _SAMPLER_CACHE[instrument]
-    values = "".join(f" {k}={v}" for k, v in patch.items())
-    return "\n".join(["oscairn-sampler-sound/1", *lines, *(e + values for e in elements)]) + "\n"
+    return _SAMPLER_CACHE[instrument]
+
+
+def sampler_sound(recipe, work):
+    """The Sampler's text form of a recipe's sound: its instrument's elements, or one element for each of its layers."""
+    def values(patch):
+        return "".join(f" {k}={v}" for k, v in patch.items())
+    patch = recipe.get("patch", {})
+    if "layers" in recipe:
+        names = [layer.get("instrument", recipe["instrument"]) for layer in recipe["layers"]]
+        drums = [n for n in names if samples.is_drum_instrument(n)]
+        if drums:
+            raise SystemExit(f"{recipe['name']}: {drums} cannot be a layer: a drum kit has an element per key")
+        order = list(dict.fromkeys(names))
+        lines = [sampler_parts(n, work)[0][0] for n in order]
+        elements = [f"element waveform={order.index(n) + 1}" + values({**patch, **layer.get("patch", {})}) for n, layer in zip(names, recipe["layers"])]
+    else:
+        lines, elements = sampler_parts(recipe["instrument"], work)
+        elements = [e + values(patch) for e in elements]
+    return "\n".join(["oscairn-sampler-sound/1", *lines, *elements]) + "\n"
 
 
 # The host's oscairn.assets/draft-5: where the Sampler finds the tree's samples and waveforms.
@@ -434,6 +460,8 @@ def mod_effect_control(nodes):
                 return ("Chorus", idx, "Dimension/Effect Level")
             if t == "Phaser":
                 return ("Phaser", idx, "2306 Depth")
+            if t == "Ensemble Tremolo" and n.recipe["params"].get("Ensemble Tremolo/Tremolo", "Off") == "Off":
+                return ("Ensemble", idx, "Ensemble Tremolo/Ensemble Mix")
             if t == "Ensemble Tremolo":
                 return ("Tremolo", idx, "Ensemble Tremolo/Tremolo Depth")
         if n.plugin == "org.oscairn.effects.eq":
@@ -573,6 +601,7 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
             knob_specs.append(("Room Size", rev_idx, size_p))
             knob_specs.append(("Reverb", rev_idx, mix_p))
         knob_specs.append(("Tremulant", 0, "Tremulants/Swell Tremulant"))
+        knob_specs.append(("Bass Coupler", 0, "Main/Bass Coupler"))
         _, sw_norm, _ = inst.param_info("Expression/Swell")
         sw_end = 0.0 if sw_norm >= 0.9 else 1.0
         wheel_spec = ("Mod Wheel", False, [(0, "Expression/Swell", 0.5, sw_end)])
@@ -649,6 +678,8 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
                 knob_specs.append(mod_fx)
             if rev_node:
                 knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
+                if "layers" in sound.recipe:
+                    knob_specs.append(("Room Size", rev_idx, reverb_params(rev_node)[0]))
             if cat == "Bass":
                 wheel_spec = ("Mod Wheel", True, [(0, "Part Cutoff", 0.5, 0.80)])
             elif mod_fx and mod_fx[0] == "Tremolo":
@@ -732,7 +763,7 @@ class Sound:
         if recipe["model"] != "Oscairn":
             raise SystemExit(f"{recipe['name']}: the model is {recipe['model']}; this library uses only Oscairn's own")
         self.recipe, self.name = recipe, recipe["name"]
-        text = sampler_sound(recipe["instrument"], recipe.get("patch", {}), work) if "instrument" in recipe else None
+        text = sampler_sound(recipe, work) if "instrument" in recipe else None
         effects = recipe.get("effects", [])
         if len(effects) > len(self.ROLES):
             raise SystemExit(f"{self.name}: more than {len(self.ROLES)} insertion effects")
@@ -772,6 +803,30 @@ class Performance:
             node = Node({"plugin": "org.oscairn.arpeggiator", "params": arp.get("params", {})}, arp["phrase"], "arpeggiator",
                         phrase=arp["phrase"]) if arp else None
             self.parts.append((part, sounds[part["sound"]], node))
+        self.scenes = recipe.get("scenes", [])
+        if self.scenes:  # shortcut: scenes switch one part's instrument; name a part in each when a recipe needs more
+            if len(self.parts) != 1 or self.buses:
+                raise SystemExit(f"{self.name}: scenes need a Performance of one part, without buses")
+            for key, value in self.switches(self.scenes[0]).items():
+                if self.parts[0][1].nodes[0].param_info(key)[2]["value"] != (value == "On"):
+                    raise SystemExit(f"{self.name}: the first scene is not the Sound as it loads: {key} is not {value}")
+
+    def switches(self, scene):
+        """Every switch some scene has on, On or Off in this one."""
+        return {key: "On" if key in scene["on"] else "Off" for s in self.scenes for key in s["on"]}
+
+    def play_scenes(self, seconds=2.5):
+        """(name, audio) of each scene: the keys on channels 1 and 2 (an organ's manuals), and an octave below them on 3 (its pedals)."""
+        frames, keys, sound = int(seconds * host.RATE), self.recipe["test"], self.parts[0][1]
+        notes = [(*n, channel) for channel, ks in enumerate((keys, keys, [min(keys) - 12])) for n in chord(ks, seconds)]
+        for scene in self.scenes:
+            with open_plugin(sound.nodes[0].plugin) as p:
+                p.load(sound.nodes[0].state)
+                set_params(p, self.switches(scene))
+                audio = p.render(frames, notes, tempo=self.tempo)
+            for effect in sound.nodes[1:]:
+                audio = effect.play(frames, audio=audio, tempo=self.tempo)
+            yield scene["name"], audio
 
     def play(self, seconds=5.0):
         """The parts and buses mixed as the wires say; each part has to sound."""
@@ -903,12 +958,18 @@ class Performance:
                 controls.extend(c)
                 assignments.extend(a)
 
+        # A scene sets its switches only, so the knobs stay where the player left them.
+        scenes = [{"id": i, "name": scene["name"], "scope": ["parameters"], "off": [], "offWires": [], "parts": [], "wires": [],
+                   "values": [{"node": part_sound_keys[0][3][0], "param": self.parts[0][1].nodes[0].param_info(key)[0], "value": float(value == "On")}
+                              for key, value in self.switches(scene).items()],
+                   "controls": [], "glide": 0, "curve": "linear", "launch": "now", "master": {"level": 1.0, "pan": 0.0}}
+                  for i, scene in enumerate(self.scenes, 1)]
         pads = [[{"note": (36 + 16 * b + i) % 128, "channel": -1, "velocity": 0.0, "pressure": "poly"} for i in range(16)] for b in range(8)]
         document = {"format": "oscairn.performance", "version": 14, "info": None, "libraries": [], "dependencies": {"items": []},
                     "transport": {"tempo": self.tempo, "clockSource": "internal"}, "audioInputs": [],
                     "audioOutputs": [{"id": 0, "channels": 2, "flags": 0}], "nodes": nodes, "wires": wires, "parts": parts, "mappings": [],
                     "pads": {"bank": 0, "banks": pads}, "key": {"root": 0, "scale": [0, 2, 4, 5, 7, 9, 11]}, "master": {"level": 1.0, "pan": 0.0},
-                    "scenes": [], "sceneUntouched": [], "scene": 0, "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
+                    "scenes": scenes, "sceneUntouched": [], "scene": 1 if scenes else 0, "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
         write_item("Performances", ".oscairn", document, new_info("performance", self.recipe, [self.recipe["category"]]), files)
 
 
@@ -983,6 +1044,8 @@ def main():
     for name, recipe in recipes("performances").items():
         performance = performances[name] = Performance(recipe, sounds)
         good &= judge(name, performance.play())
+        for scene, audio in performance.play_scenes():
+            good &= judge(f"  {scene}", audio)
         performance.write()
     for name, sound in sounds.items():
         if name in performances:
@@ -999,7 +1062,7 @@ def main():
         performance.write()
     for recipe in recipes("setlists").values():
         write_setlist(recipe, performances)
-    print(f"{len(sounds)} Sounds, {len(performances)} Performances ({len(sounds)} standalone + {len(performances) - len(sounds)} multi-part)")
+    print(f"{len(sounds)} Sounds, {len(performances)} Performances ({len(sounds)} standalone + {len(performances) - len(sounds)} of their own recipes)")
     if not good:
         raise SystemExit("not packed: see above")
     if not args.no_pack:

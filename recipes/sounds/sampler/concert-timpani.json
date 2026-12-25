@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "timpani",
   "patch": {
-    "ampeg_release": 84
+    "ampeg_release": 84,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.84
@@ -24,5 +25,9 @@
       }
     }
   ],
-  "test": [38, 45, 50]
+  "test": [
+    38,
+    45,
+    50
+  ]
 }

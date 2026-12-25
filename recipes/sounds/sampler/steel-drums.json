@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "steel_drums",
   "patch": {
-    "ampeg_release": 72
+    "ampeg_release": 72,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.84
@@ -24,5 +25,10 @@
       }
     }
   ],
-  "test": [60, 64, 67, 72]
+  "test": [
+    60,
+    64,
+    67,
+    72
+  ]
 }

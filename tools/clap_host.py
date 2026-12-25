@@ -209,7 +209,7 @@ class Instance:
 
     def render(self, frames, notes=(), audio=None, tempo=120.0):
         """The main output, (left, right) arrays of `frames` floats; a note effect's: the notes it plays. `notes`:
-        [(frame, on, key, velocity)]; `audio`: (left, right) into the main input."""
+        [(frame, on, key, velocity)], or with a MIDI channel (0 to 15) after them; `audio`: (left, right) into the main input."""
         if not self.active:
             render = self.ext("clap.render", Render)
             if render and render.set:
@@ -231,8 +231,8 @@ class Instance:
         notes = sorted(notes, key=lambda n: n[0])
         for start in range(0, frames, BLOCK):
             n = min(BLOCK, frames - start)
-            events = [NoteEvent(header(NOTE_ON if on else NOTE_OFF, NoteEvent, at - start), -1, 0, 0, key, velocity)
-                      for at, on, key, velocity in notes if start <= at < start + n]
+            events = [NoteEvent(header(NOTE_ON if on else NOTE_OFF, NoteEvent, at - start), -1, 0, *(channel or [0]), key, velocity)
+                      for at, on, key, velocity, *channel in notes if start <= at < start + n]
             if audio and ins:
                 for channel, source in zip(in_store[0], audio):
                     channel[:n] = source[start:start + n]

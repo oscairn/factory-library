@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "vibraphone",
   "patch": {
-    "ampeg_release": 78
+    "ampeg_release": 78,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.8
@@ -36,5 +37,10 @@
       }
     }
   ],
-  "test": [60, 64, 67, 71]
+  "test": [
+    60,
+    64,
+    67,
+    71
+  ]
 }

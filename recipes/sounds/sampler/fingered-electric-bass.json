@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "bass_finger",
   "patch": {
-    "ampeg_release": 45
+    "ampeg_release": 45,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.85
@@ -25,5 +26,7 @@
       }
     }
   ],
-  "test": [36]
+  "test": [
+    36
+  ]
 }

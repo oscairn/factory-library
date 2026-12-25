@@ -1,0 +1,51 @@
+{
+  "name": "Stereo Solina Strings",
+  "category": "Strings",
+  "description": "70s string-ensemble machine: saws at 8' and 4' through a swirling stereo ensemble chorus.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "params": {
+    "Level": 1.0,
+    "Osc 1 Level": 500,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 430,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 1200,
+    "Osc 3 Level": 0,
+    "Cutoff": 790,
+    "Resonance": 8,
+    "Filter EG Depth": 262,
+    "Amp EG Attack": 112,
+    "Amp EG Release": 172
+  },
+  "effects": [
+    {
+      "name": "Ensemble",
+      "plugin": "org.oscairn.effects.chorus",
+      "params": {
+        "Type": "Ensemble Tremolo",
+        "Ensemble Tremolo/Ensemble Depth": 110,
+        "Ensemble Tremolo/Ensemble Speed": 6.0,
+        "Ensemble Tremolo/Ensemble Pan": 100,
+        "Ensemble Tremolo/Drive": 0,
+        "Ensemble Tremolo/Ensemble Mix": 100
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.35,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.24,
+        "Reverb 2/Width": 3
+      }
+    }
+  ],
+  "patch": {
+    "AmplitudeLevelVelocitySensitivity": 304,
+    "Filter1FilterCutoffVelocitySensitivity": 276
+  }
+}

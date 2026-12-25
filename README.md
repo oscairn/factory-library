@@ -1,7 +1,8 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 105 effects-dressed **Sounds**, 126 **Performances**
-(105 standalone Sound Performances + 21 multi-part splits, layers and arpeggios with reverb and delay sends) and the
+The official starter sound pack for [Oscairn](https://oscairn.org): 136 effects-dressed **Sounds**, 158 **Performances**
+(136 standalone Sound Performances, 21 multi-part splits, layers and arpeggios with reverb and delay sends, and
+**Chapel Hymn Organ** with its eight Scenes) and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
@@ -32,8 +33,12 @@ version publishes them as a GitHub release.
 - A parameter is `"Name"`, `"Module/Name"` where several modules have that name, or `"id Name"`. A choice is its label
   (`"Type": "Hall"`), any other value the plugin's own number. An unknown name or a value out of range stops the build.
 - `patch` holds what a plugin's parameters do not reach: Oscairn VA's patch values, or the Sampler's element parameters.
+- A Sampler recipe's `layers` sound together on every key, each with its own `patch` over the recipe's (`amp_pan`, `fine`...)
+  and, if it names one, its own `instrument`; drum kits cannot be layers.
 - Up to two insertion `effects` follow the instrument. A Performance's `buses` are effects its parts send to; a part's
   `keys` are its zone and its `arpeggio` names a phrase.
+- A Performance of one part can have `scenes`, each a `name` and the switches (an organ's stops and couplers) that are `on` in
+  it; a switch another scene names is off. The first must be the Sound as it loads. Knobs keep their place across scenes.
 
 ## Sample Sources & Credits
 

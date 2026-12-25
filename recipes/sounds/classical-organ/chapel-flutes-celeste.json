@@ -1,0 +1,35 @@
+{
+  "name": "Chapel Flutes & Celeste",
+  "category": "Pipe Organ",
+  "description": "Stopped flute, viola and celeste in a half-open swell box, for a soft prelude.",
+  "plugin": "org.oscairn.classical-organ",
+  "model": "Oscairn",
+  "params": {
+    "Volume": 2,
+    "Principal 8'": "Off",
+    "Octave 4'": "Off",
+    "Stops/Swell/Flute 4'": "Off",
+    "Stops/Pedal/Octave 8'": "Off",
+    "Stopped Flute 8'": "On",
+    "Viola 8'": "On",
+    "Viola Celeste 8'": "On",
+    "Bourdon 16'": "On",
+    "Swell to Great": "On",
+    "Swell to Pedal": "On",
+    "Expression/Swell": 70,
+    "Chiff": 70
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.5,
+        "Reverb 2/Decay Time": 2,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.28
+      }
+    }
+  ]
+}

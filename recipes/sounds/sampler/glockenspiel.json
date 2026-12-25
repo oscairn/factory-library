@@ -6,7 +6,8 @@
   "model": "Oscairn",
   "instrument": "glockenspiel",
   "patch": {
-    "ampeg_release": 82
+    "ampeg_release": 82,
+    "amp_velsens": 22
   },
   "params": {
     "Level": 0.78
@@ -24,5 +25,10 @@
       }
     }
   ],
-  "test": [79, 84, 88, 91]
+  "test": [
+    79,
+    84,
+    88,
+    91
+  ]
 }

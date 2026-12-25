@@ -5,7 +5,9 @@
   "plugin": "org.oscairn.va",
   "model": "Oscairn",
   "patch": {
-    "FilterCutoffEGSustainLevel": 300
+    "FilterCutoffEGSustainLevel": 300,
+    "AmplitudeLevelVelocitySensitivity": 316,
+    "Filter1FilterCutoffVelocitySensitivity": 292
   },
   "params": {
     "Level": 0.5,
