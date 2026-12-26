@@ -7,7 +7,7 @@
   "license": "MIT AND CC0-1.0 AND Unlicense",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
-    "commit": "b2e365cc20ebf16f658a23e14e41c4a41fed23cc",
+    "commit": "f4eb0c55ed774bc61bca475bfca19aeaedcad050",
     "archives": {
       "org.oscairn.arpeggiator": {"version": "0.3.2", "sha256": "461cb0d11f7b685ba53df7455795c0713f64ca813b102517c96ccfce8c154f66"},
       "org.oscairn.classical-organ": {"version": "0.3.1", "sha256": "d0141c6c45be33511868f622ee13cc2830273a34bc795c330a6d69800abe64ed"},
@@ -19,8 +19,8 @@
       "org.oscairn.organ": {"version": "0.2.7", "sha256": "16a35fe44159e5d5b4a9661c0621d107fa36b733344b595543f3b044080d545b"},
       "org.oscairn.piano": {"version": "0.2.0", "sha256": "c7e0228f4657956be6cfe9698f72ef716953cead6189112bd92a3a8c46b71e60"},
       "org.oscairn.sample-types": {"version": "1.0.2", "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"},
-      "org.oscairn.sampler": {"version": "0.13.5", "sha256": "f36ca80ef1cd4cbfeed54d3cc0a27583ee6b2ad181707998cdd6abd95a09f97b"},
-      "org.oscairn.va": {"version": "0.18.3", "sha256": "cbbc18a83f9c12b7ce69b29ff1e8b637ea12a0b7889b163d9841d0d7c63b626d"}
+      "org.oscairn.sampler": {"version": "0.13.6", "sha256": "f63949c18ed887f33678fef866e83a11b74ecf14d017e5bff0b05c250c0c2418"},
+      "org.oscairn.va": {"version": "0.18.4", "sha256": "66c9ccbb94587eb6049e38b9a8e90e2f28cf5b187e919b24b3255e23100af676"}
     }
   },
   "tools": {
