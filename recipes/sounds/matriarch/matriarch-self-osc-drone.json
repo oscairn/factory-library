@@ -43,7 +43,7 @@
     "Amp Release": 1.6,
     "LFO Rate": 0.18,
     "LFO Shape": "Sine",
-    "Delay Time": 440.0,
+    "60 Delay Time": 440.0,
     "Delay Spacing": 0.22,
     "Delay Feedback": 0.58,
     "Delay Mix": 0.38,

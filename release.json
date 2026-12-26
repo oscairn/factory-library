@@ -1,26 +1,66 @@
 {
   "id": "org.oscairn.factory-library",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "name": "Oscairn Factory Library",
   "summary": "Starter Sounds, Performances and a Setlist for every official Oscairn instrument, effect and arpeggiator.",
-  "tags": ["library", "sounds", "performances"],
+  "tags": [
+    "library",
+    "sounds",
+    "performances"
+  ],
   "license": "MIT AND CC0-1.0 AND Unlicense",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
-    "commit": "f4eb0c55ed774bc61bca475bfca19aeaedcad050",
+    "commit": "121e45a7c1e01d84fb850e356da823f700901167",
     "archives": {
-      "org.oscairn.arpeggiator": {"version": "0.3.2", "sha256": "461cb0d11f7b685ba53df7455795c0713f64ca813b102517c96ccfce8c154f66"},
-      "org.oscairn.classical-organ": {"version": "0.3.1", "sha256": "d0141c6c45be33511868f622ee13cc2830273a34bc795c330a6d69800abe64ed"},
-      "org.oscairn.effects": {"version": "0.7.5", "sha256": "603d071bcc2f75379c3574c1644a2125c83088952bf534ecd230e1464924cbe2"},
-      "org.oscairn.ep": {"version": "0.3.1", "sha256": "746d5f0b4c154a2a7a9963a5794b33aff84cf9cb1096442e6836df0f9e8f0229"},
-      "org.oscairn.fm": {"version": "0.6.17", "sha256": "3b40145a4bb7062b58554ad8a4f3026a00f0f4c2cd581154bc31e735a9a3b9fd"},
-      "org.oscairn.la": {"version": "0.1.3", "sha256": "08cf940a56f8518c01279be69c1faedc9bb71aa6a96570b481b1dcc65702e430"},
-      "org.oscairn.matriarch": {"version": "0.1.2", "sha256": "a4653e14fbd13643bc0883eac91e3f7841a1b9d71c50ad2bcb32338213f48add"},
-      "org.oscairn.organ": {"version": "0.2.7", "sha256": "16a35fe44159e5d5b4a9661c0621d107fa36b733344b595543f3b044080d545b"},
-      "org.oscairn.piano": {"version": "0.2.0", "sha256": "c7e0228f4657956be6cfe9698f72ef716953cead6189112bd92a3a8c46b71e60"},
-      "org.oscairn.sample-types": {"version": "1.0.2", "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"},
-      "org.oscairn.sampler": {"version": "0.13.6", "sha256": "f63949c18ed887f33678fef866e83a11b74ecf14d017e5bff0b05c250c0c2418"},
-      "org.oscairn.va": {"version": "0.18.4", "sha256": "66c9ccbb94587eb6049e38b9a8e90e2f28cf5b187e919b24b3255e23100af676"}
+      "org.oscairn.arpeggiator": {
+        "version": "0.3.2",
+        "sha256": "461cb0d11f7b685ba53df7455795c0713f64ca813b102517c96ccfce8c154f66"
+      },
+      "org.oscairn.classical-organ": {
+        "version": "0.5.1",
+        "sha256": "15d0d571fe997682f4266e3ae04847a4767fecb0c745d467e058cff071bdaf9b"
+      },
+      "org.oscairn.effects": {
+        "version": "0.7.5",
+        "sha256": "603d071bcc2f75379c3574c1644a2125c83088952bf534ecd230e1464924cbe2"
+      },
+      "org.oscairn.ep": {
+        "version": "0.3.1",
+        "sha256": "746d5f0b4c154a2a7a9963a5794b33aff84cf9cb1096442e6836df0f9e8f0229"
+      },
+      "org.oscairn.fm": {
+        "version": "0.6.17",
+        "sha256": "3b40145a4bb7062b58554ad8a4f3026a00f0f4c2cd581154bc31e735a9a3b9fd"
+      },
+      "org.oscairn.la": {
+        "version": "0.1.3",
+        "sha256": "08cf940a56f8518c01279be69c1faedc9bb71aa6a96570b481b1dcc65702e430"
+      },
+      "org.oscairn.matriarch": {
+        "version": "0.2.0",
+        "sha256": "deda70949cd216f3d1bc3bd0e1b25dc29f9f1327a551fb7556698cb9ef696f6b"
+      },
+      "org.oscairn.organ": {
+        "version": "0.2.7",
+        "sha256": "16a35fe44159e5d5b4a9661c0621d107fa36b733344b595543f3b044080d545b"
+      },
+      "org.oscairn.piano": {
+        "version": "0.3.0",
+        "sha256": "30b7731fa9f42c31b4d2fd40f6f8b493a363d3be398b115d6c1c92260905b9d9"
+      },
+      "org.oscairn.sample-types": {
+        "version": "1.0.2",
+        "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"
+      },
+      "org.oscairn.sampler": {
+        "version": "0.13.7",
+        "sha256": "c10ea45e81d687ec70ec87f7001eeb1acea1a46e559f17b390c152e24d5d9fe0"
+      },
+      "org.oscairn.va": {
+        "version": "0.18.4",
+        "sha256": "66c9ccbb94587eb6049e38b9a8e90e2f28cf5b187e919b24b3255e23100af676"
+      }
     }
   },
   "tools": {
