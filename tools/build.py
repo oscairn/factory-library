@@ -41,6 +41,11 @@ SAMPLE, WAVEFORM = "Items/org.oscairn.sample-types.sample", "Items/org.oscairn.s
 MAKER_MODEL = re.compile(rb"org\.oscairn\.[\w.-]*(?:yamaha|roland|korg|hammond|leslie|nord|moog|fender)[\w.-]*", re.I)
 CREDIT = "Oscairn Factory Library: synthesised, CC0-1.0"
 QUIET, LOUD = 1e-4, 1.0
+# Two-handed chords an electric piano has to play at full velocity under the pedal with some headroom left: 8 and 10 keys,
+# with one in every zone of the splits. Of about 50 chords tried, the last two together came nearest to every Sound's loudest.
+EP_CATEGORIES, EP_LOUD = ("Electric Piano", "Clavinet"), 0.95
+TWO_HANDED = ((36, 43, 48, 55, 60, 64, 67, 72), (36, 43, 48, 52, 55, 60, 64, 67, 72, 76),
+              (41, 48, 51, 57, 62, 65, 67, 69, 74, 79), (41, 43, 44, 48, 53, 69, 72, 73, 77, 78))
 
 
 def sha256(data):
@@ -383,10 +388,10 @@ class Node:
             files[f"{key}/snapshot"] = f'pool 1\n1 "{self.name}"\n'.encode() + b"0\n" * 7 + b"0 " * 16 + b"\n"
         return files
 
-    def play(self, frames, notes=(), audio=None, tempo=120.0):
+    def play(self, frames, notes=(), audio=None, tempo=120.0, pedal=False):
         with open_plugin(self.plugin) as p:
             p.load(self.state)
-            return p.render(frames, notes, audio, tempo)
+            return p.render(frames, notes, audio, tempo, pedal)
 
 
 def write_item(folder, suffix, document, info, files):
@@ -415,10 +420,16 @@ def chord(keys, seconds, velocity=0.8, held=0.6):
     return [e for k in keys for e in ((0, True, k, velocity), (int(seconds * held * host.RATE), False, k, 0.0))]
 
 
-def judge(name, audio):
+def pedal_chords(keys, seconds, strikes=4, velocity=1.0):
+    """The chord struck again and again, each time let go before the next: the pedal has to hold it."""
+    every = int(seconds / (strikes + 1) * host.RATE)
+    return [e for i in range(strikes) for k in keys for e in ((i * every, True, k, velocity), (i * every + every // 2, False, k, 0.0))]
+
+
+def judge(name, audio, loud=LOUD):
     """Prints how loud it is and what is wrong with it, if anything; false then."""
     rms, peak, finite = host.measure(audio)
-    wrong = "NOT FINITE" if not finite else "SILENT" if rms <= QUIET else "CLIPS" if peak > LOUD else ""
+    wrong = "NOT FINITE" if not finite else "SILENT" if rms <= QUIET else "CLIPS" if peak > loud else ""
     print(f"  {name:32} rms {rms:.4f}  peak {peak:.3f}  {wrong}".rstrip())
     return not wrong
 
@@ -772,8 +783,8 @@ class Sound:
         self.receive = sound_receive(recipe)
         self.info = new_info("sound", recipe, [recipe["category"], self.nodes[0].plugin])
 
-    def play(self, frames, notes, tempo=120.0):
-        audio = self.nodes[0].play(frames, notes, tempo=tempo)
+    def play(self, frames, notes, tempo=120.0, pedal=False):
+        audio = self.nodes[0].play(frames, notes, tempo=tempo, pedal=pedal)
         for effect in self.nodes[1:]:
             audio = effect.play(frames, audio=audio, tempo=tempo)
         return audio
@@ -828,8 +839,15 @@ class Performance:
                 audio = effect.play(frames, audio=audio, tempo=self.tempo)
             yield scene["name"], audio
 
-    def play(self, seconds=5.0):
-        """The parts and buses mixed as the wires say; each part has to sound."""
+    def judge_two_handed(self):
+        """Whether TWO_HANDED leaves headroom, if a part is an electric piano."""
+        if not any(sound.recipe["category"] in EP_CATEGORIES for _, sound, _ in self.parts):
+            return True
+        return all([judge(f"  pedal chord {i}, {len(keys)} keys", self.play(3.5, keys), EP_LOUD) for i, keys in enumerate(TWO_HANDED, 1)])
+
+    def play(self, seconds=5.0, pedal_keys=None):
+        """The parts and buses mixed as the wires say; each part has to sound. `pedal_keys`: a chord struck at full velocity
+        under the pedal, in place of the recipe's test."""
         frames = int(seconds * host.RATE)
         mix = [array.array("d", bytes(8 * frames)) for _ in range(2)]
         sends = {name: [array.array("d", bytes(8 * frames)) for _ in range(2)] for name in self.buses}
@@ -840,11 +858,11 @@ class Performance:
                     out[i] += level * x
         for part, sound, arp in self.parts:
             low, high = part.get("keys", (0, 127))
-            keys = [k + part.get("transpose", 0) for k in self.recipe["test"] if low <= k <= high]
-            notes = chord(keys, seconds)
+            keys = [k + part.get("transpose", 0) for k in pedal_keys or self.recipe["test"] if low <= k <= high]
+            notes = pedal_chords(keys, seconds) if pedal_keys else chord(keys, seconds)
             if arp:
                 notes = arp.play(frames, notes, tempo=self.tempo)
-            audio = sound.play(frames, notes, self.tempo)
+            audio = sound.play(frames, notes, self.tempo, pedal=bool(pedal_keys))
             if host.measure(audio)[0] <= QUIET:
                 raise SystemExit(f"{self.name}: the part {sound.name} is silent for the keys {keys}")
             add(mix, audio, part.get("level", 1.0))
@@ -1046,6 +1064,7 @@ def main():
         good &= judge(name, performance.play())
         for scene, audio in performance.play_scenes():
             good &= judge(f"  {scene}", audio)
+        good &= performance.judge_two_handed()
         performance.write()
     for name, sound in sounds.items():
         if name in performances:
@@ -1059,6 +1078,9 @@ def main():
             "test": sound.recipe.get("test", [48, 60, 64, 67]),
         }
         performance = performances[name] = Performance(standalone_recipe, sounds)
+        if sound.recipe["category"] in EP_CATEGORIES:
+            print(f"  {name}")
+        good &= performance.judge_two_handed()
         performance.write()
     for recipe in recipes("setlists").values():
         write_setlist(recipe, performances)

@@ -7,12 +7,12 @@
     {
       "sound": "Punchy Analog Bass",
       "keys": [0, 47],
-      "level": 0.7
+      "level": 0.62
     },
     {
       "sound": "Bell Tine",
       "keys": [48, 127],
-      "level": 0.8,
+      "level": 1.0,
       "sends": {
         "Reverb": 0.12,
         "Delay": 0.1

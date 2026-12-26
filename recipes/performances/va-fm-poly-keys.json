@@ -6,7 +6,7 @@
   "parts": [
     {
       "sound": "Pluck Synth",
-      "level": 0.65,
+      "level": 0.49,
       "sends": {
         "Reverb": 0.16,
         "Delay": 0.2
@@ -14,7 +14,7 @@
     },
     {
       "sound": "Crystal FM EP",
-      "level": 0.7,
+      "level": 0.88,
       "sends": {
         "Reverb": 0.18,
         "Delay": 0.12

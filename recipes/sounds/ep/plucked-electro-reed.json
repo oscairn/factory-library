@@ -6,7 +6,7 @@
   "model": "Oscairn",
   "params": {
     "Type": "Reed",
-    "Level": -2,
+    "Level": -8,
     "Hardness": 0.7,
     "Bell": 0.75,
     "Decay": 0.4,

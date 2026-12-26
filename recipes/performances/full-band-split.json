@@ -7,7 +7,7 @@
     {
       "sound": "Acoustic Drum Kit",
       "keys": [0, 47],
-      "level": 0.6,
+      "level": 0.31,
       "arpeggio": {
         "phrase": "backbeat"
       },
@@ -18,12 +18,12 @@
     {
       "sound": "Punchy FM Bass",
       "keys": [0, 47],
-      "level": 0.6
+      "level": 0.31
     },
     {
       "sound": "Classic Tine",
       "keys": [48, 71],
-      "level": 0.7,
+      "level": 0.96,
       "sends": {
         "Reverb": 0.12
       }
@@ -31,7 +31,7 @@
     {
       "sound": "Saw Lead",
       "keys": [72, 127],
-      "level": 0.5,
+      "level": 0.26,
       "sends": {
         "Reverb": 0.12,
         "Delay": 0.25

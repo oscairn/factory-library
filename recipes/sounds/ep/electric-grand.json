@@ -6,7 +6,7 @@
   "model": "Oscairn",
   "params": {
     "Type": "Tine",
-    "Level": -2,
+    "Level": -12,
     "Hardness": 0.85,
     "Bell": 0.2,
     "Decay": 0.8,

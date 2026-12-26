@@ -13,7 +13,8 @@ The official starter sound pack for [Oscairn](https://oscairn.org): 136 effects-
 - **Real plugins**: `tools/build.py` downloads the official signed packages that `release.json` pins by commit and
   SHA-256 (from the [oscairn/packages](https://github.com/oscairn/packages) repository), loads each plugin, sets it as
   the recipe says and saves its own CLAP state. It then plays every Sound and Performance from those states and refuses
-  one that is silent, not finite or over full scale.
+  one that is silent, not finite or over full scale. A Performance with an electric piano or clavinet also gets two-handed
+  chords at full velocity under the sustain pedal, and has to stay under 0.95 of full scale.
 - **Self-contained**: every plugin uses a model it has built in, and the build refuses a state naming a maker's model.
 
 ## Building
