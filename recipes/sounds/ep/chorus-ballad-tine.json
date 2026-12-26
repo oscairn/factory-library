@@ -6,7 +6,7 @@
   "model": "Oscairn",
   "params": {
     "Type": "Tine",
-    "Level": -4,
+    "Level": -8,
     "Hardness": 0.45,
     "Bell": 0.65,
     "Pickup Distance": 0.55,

@@ -8,6 +8,7 @@
     "portamento": 0,
     "algorithm": 67,
     "feedback": 2,
+    "filter_gain": 243,
     "op1.level": 74,
     "op1.coarse": 14,
     "op1.level_velocity": 4,

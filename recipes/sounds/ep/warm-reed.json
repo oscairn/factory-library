@@ -6,7 +6,7 @@
   "model": "Oscairn",
   "params": {
     "Type": "Reed",
-    "Level": -2,
+    "Level": -6,
     "Hardness": 0.35,
     "Drive": 0.2,
     "Treble": -3,

@@ -6,14 +6,14 @@
   "parts": [
     {
       "sound": "Classic Tine",
-      "level": 0.9,
+      "level": 1.0,
       "sends": {
         "Reverb": 0.12
       }
     },
     {
       "sound": "Warm Strings",
-      "level": 0.5,
+      "level": 0.21,
       "sends": {
         "Reverb": 0.3
       }

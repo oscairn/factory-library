@@ -46,6 +46,7 @@ NoteEvent = struct("NoteEvent", ("header", Header), ("note_id", I32), ("port", c
                    ("key", c.c_int16), ("velocity", F64))
 ParamEvent = struct("ParamEvent", ("header", Header), ("param", U32), ("cookie", P), ("note_id", I32), ("port", c.c_int16),
                     ("channel", c.c_int16), ("key", c.c_int16), ("value", F64))
+MidiEvent = struct("MidiEvent", ("header", Header), ("port", c.c_uint16), ("data", c.c_uint8 * 3))
 InEvents = struct("InEvents", ("ctx", P), ("size", fn(U32, P)), ("get", fn(P, P, U32)))
 OutEvents = struct("OutEvents", ("ctx", P), ("push", fn(BOOL, P, P)))
 Transport = struct("Transport", ("header", Header), ("flags", U32), ("beats", c.c_int64), ("seconds", c.c_int64), ("tempo", F64),
@@ -54,7 +55,7 @@ Transport = struct("Transport", ("header", Header), ("flags", U32), ("beats", c.
 Buffer = struct("Buffer", ("data32", P), ("data64", P), ("channels", U32), ("latency", U32), ("constant", c.c_uint64))
 Process = struct("Process", ("steady", c.c_int64), ("frames", U32), ("transport", P), ("inputs", P), ("outputs", P),
                  ("n_in", U32), ("n_out", U32), ("in_events", P), ("out_events", P))
-NOTE_ON, NOTE_OFF, PARAM_VALUE = 0, 1, 5
+NOTE_ON, NOTE_OFF, PARAM_VALUE, MIDI = 0, 1, 5, 10
 
 
 def header(kind, event, time=0):
@@ -207,9 +208,10 @@ class Instance:
             raise RuntimeError(f"{self.id}: refuses the state")
         self.main()
 
-    def render(self, frames, notes=(), audio=None, tempo=120.0):
+    def render(self, frames, notes=(), audio=None, tempo=120.0, pedal=False):
         """The main output, (left, right) arrays of `frames` floats; a note effect's: the notes it plays. `notes`:
-        [(frame, on, key, velocity)], or with a MIDI channel (0 to 15) after them; `audio`: (left, right) into the main input."""
+        [(frame, on, key, velocity)], or with a MIDI channel (0 to 15) after them; `audio`: (left, right) into the main input;
+        `pedal`: the sustain pedal is down from the start."""
         if not self.active:
             render = self.ext("clap.render", Render)
             if render and render.set:
@@ -233,6 +235,8 @@ class Instance:
             n = min(BLOCK, frames - start)
             events = [NoteEvent(header(NOTE_ON if on else NOTE_OFF, NoteEvent, at - start), -1, 0, *(channel or [0]), key, velocity)
                       for at, on, key, velocity, *channel in notes if start <= at < start + n]
+            if pedal and start == 0:
+                events.insert(0, MidiEvent(header(MIDI, MidiEvent), 0, (0xB0, 64, 127)))
             if audio and ins:
                 for channel, source in zip(in_store[0], audio):
                     channel[:n] = source[start:start + n]
