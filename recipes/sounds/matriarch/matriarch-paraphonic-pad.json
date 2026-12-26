@@ -43,7 +43,7 @@
     "LFO Rate": 0.65,
     "LFO Shape": "Sine",
     "LFO Cutoff Mod": 0.14,
-    "Delay Time": 340.0,
+    "60 Delay Time": 340.0,
     "Delay Spacing": 0.12,
     "Delay Feedback": 0.42,
     "Delay Mix": 0.28,

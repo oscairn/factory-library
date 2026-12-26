@@ -724,7 +724,7 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
         if rev_node:
             knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
         else:
-            knob_specs.append(("Delay Time", 0, "Delay/Delay Time"))
+            knob_specs.append(("Delay Time", 0, "60 Delay Time"))
         if cat in ("Bass", "Synth"):
             wheel_spec = ("Mod Wheel", True, [(0, "Filter/Cutoff", 0.5, 0.80)])
         else:

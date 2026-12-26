@@ -43,7 +43,7 @@
     "LFO Rate": 5.2,
     "LFO Shape": "Sine",
     "LFO Pitch Mod": 0.05,
-    "Delay Time": 260.0,
+    "60 Delay Time": 260.0,
     "Delay Spacing": 0.14,
     "Delay Feedback": 0.38,
     "Delay Mix": 0.26,

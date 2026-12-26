@@ -42,7 +42,7 @@
     {
       "name": "Delay Time",
       "part": 1,
-      "param": "Delay/Delay Time"
+      "param": "60 Delay Time"
     }
   ],
   "buses": {
