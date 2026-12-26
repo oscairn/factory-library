@@ -41,8 +41,8 @@ SAMPLE, WAVEFORM = "Items/org.oscairn.sample-types.sample", "Items/org.oscairn.s
 MAKER_MODEL = re.compile(rb"org\.oscairn\.[\w.-]*(?:yamaha|roland|korg|hammond|leslie|nord|moog|fender)[\w.-]*", re.I)
 CREDIT = "Oscairn Factory Library: synthesised, CC0-1.0"
 QUIET, LOUD = 1e-4, 1.0
-# Two-handed chords an electric piano has to play at full velocity under the pedal with some headroom left: 8 and 10 keys,
-# with one in every zone of the splits. Of about 50 chords tried, the last two together came nearest to every Sound's loudest.
+# Two-handed chords an electric piano, or a recipe with "two_handed", has to play at full velocity under the pedal with some
+# headroom left: 8 and 10 keys, with one in every zone of the splits. Of about 50 chords tried, the last two together came nearest to every Sound's loudest.
 EP_CATEGORIES, EP_LOUD = ("Electric Piano", "Clavinet"), 0.95
 TWO_HANDED = ((36, 43, 48, 55, 60, 64, 67, 72), (36, 43, 48, 52, 55, 60, 64, 67, 72, 76),
               (41, 48, 51, 57, 62, 65, 67, 69, 74, 79), (41, 43, 44, 48, 53, 69, 72, 73, 77, 78))
@@ -484,6 +484,19 @@ def mod_effect_control(nodes):
     return None
 
 
+def plays_two_handed(recipe):
+    """Whether a Sound or Performance has to stay under EP_LOUD with TWO_HANDED: the electric pianos, and a recipe that says so."""
+    return recipe["category"] in EP_CATEGORIES or recipe.get("two_handed", False)
+
+
+def node_with(nodes, param_key, name):
+    """The place in a Sound's chain of the one plugin with that parameter."""
+    hits = [i for i, node in enumerate(nodes) if node.has_param(param_key)]
+    if len(hits) != 1:
+        raise SystemExit(f"{name}: {len(hits)} of its plugins have a parameter called {param_key!r}")
+    return hits[0]
+
+
 def is_drum_recipe(recipe):
     return recipe.get("category") in ("Drums", "Percussion") or (
         "instrument" in recipe and samples.is_drum_instrument(recipe["instrument"])
@@ -656,6 +669,8 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
             knob_specs.append(("Reverb", rev_idx, reverb_params(rev_node)[1]))
         if cat in ("Bass", "Pluck"):
             wheel_spec = ("Mod Wheel", True, [(0, "Common/macro_depth", 0.5, 0.75)])
+        elif mod_fx and mod_fx[0] == "Tremolo":
+            wheel_spec = ("Mod Wheel", False, [(mod_fx[1], mod_fx[2], 0.5, 1.0)])
         else:
             wheel_spec = ("Mod Wheel", True, [(0, "Common/lfo_pitch_depth", 0.5, 0.85)])
 
@@ -740,6 +755,9 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
             ])
         else:
             wheel_spec = ("Mod Wheel", True, [(0, "Upper/Common/Upper Pitch LFO Depth", 0.5, 0.70)])
+
+    if "wheel" in sound.recipe:
+        wheel_spec = ("Mod Wheel", True, [(node_with(nodes, key, sound.name), key, 0.5, end) for key, end in sound.recipe["wheel"].items()])
 
     controls, assignments = [], []
     cid = start_id
@@ -840,8 +858,8 @@ class Performance:
             yield scene["name"], audio
 
     def judge_two_handed(self):
-        """Whether TWO_HANDED leaves headroom, if a part is an electric piano."""
-        if not any(sound.recipe["category"] in EP_CATEGORIES for _, sound, _ in self.parts):
+        """Whether TWO_HANDED leaves headroom, if the Performance or the Sound of a part has to."""
+        if not any(plays_two_handed(r) for r in (self.recipe, *(sound.recipe for _, sound, _ in self.parts))):
             return True
         return all([judge(f"  pedal chord {i}, {len(keys)} keys", self.play(3.5, keys), EP_LOUD) for i, keys in enumerate(TWO_HANDED, 1)])
 
@@ -927,35 +945,41 @@ class Performance:
         else:
             # Multi-part Performance: Performance-level macros on knob:1..6 (part 0) + each part's Sound controls/wheel
             perf_knobs = []
-            # Knob 1: Part 2 Balance (or Part 1 Level)
+            # The recipe's own knobs come first, the ones below take what is left of the six
+            for knob in self.recipe.get("knobs", []):
+                _, _, snd, keys = part_sound_keys[knob["part"] - 1]
+                i = node_with(snd.nodes, knob["param"], self.name)
+                tgt, norm = param_target(keys[i], snd.nodes[i], knob["param"])
+                perf_knobs.append((knob["name"], norm, [tgt]))
+            # Part 2 Balance (or Part 1 Level)
             if len(part_sound_keys) >= 2:
                 p2_num, p2_cfg, p2_snd, _ = part_sound_keys[1]
                 lvl = min(1.0, float(p2_cfg.get("level", 1.0)))
                 perf_knobs.append((f"{p2_snd.name} Level", lvl, [{"kind": "partLevel", "part": p2_num, "start": 0.0, "end": 1.0, "curve": "linear", "relative": False, "base": round(lvl, 6), "offIn": []}]))
-            # Knob 2: Master Brightness across melodic parts
+            # Master Brightness across melodic parts
             bright_tgts = [t for _, _, s, sk in part_sound_keys if (t := sound_brightness_target(s, sk))]
             if bright_tgts:
                 perf_knobs.append(("Brightness", 0.5, bright_tgts))
-            # Knob 3: Part 3 Level if >=3 parts, else Part 1 Level
+            # Part 3 Level if >=3 parts, else Part 1 Level
             p_pick = part_sound_keys[2] if len(part_sound_keys) >= 3 else part_sound_keys[0]
             p_num, p_cfg, p_snd, _ = p_pick
             lvl = min(1.0, float(p_cfg.get("level", 1.0)))
             perf_knobs.append((f"{p_snd.name} Level", lvl, [{"kind": "partLevel", "part": p_num, "start": 0.0, "end": 1.0, "curve": "linear", "relative": False, "base": round(lvl, 6), "offIn": []}]))
-            # Knob 4: Reverb Send (if Reverb bus exists)
+            # Reverb Send (if Reverb bus exists)
             if "Reverb" in bus_ids:
                 rb = bus_ids["Reverb"]
                 rev_tgts = [{"kind": "sendLevel", "part": num, "bus": rb, "start": 0.2, "end": 0.8, "curve": "linear", "relative": True, "base": round(float(pc["sends"]["Reverb"]), 6), "offIn": []}
                             for num, pc, _, _ in part_sound_keys if "Reverb" in pc.get("sends", {})]
                 if rev_tgts:
                     perf_knobs.append(("Reverb", 0.5, rev_tgts))
-            # Knob 5: Delay Send (if Delay bus exists)
+            # Delay Send (if Delay bus exists)
             if "Delay" in bus_ids:
                 db = bus_ids["Delay"]
                 del_tgts = [{"kind": "sendLevel", "part": num, "bus": db, "start": 0.2, "end": 0.8, "curve": "linear", "relative": True, "base": round(float(pc["sends"]["Delay"]), 6), "offIn": []}
                             for num, pc, _, _ in part_sound_keys if "Delay" in pc.get("sends", {})]
                 if del_tgts:
                     perf_knobs.append(("Delay", 0.5, del_tgts))
-            # Knob 6 (or 5): Rotary Speed if any organ has rotary, else Part 4 Level if 4 parts
+            # Rotary Speed if any organ has rotary, else Part 4 Level if 4 parts
             for _, _, s, sk in part_sound_keys:
                 r_idx, r_node = find_effect(s.nodes, "org.oscairn.rotary")
                 if r_node and len(perf_knobs) < 6:
@@ -1078,7 +1102,7 @@ def main():
             "test": sound.recipe.get("test", [48, 60, 64, 67]),
         }
         performance = performances[name] = Performance(standalone_recipe, sounds)
-        if sound.recipe["category"] in EP_CATEGORIES:
+        if plays_two_handed(sound.recipe):
             print(f"  {name}")
         good &= performance.judge_two_handed()
         performance.write()

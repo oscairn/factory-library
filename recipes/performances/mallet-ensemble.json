@@ -1,0 +1,62 @@
+{
+  "name": "Mallet Ensemble",
+  "category": "Split",
+  "description": "Marimba to B4 and vibraphone from C4, both in the octave they share; the vibraphone's motor on the first knob.",
+  "tempo": 112.0,
+  "parts": [
+    {
+      "sound": "Rosewood Marimba",
+      "keys": [
+        0,
+        71
+      ],
+      "level": 0.8,
+      "pan": -0.2,
+      "sends": {
+        "Reverb": 0.16
+      }
+    },
+    {
+      "sound": "Concert Vibraphone",
+      "keys": [
+        60,
+        127
+      ],
+      "level": 0.75,
+      "pan": 0.2,
+      "sends": {
+        "Reverb": 0.2
+      }
+    }
+  ],
+  "knobs": [
+    {
+      "name": "Motor Speed",
+      "part": 2,
+      "param": "Ensemble Tremolo/Tremolo Speed"
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.4,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    43,
+    48,
+    55,
+    60,
+    64,
+    67,
+    72,
+    76
+  ]
+}

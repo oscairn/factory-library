@@ -1,0 +1,65 @@
+{
+  "name": "Analog Synth Percussion",
+  "category": "Pluck",
+  "description": "Crisp tuned synth mallet: the filter snaps shut behind each note, and opens further the harder it is struck.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "AmplitudeEGSustainLevel": 0,
+    "AmplitudeLevelVelocitySensitivity": 320,
+    "Filter1FilterCutoffVelocitySensitivity": 312,
+    "Filter1FilterCutoffEGDepthVelocitySensitivity": 320,
+    "Filter1FilterCutoffKeyFollow": 3
+  },
+  "params": {
+    "Level": 1.0,
+    "Osc 1 Level": 511,
+    "Osc 1 Wave": "Square",
+    "Osc 1 Pulse Width": 96,
+    "Osc 2 Level": 460,
+    "Osc 2 Wave": "Triangle",
+    "Osc 2 Frequency (cents)": 1200,
+    "Osc 3 Level": 300,
+    "Osc 3 Wave": "Saw",
+    "Osc 3 Frequency (cents)": 7,
+    "Cutoff": 520,
+    "Resonance": 70,
+    "Filter EG Depth": 400,
+    "Filter EG Decay": 140,
+    "Filter EG Release": 140,
+    "Amp EG Decay": 168,
+    "Amp EG Release": 140
+  },
+  "wheel": {
+    "Cutoff": 0.7
+  },
+  "effects": [
+    {
+      "name": "Delay",
+      "plugin": "org.oscairn.delay",
+      "params": {
+        "Delay beats": 0.75,
+        "Feedback": 0.3,
+        "Wet": 0.16
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.15,
+        "Reverb 2/Decay Time": 0.9,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 0.14
+      }
+    }
+  ],
+  "test": [
+    60,
+    64,
+    67,
+    72
+  ],
+  "two_handed": true
+}

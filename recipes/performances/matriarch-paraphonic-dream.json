@@ -1,0 +1,67 @@
+{
+  "name": "Matriarch Paraphonic Dream",
+  "category": "Layer",
+  "description": "A held four-note paraphonic chord with its arpeggio echoing around it in stereo; filter and delay on the first knobs.",
+  "tempo": 90.0,
+  "parts": [
+    {
+      "sound": "Matriarch Paraphonic Pad",
+      "level": 0.8,
+      "sends": {
+        "Reverb": 0.18
+      }
+    },
+    {
+      "sound": "Matriarch Stereo BBD Arp",
+      "level": 1.0,
+      "arpeggio": {
+        "phrase": "eighths-updown"
+      },
+      "sends": {
+        "Reverb": 0.2
+      }
+    }
+  ],
+  "two_handed": true,
+  "knobs": [
+    {
+      "name": "Cutoff",
+      "part": 1,
+      "param": "Filter/Cutoff"
+    },
+    {
+      "name": "Resonance",
+      "part": 1,
+      "param": "Filter/Resonance 1"
+    },
+    {
+      "name": "Delay Mix",
+      "part": 1,
+      "param": "Delay/Delay Mix"
+    },
+    {
+      "name": "Delay Time",
+      "part": 1,
+      "param": "Delay/Delay Time"
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.5,
+        "Reverb 2/Decay Time": 2.6,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    48,
+    55,
+    60,
+    64
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Cello & Concert Grand",
+  "category": "Layer",
+  "description": "A concert grand with a legato cello doubling the left hand, up to B3; vibrato on the Mod Wheel.",
+  "tempo": 76.0,
+  "parts": [
+    {
+      "sound": "Concert Grand",
+      "level": 0.75,
+      "sends": {
+        "Reverb": 0.12
+      }
+    },
+    {
+      "sound": "Solo Expressive Cello",
+      "keys": [
+        0,
+        59
+      ],
+      "level": 0.75,
+      "pan": -0.15,
+      "sends": {
+        "Reverb": 0.25
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.45,
+        "Reverb 2/Decay Time": 2.0,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    43,
+    60,
+    64,
+    67,
+    72
+  ]
+}

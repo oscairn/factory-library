@@ -1,7 +1,7 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 136 effects-dressed **Sounds**, 158 **Performances**
-(136 standalone Sound Performances, 21 multi-part splits, layers and arpeggios with reverb and delay sends, and
+The official starter sound pack for [Oscairn](https://oscairn.org): 144 effects-dressed **Sounds**, 171 **Performances**
+(144 standalone Sound Performances, 26 multi-part splits, layers and arpeggios with reverb and delay sends, and
 **Chapel Hymn Organ** with its eight Scenes) and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
@@ -13,8 +13,9 @@ The official starter sound pack for [Oscairn](https://oscairn.org): 136 effects-
 - **Real plugins**: `tools/build.py` downloads the official signed packages that `release.json` pins by commit and
   SHA-256 (from the [oscairn/packages](https://github.com/oscairn/packages) repository), loads each plugin, sets it as
   the recipe says and saves its own CLAP state. It then plays every Sound and Performance from those states and refuses
-  one that is silent, not finite or over full scale. A Performance with an electric piano or clavinet also gets two-handed
-  chords at full velocity under the sustain pedal, and has to stay under 0.95 of full scale.
+  one that is silent, not finite or over full scale. A Performance with an electric piano or clavinet, or with a recipe that says
+  `"two_handed": true`, also gets two-handed chords at full velocity under the sustain pedal, and has to stay under 0.95 of
+  full scale.
 - **Self-contained**: every plugin uses a model it has built in, and the build refuses a state naming a maker's model.
 
 ## Building
@@ -36,8 +37,12 @@ version publishes them as a GitHub release.
 - `patch` holds what a plugin's parameters do not reach: Oscairn VA's patch values, or the Sampler's element parameters.
 - A Sampler recipe's `layers` sound together on every key, each with its own `patch` over the recipe's (`amp_pan`, `fine`...)
   and, if it names one, its own `instrument`; drum kits cannot be layers.
+- `wheel` gives a Sound's Mod Wheel its own targets in place of the usual ones: each parameter with where it ends, 0.5 being
+  no change and 0.6 a tenth of its range up. `"two_handed": true` asks for the two-handed chords.
 - Up to two insertion `effects` follow the instrument. A Performance's `buses` are effects its parts send to; a part's
   `keys` are its zone and its `arpeggio` names a phrase.
+- A Performance's `knobs` come first on its six knobs, each a `name` and a `param` of the Sound of one `part` (1 is the first);
+  part levels, Brightness and the sends take the rest. They need more than one part, or a bus.
 - A Performance of one part can have `scenes`, each a `name` and the switches (an organ's stops and couplers) that are `on` in
   it; a switch another scene names is off. The first must be the Sound as it loads. Knobs keep their place across scenes.
 
