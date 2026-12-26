@@ -1,0 +1,66 @@
+{
+  "name": "Solo Expressive Cello",
+  "category": "Strings",
+  "description": "One bowed cello, legato: a rosin edge over a woody body, with vibrato on the Mod Wheel.",
+  "plugin": "org.oscairn.va",
+  "model": "Oscairn",
+  "patch": {
+    "FilterCutoffEGSustainLevel": 300,
+    "AmplitudeLevelVelocitySensitivity": 312,
+    "Filter1FilterCutoffVelocitySensitivity": 296,
+    "AmplitudeEGTimeVelocitySensitivity": 320,
+    "Filter1FilterCutoffKeyFollow": 2
+  },
+  "params": {
+    "Level": 1.0,
+    "Mono/Poly": "Mono",
+    "Portamento Time": 22,
+    "Osc 1 Level": 511,
+    "Osc 1 Wave": "Saw",
+    "Osc 2 Level": 250,
+    "Osc 2 Wave": "Saw",
+    "Osc 2 Frequency (cents)": 1200,
+    "Osc 3 Level": 0,
+    "Noise Level": 60,
+    "Cutoff": 600,
+    "Resonance": 18,
+    "Filter EG Depth": 320,
+    "Filter EG Attack": 70,
+    "Filter EG Decay": 170,
+    "Amp EG Attack": 98,
+    "Amp EG Release": 120
+  },
+  "wheel": {
+    "Osc 1 Pitch LFO Depth": 0.54,
+    "Osc 2 Pitch LFO Depth": 0.54
+  },
+  "effects": [
+    {
+      "name": "Body",
+      "plugin": "org.oscairn.effects.eq",
+      "params": {
+        "Type": "Control Filter",
+        "Control Filter/Filter Type": "Band-pass",
+        "Control Filter/Cutoff": 58,
+        "Control Filter/Resonance": 40,
+        "Control Filter/Mix": -20,
+        "Control Filter/Output Level": 10
+      }
+    },
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.4,
+        "Reverb 2/Decay Time": 1.8,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.24
+      }
+    }
+  ],
+  "test": [
+    48
+  ],
+  "two_handed": true
+}

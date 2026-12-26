@@ -1,0 +1,44 @@
+{
+  "name": "Celesta & Strings",
+  "category": "Layer",
+  "description": "A celesta sounding an octave up, as the real one does, over chamber strings that swell with the Mod Wheel.",
+  "tempo": 80.0,
+  "parts": [
+    {
+      "sound": "Orchestral Celesta",
+      "level": 0.85,
+      "transpose": 12,
+      "sends": {
+        "Reverb": 0.22
+      }
+    },
+    {
+      "sound": "Chamber Strings Ensemble",
+      "level": 0.6,
+      "sends": {
+        "Reverb": 0.25
+      }
+    }
+  ],
+  "buses": {
+    "Reverb": {
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.55,
+        "Reverb 2/Decay Time": 2.4,
+        "Reverb 2/HF Damping": 0.3,
+        "Reverb 2/Mix": 1
+      },
+      "role": "reverb"
+    }
+  },
+  "test": [
+    48,
+    55,
+    60,
+    64,
+    67,
+    72
+  ]
+}
