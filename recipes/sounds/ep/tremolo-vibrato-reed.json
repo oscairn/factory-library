@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "Classic 200A reed electric piano with deep mono tremolo.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.wurlitzer-200a",
   "params": {
     "Type": "Reed",
     "Level": -3,

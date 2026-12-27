@@ -1,0 +1,48 @@
+{
+  "format": "org.oscairn.ep.model",
+  "version": 1,
+  "info": {
+    "id": "org.oscairn.ep.mark1-stage-73",
+    "name": "Mark I Stage 73",
+    "fits": {
+      "type": 0
+    }
+  },
+  "source": "modeled",
+  "modes": [
+    { "ratio": 1.0, "level": 1.0, "decay": 1.0 },
+    { "ratio": 1.0012, "level": 0.18, "decay": 0.25 },
+    { "ratio": 2.76, "level": 0.020, "decay": 0.034 },
+    { "ratio": 5.40, "level": 0.012, "decay": 0.022 },
+    { "ratio": 6.52, "level": 0.12, "decay": 0.021 },
+    { "ratio": 18.71, "level": 0.014, "decay": 0.008 },
+    { "ratio": 37.3, "level": 0.003, "decay": 0.0045 }
+  ],
+  "decay": [35.0, 5.4],
+  "contact": 0.78,
+  "reach": 1.56,
+  "offset": 0.56,
+  "corner": 0.0,
+  "damper": 0.125,
+  "thump": {
+    "level": 0.0042,
+    "hz": 92.0,
+    "decay": 0.029,
+    "noise": 480.0
+  },
+  "attack": {
+    "thudLevel": 0.017,
+    "thudHz": 185.0,
+    "thudDecay": 0.021,
+    "clickLevel": 0.024,
+    "clickLoHz": 880.0,
+    "clickHiHz": 2150.0,
+    "clickDecay": 0.0085
+  },
+  "cabinet": "twin",
+  "tremolo": {
+    "shape": "optical-suitcase",
+    "stereo": false
+  },
+  "level": 0.34
+}

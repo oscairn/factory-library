@@ -3,10 +3,10 @@
   "category": "Electric Piano",
   "description": "Gentle, mellow reed piano wrapped in dimension chorus and warm hall.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.wurlitzer-200a",
   "params": {
     "Type": "Reed",
-    "Level": -6.5,
+    "Level": -7.5,
     "Hardness": 0.3,
     "Bell": 0.25,
     "Treble": -3,

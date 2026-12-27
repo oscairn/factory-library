@@ -1,0 +1,48 @@
+{
+  "format": "org.oscairn.ep.model",
+  "version": 1,
+  "info": {
+    "id": "org.oscairn.ep.suitcase-73",
+    "name": "Suitcase 73",
+    "fits": {
+      "type": 0
+    }
+  },
+  "source": "modeled",
+  "modes": [
+    { "ratio": 1.0, "level": 1.0, "decay": 1.0 },
+    { "ratio": 1.0011, "level": 0.17, "decay": 0.24 },
+    { "ratio": 2.76, "level": 0.018, "decay": 0.032 },
+    { "ratio": 5.40, "level": 0.011, "decay": 0.022 },
+    { "ratio": 6.52, "level": 0.13, "decay": 0.022 },
+    { "ratio": 18.71, "level": 0.015, "decay": 0.009 },
+    { "ratio": 37.3, "level": 0.0035, "decay": 0.005 }
+  ],
+  "decay": [34.0, 5.2],
+  "contact": 0.72,
+  "reach": 1.44,
+  "offset": 0.54,
+  "corner": 0.0,
+  "damper": 0.12,
+  "thump": {
+    "level": 0.004,
+    "hz": 95.0,
+    "decay": 0.028,
+    "noise": 500.0
+  },
+  "attack": {
+    "thudLevel": 0.016,
+    "thudHz": 190.0,
+    "thudDecay": 0.020,
+    "clickLevel": 0.026,
+    "clickLoHz": 900.0,
+    "clickHiHz": 2200.0,
+    "clickDecay": 0.008
+  },
+  "cabinet": "suitcase-4x10",
+  "tremolo": {
+    "shape": "optical-suitcase",
+    "stereo": true
+  },
+  "level": 0.34
+}

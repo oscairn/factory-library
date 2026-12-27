@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "Close pickups pushed into an amplifier, then a slow phaser.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.mark1-stage-73",
   "params": {
     "Type": "Tine",
     "Level": 3,

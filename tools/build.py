@@ -40,6 +40,12 @@ TOOLS = CACHE / "bin"
 SAMPLE, WAVEFORM = "Items/org.oscairn.sample-types.sample", "Items/org.oscairn.sample-types.waveform"
 PIANO_MODEL = "Items/org.oscairn.piano.model"
 PIANO_MODEL_TYPE = "org.oscairn.piano.model"
+EP_MODEL = "Items/org.oscairn.ep.model"
+EP_MODEL_TYPE = "org.oscairn.ep.model"
+MODEL_SPECS = (
+    ("piano", "*.opiano-model", PIANO_MODEL, PIANO_MODEL_TYPE),
+    ("ep", "*.oep-model", EP_MODEL, EP_MODEL_TYPE),
+)
 MAKER_MODEL = re.compile(rb"org\.oscairn\.[\w.-]*(?:yamaha|roland|korg|hammond|leslie|nord|moog|fender)[\w.-]*", re.I)
 CREDIT = "Oscairn Factory Library: synthesised, CC0-1.0"
 QUIET, LOUD = 1e-4, 1.0
@@ -260,7 +266,7 @@ Assets = host.struct("Assets", ("resolve", host.fn(_B, _P, _P, _P, _U, _P, _U)),
                      ("create", host.fn(_B, _P, host.STR, _P, _P, _U)), ("resolve_sample", host.fn(_B, _P, _P, _P, _U, _P, _P, _U)),
                      ("item_count", host.fn(_U, _P, host.STR, _U)), ("item_get", host.fn(_B, _P, _U, _P)))
 
-_PIANO_MODELS = {}
+_MODELS = {}
 
 
 def info_span(text, file_path):
@@ -330,37 +336,38 @@ def managed_item_sha256(doc_path):
     return sha256(bytes(summary))
 
 
-def load_piano_models():
-    """Copies recipes/models/piano/*.opiano-model into TREE/Items/org.oscairn.piano.model/ and indexes them."""
-    _PIANO_MODELS.clear()
-    src_dir = ROOT / "recipes/models/piano"
-    if not src_dir.is_dir():
-        return
-    dst_dir = TREE / PIANO_MODEL
-    dst_dir.mkdir(parents=True, exist_ok=True)
-    for folder in sorted(src_dir.glob("*.opiano-model")):
-        if not folder.is_dir():
+def load_models():
+    """Copies recipes/models/<kind>/* into TREE/Items/<type>/ and indexes them."""
+    _MODELS.clear()
+    for subdir, pattern, tree_sub, model_type in MODEL_SPECS:
+        src_dir = ROOT / "recipes/models" / subdir
+        if not src_dir.is_dir():
             continue
-        dst = dst_dir / folder.name
-        shutil.copytree(folder, dst)
-        doc_path = dst / "model.json"
-        doc = json.loads(doc_path.read_text(encoding="utf-8"))
-        if doc.get("format") != PIANO_MODEL_TYPE:
-            raise SystemExit(f"{doc_path}: format is {doc.get('format')!r}, not {PIANO_MODEL_TYPE!r}")
-        info = doc.get("info", {})
-        mid = info.get("id", "")
-        if not mid or mid in _PIANO_MODELS:
-            raise SystemExit(f"{doc_path}: missing or duplicate model id {mid!r}")
-        if MAKER_MODEL.search(mid.encode()):
-            raise SystemExit(f"{doc_path}: model id {mid!r} contains a maker name")
-        _PIANO_MODELS[mid] = {
-            "type": PIANO_MODEL_TYPE,
-            "id": mid,
-            "name": info.get("name", mid),
-            "version": int(doc.get("version", 1)),
-            "path": str(doc_path.resolve()),
-            "sha256": managed_item_sha256(doc_path),
-        }
+        dst_dir = TREE / tree_sub
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for folder in sorted(src_dir.glob(pattern)):
+            if not folder.is_dir():
+                continue
+            dst = dst_dir / folder.name
+            shutil.copytree(folder, dst)
+            doc_path = dst / "model.json"
+            doc = json.loads(doc_path.read_text(encoding="utf-8"))
+            if doc.get("format") != model_type:
+                raise SystemExit(f"{doc_path}: format is {doc.get('format')!r}, not {model_type!r}")
+            info = doc.get("info", {})
+            mid = info.get("id", "")
+            if not mid or mid in _MODELS:
+                raise SystemExit(f"{doc_path}: missing or duplicate model id {mid!r}")
+            if MAKER_MODEL.search(mid.encode()):
+                raise SystemExit(f"{doc_path}: model id {mid!r} contains a maker name")
+            _MODELS[mid] = {
+                "type": model_type,
+                "id": mid,
+                "name": info.get("name", mid),
+                "version": int(doc.get("version", 1)),
+                "path": str(doc_path.resolve()),
+                "sha256": managed_item_sha256(doc_path),
+            }
 
 
 def fill_item_struct(m):
@@ -399,7 +406,7 @@ def tree_assets():
     def item_count(_, type_ptr, max_version):
         nonlocal listed
         wanted = type_ptr.decode() if type_ptr else ""
-        listed = [m for m in _PIANO_MODELS.values() if m["type"] == wanted and m["version"] <= max_version]
+        listed = [m for m in _MODELS.values() if m["type"] == wanted and m["version"] <= max_version]
         return len(listed)
 
     def item_get(_, index, out_ptr):
@@ -460,17 +467,17 @@ def make_state(recipe, phrase=None, sound_text=None):
     with open_plugin(plugin) as p:
         if plugin == "org.oscairn.piano" and recipe.get("model") and recipe["model"] != "Oscairn":
             model_id = recipe["model"]
-            if model_id not in _PIANO_MODELS:
+            if model_id not in _MODELS:
                 raise SystemExit(f"{recipe['name']}: unknown piano model {model_id!r}")
-            m = _PIANO_MODELS[model_id]
+            m = _MODELS[model_id]
             ext = p.ext("oscairn.item-choice/draft-1", ItemChoice)
             if not ext or not ext.set_item:
                 raise SystemExit(f"{plugin}: does not expose oscairn.item-choice/draft-1")
             item = fill_item_struct(m)
             err = ctypes.create_string_buffer(256)
-            if not ext.set_item(p.p, b"model", PIANO_MODEL_TYPE.encode(), ctypes.byref(item), err, 256):
+            if not ext.set_item(p.p, b"model", m["type"].encode(), ctypes.byref(item), err, 256):
                 raise SystemExit(f"{plugin}: set_item({model_id}) failed: {err.value.decode()}")
-            node_assets.append({"library": "", "path": f"{PIANO_MODEL_TYPE}:{m['id']}", "sha256": m["sha256"], "optional": True})
+            node_assets.append({"library": "", "path": f"{m['type']}:{m['id']}", "sha256": m["sha256"], "optional": True})
         if sound_text:
             text = p.save(plain=True).decode()
             if not text.endswith(' "" "" -\n'):
@@ -487,6 +494,19 @@ def make_state(recipe, phrase=None, sound_text=None):
             body = (ROOT / "recipes/phrases" / f"{phrase}.ophr").read_bytes()
             p.load(p.save() + f"slot 0 {len(body)}\n".encode() + body + b"\n")
         set_params(p, recipe.get("params", {}))
+        if plugin == "org.oscairn.ep" and recipe.get("model") and recipe["model"] != "Oscairn":
+            model_id = recipe["model"]
+            if model_id not in _MODELS:
+                raise SystemExit(f"{recipe['name']}: unknown ep model {model_id!r}")
+            m = _MODELS[model_id]
+            ext = p.ext("oscairn.item-choice/draft-1", ItemChoice)
+            if not ext or not ext.set_item:
+                raise SystemExit(f"{plugin}: does not expose oscairn.item-choice/draft-1")
+            item = fill_item_struct(m)
+            err = ctypes.create_string_buffer(256)
+            if not ext.set_item(p.p, b"model", m["type"].encode(), ctypes.byref(item), err, 256):
+                raise SystemExit(f"{plugin}: set_item({model_id}) failed: {err.value.decode()}")
+            node_assets.append({"library": "", "path": f"{m['type']}:{m['id']}", "sha256": m["sha256"], "optional": True})
         state = p.save()
         inputs, outputs = p.ports(True), p.ports(False)
         param_meta = {}
@@ -962,7 +982,7 @@ class Sound:
     ROLES = ("insertion-a", "insertion-b")
 
     def __init__(self, recipe, work):
-        if recipe["model"] != "Oscairn" and recipe["model"] not in _PIANO_MODELS:
+        if recipe["model"] != "Oscairn" and recipe["model"] not in _MODELS:
             raise SystemExit(f"{recipe['name']}: the model is {recipe['model']}; this library uses only Oscairn's own")
         self.recipe, self.name = recipe, recipe["name"]
         text = sampler_sound(recipe, work) if "instrument" in recipe else None
@@ -1247,7 +1267,7 @@ def main():
     shutil.rmtree(TREE, ignore_errors=True)
     for folder in (SAMPLE, WAVEFORM):
         (TREE / folder).mkdir(parents=True)
-    load_piano_models()
+    load_models()
     work = ROOT / "build/work"
     work.mkdir(parents=True, exist_ok=True)
     print("Sounds")

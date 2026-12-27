@@ -1,0 +1,49 @@
+{
+  "format": "org.oscairn.ep.model",
+  "version": 1,
+  "info": {
+    "id": "org.oscairn.ep.clavinet-d6",
+    "name": "Clavinet D6",
+    "fits": {
+      "type": 2
+    }
+  },
+  "source": "modeled",
+  "decay": [9.0, 1.2],
+  "contact": 0.24,
+  "reach": 0.25,
+  "offset": 0.6,
+  "corner": 0.0,
+  "damper": 0.048,
+  "thump": {
+    "level": 0.0062,
+    "hz": 250.0,
+    "decay": 0.018,
+    "noise": 2300.0
+  },
+  "attack": {
+    "thudLevel": 0.014,
+    "thudHz": 330.0,
+    "thudDecay": 0.011,
+    "clickLevel": 0.055,
+    "clickLoHz": 2000.0,
+    "clickHiHz": 5200.0,
+    "clickDecay": 0.0045
+  },
+  "cabinet": "clavinet-d6",
+  "tremolo": {
+    "shape": "sine",
+    "stereo": false
+  },
+  "clavinet": {
+    "pickup": "CB",
+    "rocker": {
+      "brilliant": false,
+      "treble": true,
+      "medium": true,
+      "soft": false
+    },
+    "mute": 0.0
+  },
+  "level": 0.052
+}

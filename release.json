@@ -1,6 +1,6 @@
 {
   "id": "org.oscairn.factory-library",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "name": "Oscairn Factory Library",
   "summary": "Starter Sounds, Performances and a Setlist for every official Oscairn instrument, effect and arpeggiator.",
   "tags": [
@@ -11,23 +11,23 @@
   "license": "MIT AND CC0-1.0 AND CC-BY-3.0 AND Unlicense",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
-    "commit": "88c4fa00c07f03ef24f3910e346d771b58d290fa",
+    "commit": "0f0c4b0ce4355d4c20db74c005ead27caa32f9e1",
     "archives": {
       "org.oscairn.arpeggiator": {
-        "version": "0.3.2",
-        "sha256": "461cb0d11f7b685ba53df7455795c0713f64ca813b102517c96ccfce8c154f66"
+        "version": "0.3.3",
+        "sha256": "b5dd5b24da5753f3e24f54a26bf578e565897dd96738ba82761ff6bc809ea71a"
       },
       "org.oscairn.classical-organ": {
-        "version": "0.5.1",
-        "sha256": "15d0d571fe997682f4266e3ae04847a4767fecb0c745d467e058cff071bdaf9b"
+        "version": "0.5.2",
+        "sha256": "70ec61b9ad248d912c2d0923434e46efb8656e2c6622180427fadba809ca6d2a"
       },
       "org.oscairn.effects": {
         "version": "0.7.5",
         "sha256": "603d071bcc2f75379c3574c1644a2125c83088952bf534ecd230e1464924cbe2"
       },
       "org.oscairn.ep": {
-        "version": "0.3.1",
-        "sha256": "746d5f0b4c154a2a7a9963a5794b33aff84cf9cb1096442e6836df0f9e8f0229"
+        "version": "0.4.0",
+        "sha256": "96f38ea122b6db9ac689534a5a3bb21270834151831924dd7b6fb7468d7b3244"
       },
       "org.oscairn.fm": {
         "version": "0.6.17",
@@ -42,8 +42,8 @@
         "sha256": "deda70949cd216f3d1bc3bd0e1b25dc29f9f1327a551fb7556698cb9ef696f6b"
       },
       "org.oscairn.organ": {
-        "version": "0.2.7",
-        "sha256": "16a35fe44159e5d5b4a9661c0621d107fa36b733344b595543f3b044080d545b"
+        "version": "0.2.8",
+        "sha256": "132819bf479a40f575bc9c31652802fb54cf8b01dbec7b229227c687788f9a11"
       },
       "org.oscairn.piano": {
         "version": "0.3.2",
@@ -54,8 +54,8 @@
         "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"
       },
       "org.oscairn.sampler": {
-        "version": "0.13.8",
-        "sha256": "ff78878510b7358aba4fb89124ec776107694f7742ce18967566d9061221eb50"
+        "version": "0.14.0",
+        "sha256": "6c96b8c630b624ba82efb4f5d250ef96175ff8b4d5fb583d861cf0601c7a3865"
       },
       "org.oscairn.va": {
         "version": "0.18.4",

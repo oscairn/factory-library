@@ -3,7 +3,7 @@
   "category": "Clavinet",
   "description": "Funky clavinet swirling through a stereo phaser and combo amp.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.clavinet-d6",
   "params": {
     "Type": "Clavinet",
     "Level": 2,

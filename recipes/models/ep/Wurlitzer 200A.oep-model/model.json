@@ -1,0 +1,45 @@
+{
+  "format": "org.oscairn.ep.model",
+  "version": 1,
+  "info": {
+    "id": "org.oscairn.ep.wurlitzer-200a",
+    "name": "Wurlitzer 200A",
+    "fits": {
+      "type": 1
+    }
+  },
+  "source": "modeled",
+  "modes": [
+    { "ratio": 1.0, "level": 1.0, "decay": 1.0 },
+    { "ratio": 6.80, "level": 0.11, "decay": 0.022 },
+    { "ratio": 20.5, "level": 0.024, "decay": 0.010 },
+    { "ratio": 41.4, "level": 0.007, "decay": 0.005 }
+  ],
+  "decay": [14.0, 1.8],
+  "contact": 0.54,
+  "reach": 1.68,
+  "offset": 0.48,
+  "corner": 90.0,
+  "damper": 0.09,
+  "thump": {
+    "level": 0.004,
+    "hz": 140.0,
+    "decay": 0.026,
+    "noise": 580.0
+  },
+  "attack": {
+    "thudLevel": 0.018,
+    "thudHz": 290.0,
+    "thudDecay": 0.015,
+    "clickLevel": 0.036,
+    "clickLoHz": 1500.0,
+    "clickHiHz": 3500.0,
+    "clickDecay": 0.006
+  },
+  "cabinet": "wurli-200a",
+  "tremolo": {
+    "shape": "optical-reed",
+    "stereo": false
+  },
+  "level": 0.52
+}

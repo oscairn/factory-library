@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "Resonant CP-style electro-acoustic grand with crisp attack and stereo chorus.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.mk2-dyno-bell",
   "params": {
     "Type": "Tine",
     "Level": -12,

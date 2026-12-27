@@ -3,7 +3,7 @@
   "category": "Clavinet",
   "description": "A bright clavinet whose filter opens with your touch.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.clavinet-d6",
   "params": {
     "Type": "Clavinet",
     "Level": 6,
