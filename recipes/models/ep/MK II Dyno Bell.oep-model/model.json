@@ -1,0 +1,59 @@
+{
+  "format": "org.oscairn.ep.model",
+  "version": 1,
+  "info": {
+    "id": "org.oscairn.ep.mk2-dyno-bell",
+    "name": "MK II Dyno Bell",
+    "fits": {
+      "type": 0
+    }
+  },
+  "source": "modeled",
+  "modes": [
+    { "ratio": 1.0, "level": 1.0, "decay": 1.0 },
+    { "ratio": 1.0009, "level": 0.14, "decay": 0.22 },
+    { "ratio": 2.76, "level": 0.022, "decay": 0.036 },
+    { "ratio": 5.40, "level": 0.016, "decay": 0.026 },
+    { "ratio": 6.52, "level": 0.24, "decay": 0.032 },
+    { "ratio": 18.71, "level": 0.034, "decay": 0.014 },
+    { "ratio": 37.3, "level": 0.0075, "decay": 0.007 }
+  ],
+  "decay": [36.0, 5.8],
+  "contact": 0.44,
+  "reach": 1.26,
+  "offset": 0.62,
+  "corner": 0.0,
+  "damper": 0.115,
+  "thump": {
+    "level": 0.0032,
+    "hz": 102.0,
+    "decay": 0.025,
+    "noise": 560.0
+  },
+  "attack": {
+    "thudLevel": 0.012,
+    "thudHz": 210.0,
+    "thudDecay": 0.016,
+    "clickLevel": 0.032,
+    "clickLoHz": 1200.0,
+    "clickHiHz": 3200.0,
+    "clickDecay": 0.0065
+  },
+  "cabinet": {
+    "hpHz": 48.0,
+    "lpHz": 11000.0,
+    "bodyHz": 120.0,
+    "bodyGain": 0.06,
+    "midLoHz": 320.0,
+    "midHiHz": 850.0,
+    "midGain": -0.22,
+    "presLoHz": 2200.0,
+    "presHiHz": 6200.0,
+    "presGain": 0.32
+  },
+  "tremolo": {
+    "shape": "sine",
+    "stereo": true
+  },
+  "level": 0.26
+}

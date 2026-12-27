@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "Pianet-style plucked electro-reed with bell-like attack and tight decay.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.wurlitzer-200a",
   "params": {
     "Type": "Reed",
     "Level": -8,

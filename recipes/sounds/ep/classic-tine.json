@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "The tine electric piano with stereo tremolo, in a small room.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.suitcase-73",
   "params": {
     "Type": "Tine",
     "Level": -8.5,

@@ -7,7 +7,7 @@
     {
       "sound": "Funky Clavinet",
       "keys": [0, 59],
-      "level": 0.9,
+      "level": 0.85,
       "sends": {
         "Reverb": 0.06
       }

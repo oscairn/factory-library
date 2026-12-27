@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "Gritty reed electric piano pushed hard through a combo amplifier.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.wurlitzer-200a",
   "params": {
     "Type": "Reed",
     "Level": 0,

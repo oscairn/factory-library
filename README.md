@@ -2,7 +2,7 @@
 
 The official starter sound pack for [Oscairn](https://oscairn.org): 148 effects-dressed **Sounds**, 175 **Performances**
 (148 standalone Sound Performances, 26 multi-part splits, layers and arpeggios with reverb and delay sends, and
-**Chapel Hymn Organ** with its eight Scenes), 5 acoustic **Piano Models** (`.opiano-model`), and the
+**Chapel Hymn Organ** with its eight Scenes), 5 acoustic **Piano Models** (`.opiano-model`), 5 **Electric Piano Models** (`.oep-model`), and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
@@ -17,7 +17,7 @@ The official starter sound pack for [Oscairn](https://oscairn.org): 148 effects-
   `"two_handed": true`, also gets two-handed chords at full velocity under the sustain pedal, and has to stay under 0.95 of
   full scale.
 - **Self-contained**: every plugin uses either its built-in Oscairn model or an official Oscairn model item shipped in
-  this library (`recipes/models/piano/*.opiano-model`), and the build refuses a state naming a maker's model.
+  this library (`recipes/models/piano/*.opiano-model`, `recipes/models/ep/*.oep-model`), and the build refuses a state naming a maker's model.
 
 ## Building
 Needs Python 3 (CI uses 3.13), git and a Rust toolchain, on macOS or Linux.

@@ -3,7 +3,7 @@
   "category": "Clavinet",
   "description": "Crisp, percussive dry clavinet through a clean combo amp.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.clavinet-d6",
   "params": {
     "Type": "Clavinet",
     "Level": -1,

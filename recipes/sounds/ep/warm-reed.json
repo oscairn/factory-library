@@ -3,7 +3,7 @@
   "category": "Electric Piano",
   "description": "A reed electric piano with mono tremolo and an ensemble chorus.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.wurlitzer-200a",
   "params": {
     "Type": "Reed",
     "Level": -6,

@@ -3,10 +3,10 @@
   "category": "Electric Piano",
   "description": "Glassy tines in a wide, still chorus.",
   "plugin": "org.oscairn.ep",
-  "model": "Oscairn",
+  "model": "org.oscairn.ep.mk2-dyno-bell",
   "params": {
     "Type": "Tine",
-    "Level": -12,
+    "Level": -20,
     "Hardness": 0.65,
     "Bell": 0.9,
     "Pickup Distance": 0.65,
