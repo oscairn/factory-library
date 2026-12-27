@@ -1,10 +1,16 @@
-Oscairn Factory Library — Sample Licenses (CC0-1.0 & Unlicense)
+Oscairn Factory Library — Sample & Model Residual Licenses (CC0-1.0, CC-BY-3.0 & Unlicense)
 
-All audio samples packaged in the Oscairn Factory Library are dedicated to the
-public domain under Creative Commons Zero 1.0 Universal (CC0-1.0) or The
-Unlicense.
+Audio samples and piano onset residuals packaged in the Oscairn Factory Library
+come from public-domain (CC0-1.0 / The Unlicense) and Creative Commons
+Attribution 3.0 (CC-BY-3.0) upstream sources listed below.
 
-Upstream public-domain sample sources (pinned by commit and SHA-256 in tools/sample-sources.json):
+Upstream sample and onset-residual sources:
+
+- Salamander Grand Piano V3 by Alexander Holm
+  Source:     https://sfzinstruments.github.io/pianos/salamander/
+  License:    Creative Commons Attribution 3.0 Unported (CC-BY-3.0)
+              https://creativecommons.org/licenses/by/3.0/
+  Used for:   Concert Grand piano model (windowed 48 ms hammer-onset residuals)
 
 - Versilian Studios Chamber Orchestra 2 Community Edition (VSCO 2 CE)
   Repository: https://github.com/sgossner/VSCO-2-CE
@@ -16,7 +22,7 @@ Upstream public-domain sample sources (pinned by commit and SHA-256 in tools/sam
   Repository: https://github.com/sgossner/VCSL
   Commit:     c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
   License:    CC0-1.0 (LICENSE)
-  Used for:   vibraphone
+  Used for:   vibraphone, Studio Upright piano model (windowed 43 ms hammer-onset residuals)
 
 - Versilian Studios & Karoryfer Virtuosity Drums
   Repository: https://github.com/sfzinstruments/virtuosity_drums
@@ -227,3 +233,25 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <http://unlicense.org>
+
+--------------------------------------------------------------------------------
+
+Creative Commons Attribution 3.0 Unported (CC-BY-3.0)
+
+Attribution Notice:
+  Salamander Grand Piano V3 by Alexander Holm
+  Licensed under Creative Commons Attribution 3.0 Unported (CC-BY-3.0).
+  Modifications: 48 ms windowed hammer-onset residuals extracted and packed
+  into Concert Grand.opiano-model for use with Oscairn Piano.
+
+Summary of CC-BY-3.0:
+  You are free to Share (copy and redistribute the material in any medium or
+  format) and Adapt (remix, transform, and build upon the material) for any
+  purpose, even commercially, under the following terms:
+  - Attribution: You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made.
+  - No additional restrictions: You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+Full legal code: https://creativecommons.org/licenses/by/3.0/legalcode

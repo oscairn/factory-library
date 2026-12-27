@@ -1,0 +1,27 @@
+{
+  "name": "Studio Grand",
+  "category": "Piano",
+  "description": "Punchy, articulate 7-foot studio grand voiced for pop, rock, and modern mixes.",
+  "plugin": "org.oscairn.piano",
+  "model": "org.oscairn.piano.studio-grand",
+  "two_handed": true,
+  "params": {
+    "Level": 0,
+    "Mic Position": "Close",
+    "Lid": 100,
+    "Stereo Width": 105
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.32,
+        "Reverb 1/Decay Time": -0.4,
+        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

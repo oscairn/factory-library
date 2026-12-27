@@ -1,0 +1,1316 @@
+{
+  "format": "org.oscairn.piano.model",
+  "version": 2,
+  "info": {
+    "id": "org.oscairn.piano.european-grand",
+    "name": "European Grand",
+    "description": "Clear, bell-like singing treble with transparent harmonic decay and crisp chord articulation for classical and jazz.",
+    "tags": [
+      "grand",
+      "european",
+      "classical",
+      "jazz",
+      "transparent"
+    ]
+  },
+  "damper": {
+    "curve": 2.0,
+    "end": 0.74,
+    "highestDamped": 88,
+    "start": 0.34,
+    "time": [
+      [
+        21,
+        0.44
+      ],
+      [
+        60,
+        0.15
+      ],
+      [
+        88,
+        0.075
+      ]
+    ]
+  },
+  "hammer": {
+    "exponent": [
+      [
+        21,
+        2.25
+      ],
+      [
+        36,
+        2.38
+      ],
+      [
+        60,
+        2.6
+      ],
+      [
+        96,
+        2.92
+      ],
+      [
+        108,
+        2.98
+      ]
+    ],
+    "knock": -3.5,
+    "loss": 0.27,
+    "mass": [
+      [
+        21,
+        0.0082
+      ],
+      [
+        36,
+        0.0044
+      ],
+      [
+        60,
+        0.0027
+      ],
+      [
+        84,
+        0.00185
+      ],
+      [
+        96,
+        0.0014
+      ],
+      [
+        108,
+        0.00095
+      ]
+    ],
+    "stiffness": [
+      [
+        21,
+        230000000.0
+      ],
+      [
+        36,
+        380000000.0
+      ],
+      [
+        60,
+        7200000000.0
+      ],
+      [
+        84,
+        1050000000000.0
+      ],
+      [
+        96,
+        6200000000000.0
+      ],
+      [
+        108,
+        23000000000000.0
+      ]
+    ],
+    "strikePoint": [
+      [
+        21,
+        0.125
+      ],
+      [
+        60,
+        0.121
+      ],
+      [
+        84,
+        0.095
+      ],
+      [
+        108,
+        0.065
+      ]
+    ]
+  },
+  "highKey": 108,
+  "keyBottom": {
+    "decay": 0.065,
+    "hz": 88.0,
+    "level": -36.0
+  },
+  "level": [
+    [
+      21,
+      -0.3
+    ],
+    [
+      36,
+      0.3
+    ],
+    [
+      48,
+      1.0
+    ],
+    [
+      60,
+      2.2
+    ],
+    [
+      78,
+      3.8
+    ],
+    [
+      96,
+      4.8
+    ],
+    [
+      108,
+      5.2
+    ]
+  ],
+  "lowKey": 21,
+  "soundboard": {
+    "mics": {
+      "close": {
+        "high": 2.2,
+        "low": -3.0
+      },
+      "player": {
+        "high": 0.8,
+        "low": -0.5
+      },
+      "room": {
+        "high": 1.2,
+        "low": 3.0
+      },
+      "stage": {
+        "high": 0.5,
+        "low": 1.0
+      }
+    },
+    "modes": [
+      {
+        "decay": 0.5129,
+        "hz": 59.106,
+        "left": -0.8988,
+        "right": -1.228
+      },
+      {
+        "decay": 0.5059,
+        "hz": 61.287,
+        "left": 0.6863,
+        "right": 1.4534
+      },
+      {
+        "decay": 0.4888,
+        "hz": 67.1,
+        "left": 0.9075,
+        "right": 1.2661
+      },
+      {
+        "decay": 0.4817,
+        "hz": 69.712,
+        "left": 1.1057,
+        "right": 1.0825
+      },
+      {
+        "decay": 0.4703,
+        "hz": 74.24,
+        "left": 0.4971,
+        "right": 1.7149
+      },
+      {
+        "decay": 0.4604,
+        "hz": 78.538,
+        "left": 0.9165,
+        "right": 1.3158
+      },
+      {
+        "decay": 0.444,
+        "hz": 86.413,
+        "left": 1.0294,
+        "right": 1.2332
+      },
+      {
+        "decay": 0.4375,
+        "hz": 89.814,
+        "left": 1.4989,
+        "right": 0.7738
+      },
+      {
+        "decay": 0.4261,
+        "hz": 96.251,
+        "left": -0.9492,
+        "right": -1.338
+      },
+      {
+        "decay": 0.4179,
+        "hz": 101.306,
+        "left": -0.513,
+        "right": -1.7814
+      },
+      {
+        "decay": 0.4034,
+        "hz": 111.198,
+        "left": -0.5829,
+        "right": -1.7161
+      },
+      {
+        "decay": 0.3954,
+        "hz": 117.192,
+        "left": 0.8244,
+        "right": 1.4722
+      },
+      {
+        "decay": 0.3858,
+        "hz": 125.029,
+        "left": 1.7991,
+        "right": 0.4899
+      },
+      {
+        "decay": 0.3789,
+        "hz": 131.145,
+        "left": -0.6939,
+        "right": -1.5864
+      },
+      {
+        "decay": 0.3712,
+        "hz": 138.449,
+        "left": -1.3892,
+        "right": -0.8786
+      },
+      {
+        "decay": 0.3582,
+        "hz": 151.977,
+        "left": 1.1845,
+        "right": 1.0567
+      },
+      {
+        "decay": 0.3541,
+        "hz": 156.717,
+        "left": 0.4617,
+        "right": 1.7697
+      },
+      {
+        "decay": 0.341,
+        "hz": 173.044,
+        "left": 1.7508,
+        "right": 0.4484
+      },
+      {
+        "decay": 0.3357,
+        "hz": 180.359,
+        "left": -0.7442,
+        "right": -1.4418
+      },
+      {
+        "decay": 0.3259,
+        "hz": 194.98,
+        "left": -1.0171,
+        "right": -1.1462
+      },
+      {
+        "decay": 0.3186,
+        "hz": 206.923,
+        "left": 1.1898,
+        "right": 0.9589
+      },
+      {
+        "decay": 0.31,
+        "hz": 222.348,
+        "left": 1.7089,
+        "right": 0.4263
+      },
+      {
+        "decay": 0.3062,
+        "hz": 229.786,
+        "left": -1.5429,
+        "right": -0.588
+      },
+      {
+        "decay": 0.2981,
+        "hz": 246.525,
+        "left": -1.0155,
+        "right": -1.1104
+      },
+      {
+        "decay": 0.2917,
+        "hz": 260.948,
+        "left": -0.7112,
+        "right": -1.415
+      },
+      {
+        "decay": 0.2815,
+        "hz": 286.508,
+        "left": 1.2717,
+        "right": 0.8643
+      },
+      {
+        "decay": 0.2783,
+        "hz": 295.486,
+        "left": 1.3945,
+        "right": 0.7472
+      },
+      {
+        "decay": 0.2684,
+        "hz": 324.888,
+        "left": 1.2879,
+        "right": 0.8784
+      },
+      {
+        "decay": 0.2634,
+        "hz": 341.509,
+        "left": 1.0187,
+        "right": 1.1646
+      },
+      {
+        "decay": 0.2569,
+        "hz": 364.506,
+        "left": 1.6039,
+        "right": 0.605
+      },
+      {
+        "decay": 0.2524,
+        "hz": 382.049,
+        "left": -0.6907,
+        "right": -1.5387
+      },
+      {
+        "decay": 0.2471,
+        "hz": 403.745,
+        "left": 1.6974,
+        "right": 0.5576
+      },
+      {
+        "decay": 0.2404,
+        "hz": 434.342,
+        "left": 1.4142,
+        "right": 0.8758
+      },
+      {
+        "decay": 0.2358,
+        "hz": 456.915,
+        "left": -1.1384,
+        "right": -1.1759
+      },
+      {
+        "decay": 0.2302,
+        "hz": 486.823,
+        "left": 1.4461,
+        "right": 0.8972
+      },
+      {
+        "decay": 0.2234,
+        "hz": 526.528,
+        "left": -0.9417,
+        "right": -1.4335
+      },
+      {
+        "decay": 0.2175,
+        "hz": 565.113,
+        "left": -1.8462,
+        "right": -0.5522
+      },
+      {
+        "decay": 0.2122,
+        "hz": 602.917,
+        "left": -1.0735,
+        "right": -1.3398
+      },
+      {
+        "decay": 0.2066,
+        "hz": 646.894,
+        "left": -0.7031,
+        "right": -1.7184
+      },
+      {
+        "decay": 0.2025,
+        "hz": 681.872,
+        "left": 1.6172,
+        "right": 0.8043
+      },
+      {
+        "decay": 0.1993,
+        "hz": 711.304,
+        "left": 0.5803,
+        "right": 1.8373
+      },
+      {
+        "decay": 0.1929,
+        "hz": 774.794,
+        "left": 0.7775,
+        "right": 1.6209
+      },
+      {
+        "decay": 0.1896,
+        "hz": 810.604,
+        "left": -0.9391,
+        "right": -1.4433
+      },
+      {
+        "decay": 0.1834,
+        "hz": 884.631,
+        "left": 1.5899,
+        "right": 0.7506
+      },
+      {
+        "decay": 0.18,
+        "hz": 929.337,
+        "left": -0.6098,
+        "right": -1.7013
+      },
+      {
+        "decay": 0.1748,
+        "hz": 1004.745,
+        "left": 1.6295,
+        "right": 0.6279
+      },
+      {
+        "decay": 0.1714,
+        "hz": 1057.716,
+        "left": -1.309,
+        "right": -0.9089
+      },
+      {
+        "decay": 0.1684,
+        "hz": 1107.234,
+        "left": -1.4519,
+        "right": -0.7289
+      },
+      {
+        "decay": 0.1637,
+        "hz": 1193.913,
+        "left": 1.5865,
+        "right": 0.5299
+      },
+      {
+        "decay": 0.1584,
+        "hz": 1302.516,
+        "left": 0.4009,
+        "right": 1.6381
+      },
+      {
+        "decay": 0.1561,
+        "hz": 1351.78,
+        "left": -0.6868,
+        "right": -1.3189
+      },
+      {
+        "decay": 0.1522,
+        "hz": 1446.728,
+        "left": 1.5422,
+        "right": 0.4025
+      },
+      {
+        "decay": 0.1475,
+        "hz": 1571.0,
+        "left": 0.6608,
+        "right": 1.2107
+      },
+      {
+        "decay": 0.1459,
+        "hz": 1616.075,
+        "left": -0.7943,
+        "right": -1.0525
+      },
+      {
+        "decay": 0.1417,
+        "hz": 1745.434,
+        "left": -0.3831,
+        "right": -1.3974
+      },
+      {
+        "decay": 0.1385,
+        "hz": 1853.837,
+        "left": 0.5072,
+        "right": 1.2226
+      },
+      {
+        "decay": 0.1345,
+        "hz": 1999.995,
+        "left": 0.7157,
+        "right": 0.9516
+      },
+      {
+        "decay": 0.1318,
+        "hz": 2113.427,
+        "left": 1.2714,
+        "right": 0.3513
+      },
+      {
+        "decay": 0.1285,
+        "hz": 2257.685,
+        "left": -0.4275,
+        "right": -1.1425
+      },
+      {
+        "decay": 0.1256,
+        "hz": 2395.109,
+        "left": 0.4585,
+        "right": 1.0647
+      },
+      {
+        "decay": 0.1224,
+        "hz": 2565.789,
+        "left": -1.0512,
+        "right": -0.4178
+      },
+      {
+        "decay": 0.1201,
+        "hz": 2693.62,
+        "left": -0.7439,
+        "right": -0.6869
+      },
+      {
+        "decay": 0.1169,
+        "hz": 2892.951,
+        "left": -0.4807,
+        "right": -0.8941
+      },
+      {
+        "decay": 0.1139,
+        "hz": 3100.0,
+        "left": 0.2859,
+        "right": 1.0345
+      }
+    ]
+  },
+  "source": "modeled",
+  "strings": {
+    "decay": [
+      [
+        21,
+        27.0
+      ],
+      [
+        36,
+        22.0
+      ],
+      [
+        60,
+        14.5
+      ],
+      [
+        84,
+        5.6
+      ],
+      [
+        108,
+        1.25
+      ]
+    ],
+    "detune": [
+      [
+        21,
+        0.2
+      ],
+      [
+        40,
+        0.45
+      ],
+      [
+        72,
+        0.65
+      ],
+      [
+        108,
+        1.4
+      ]
+    ],
+    "duplex": {
+      "from": 66,
+      "level": 3.0,
+      "to": 108
+    },
+    "highLoss": 0.018,
+    "inharmonicity": [
+      [
+        21,
+        0.0003
+      ],
+      [
+        40,
+        0.00014
+      ],
+      [
+        60,
+        0.00035
+      ],
+      [
+        84,
+        0.0026
+      ],
+      [
+        108,
+        0.013
+      ]
+    ],
+    "mass": [
+      [
+        21,
+        0.132
+      ],
+      [
+        36,
+        0.036
+      ],
+      [
+        60,
+        0.0039
+      ],
+      [
+        96,
+        0.00046
+      ],
+      [
+        108,
+        0.00023
+      ]
+    ],
+    "partials": 80,
+    "phantom": -2.0
+  },
+  "tuning": {
+    "stretch": [
+      [
+        21,
+        -13.0
+      ],
+      [
+        36,
+        -4.5
+      ],
+      [
+        55,
+        0.0
+      ],
+      [
+        72,
+        1.2
+      ],
+      [
+        90,
+        7.0
+      ],
+      [
+        108,
+        23.0
+      ]
+    ]
+  },
+  "voicing": [
+    {
+      "brightness": 0.061,
+      "decay": 1.008,
+      "key": 21,
+      "level": 0.006,
+      "tuning": -0.287
+    },
+    {
+      "brightness": 0.194,
+      "decay": 0.983,
+      "key": 22,
+      "level": 0.217,
+      "tuning": -0.148
+    },
+    {
+      "brightness": 0.215,
+      "decay": 1.027,
+      "key": 23,
+      "level": -0.19,
+      "tuning": -0.033
+    },
+    {
+      "brightness": -0.236,
+      "decay": 1.012,
+      "key": 24,
+      "level": 0.009,
+      "tuning": -0.095
+    },
+    {
+      "brightness": -0.25,
+      "decay": 0.991,
+      "key": 25,
+      "level": -0.166,
+      "tuning": -0.189
+    },
+    {
+      "brightness": 0.041,
+      "decay": 1.022,
+      "key": 26,
+      "level": -0.039,
+      "tuning": -0.238
+    },
+    {
+      "brightness": -0.165,
+      "decay": 1.013,
+      "key": 27,
+      "level": -0.119,
+      "tuning": -0.238
+    },
+    {
+      "brightness": 0.038,
+      "decay": 1.03,
+      "key": 28,
+      "level": -0.09,
+      "tuning": 0.289
+    },
+    {
+      "brightness": 0.069,
+      "decay": 1.013,
+      "key": 29,
+      "level": -0.066,
+      "tuning": 0.116
+    },
+    {
+      "brightness": 0.248,
+      "decay": 0.985,
+      "key": 30,
+      "level": 0.141,
+      "tuning": 0.024
+    },
+    {
+      "brightness": -0.073,
+      "decay": 0.97,
+      "key": 31,
+      "level": 0.135,
+      "tuning": -0.156
+    },
+    {
+      "brightness": 0.193,
+      "decay": 0.964,
+      "key": 32,
+      "level": 0.064,
+      "tuning": -0.164
+    },
+    {
+      "brightness": 0.261,
+      "decay": 0.976,
+      "key": 33,
+      "level": -0.009,
+      "tuning": -0.127
+    },
+    {
+      "brightness": 0.184,
+      "decay": 0.97,
+      "key": 34,
+      "level": -0.146,
+      "tuning": -0.146
+    },
+    {
+      "brightness": 0.162,
+      "decay": 0.98,
+      "key": 35,
+      "level": -0.043,
+      "tuning": -0.052
+    },
+    {
+      "brightness": -0.024,
+      "decay": 0.993,
+      "key": 36,
+      "level": -0.128,
+      "tuning": -0.034
+    },
+    {
+      "brightness": 0.181,
+      "decay": 1.033,
+      "key": 37,
+      "level": -0.097,
+      "tuning": 0.177
+    },
+    {
+      "brightness": 0.195,
+      "decay": 0.969,
+      "key": 38,
+      "level": -0.1,
+      "tuning": 0.291
+    },
+    {
+      "brightness": -0.117,
+      "decay": 0.984,
+      "key": 39,
+      "level": -0.347,
+      "tuning": -0.272
+    },
+    {
+      "brightness": 0.128,
+      "decay": 1.007,
+      "key": 40,
+      "level": -0.394,
+      "tuning": 0.092
+    },
+    {
+      "brightness": 0.183,
+      "decay": 1.022,
+      "key": 41,
+      "level": -0.096,
+      "tuning": 0.175
+    },
+    {
+      "brightness": -0.091,
+      "decay": 1.034,
+      "key": 42,
+      "level": -0.401,
+      "tuning": 0.29
+    },
+    {
+      "brightness": -0.26,
+      "decay": 0.977,
+      "key": 43,
+      "level": -0.215,
+      "tuning": 0.075
+    },
+    {
+      "brightness": 0.088,
+      "decay": 1.037,
+      "key": 44,
+      "level": -0.302,
+      "tuning": 0.025
+    },
+    {
+      "brightness": -0.133,
+      "decay": 1.016,
+      "key": 45,
+      "level": -0.007,
+      "tuning": -0.094
+    },
+    {
+      "brightness": -0.176,
+      "decay": 0.991,
+      "key": 46,
+      "level": -0.28,
+      "tuning": -0.161
+    },
+    {
+      "brightness": -0.271,
+      "decay": 0.984,
+      "key": 47,
+      "level": -0.092,
+      "tuning": 0.236
+    },
+    {
+      "brightness": -0.127,
+      "decay": 1.017,
+      "key": 48,
+      "level": -0.286,
+      "tuning": -0.22
+    },
+    {
+      "brightness": -0.27,
+      "decay": 1.032,
+      "key": 49,
+      "level": 0.047,
+      "tuning": 0.017
+    },
+    {
+      "brightness": 0.026,
+      "decay": 0.979,
+      "key": 50,
+      "level": 0.147,
+      "tuning": 0.082
+    },
+    {
+      "brightness": -0.017,
+      "decay": 1.037,
+      "key": 51,
+      "level": -0.188,
+      "tuning": -0.001
+    },
+    {
+      "brightness": 0.219,
+      "decay": 1.03,
+      "key": 52,
+      "level": 0.019,
+      "tuning": 0.187
+    },
+    {
+      "brightness": -0.093,
+      "decay": 1.028,
+      "key": 53,
+      "level": -0.161,
+      "tuning": 0.251
+    },
+    {
+      "brightness": 0.192,
+      "decay": 1.035,
+      "key": 54,
+      "level": 0.069,
+      "tuning": -0.166
+    },
+    {
+      "brightness": -0.115,
+      "decay": 1.038,
+      "key": 55,
+      "level": -0.025,
+      "tuning": -0.117
+    },
+    {
+      "brightness": 0.279,
+      "decay": 1.023,
+      "key": 56,
+      "level": -0.144,
+      "tuning": -0.244
+    },
+    {
+      "brightness": 0.263,
+      "decay": 0.982,
+      "key": 57,
+      "level": -0.077,
+      "tuning": -0.013
+    },
+    {
+      "brightness": -0.132,
+      "decay": 1.04,
+      "key": 58,
+      "level": -0.149,
+      "tuning": 0.138
+    },
+    {
+      "brightness": 0.211,
+      "decay": 0.962,
+      "key": 59,
+      "level": -0.088,
+      "tuning": -0.179
+    },
+    {
+      "brightness": 0.305,
+      "decay": 0.961,
+      "key": 60,
+      "level": 0.097,
+      "tuning": -0.167
+    },
+    {
+      "brightness": 0.253,
+      "decay": 0.963,
+      "key": 61,
+      "level": -0.089,
+      "tuning": 0.246
+    },
+    {
+      "brightness": 0.179,
+      "decay": 1.03,
+      "key": 62,
+      "level": 0.35,
+      "tuning": 0.13
+    },
+    {
+      "brightness": 0.006,
+      "decay": 1.023,
+      "key": 63,
+      "level": -0.0,
+      "tuning": 0.026
+    },
+    {
+      "brightness": 0.235,
+      "decay": 1.027,
+      "key": 64,
+      "level": 0.057,
+      "tuning": 0.11
+    },
+    {
+      "brightness": -0.039,
+      "decay": 0.986,
+      "key": 65,
+      "level": 0.042,
+      "tuning": 0.134
+    },
+    {
+      "brightness": 0.089,
+      "decay": 0.973,
+      "key": 66,
+      "level": 0.419,
+      "tuning": 0.264
+    },
+    {
+      "brightness": 0.424,
+      "decay": 0.965,
+      "key": 67,
+      "level": 0.091,
+      "tuning": -0.128
+    },
+    {
+      "brightness": 0.144,
+      "decay": 1.012,
+      "key": 68,
+      "level": 0.234,
+      "tuning": 0.264
+    },
+    {
+      "brightness": 0.41,
+      "decay": 1.035,
+      "key": 69,
+      "level": 0.48,
+      "tuning": -0.002
+    },
+    {
+      "brightness": 0.305,
+      "decay": 0.975,
+      "key": 70,
+      "level": 0.334,
+      "tuning": -0.233
+    },
+    {
+      "brightness": 0.584,
+      "decay": 0.967,
+      "key": 71,
+      "level": 0.58,
+      "tuning": -0.02
+    },
+    {
+      "brightness": 0.334,
+      "decay": 1.013,
+      "key": 72,
+      "level": 0.535,
+      "tuning": -0.115
+    },
+    {
+      "brightness": 0.64,
+      "decay": 1.006,
+      "key": 73,
+      "level": 0.243,
+      "tuning": -0.163
+    },
+    {
+      "brightness": 0.51,
+      "decay": 0.962,
+      "key": 74,
+      "level": 0.361,
+      "tuning": -0.252
+    },
+    {
+      "brightness": 0.352,
+      "decay": 0.981,
+      "key": 75,
+      "level": 0.39,
+      "tuning": -0.101
+    },
+    {
+      "brightness": 0.375,
+      "decay": 0.985,
+      "key": 76,
+      "level": 0.437,
+      "tuning": 0.022
+    },
+    {
+      "brightness": 0.742,
+      "decay": 0.976,
+      "key": 77,
+      "level": 0.797,
+      "tuning": 0.15
+    },
+    {
+      "brightness": 0.83,
+      "decay": 0.98,
+      "key": 78,
+      "level": 0.773,
+      "tuning": -0.117
+    },
+    {
+      "brightness": 0.857,
+      "decay": 1.014,
+      "key": 79,
+      "level": 0.491,
+      "tuning": -0.242
+    },
+    {
+      "brightness": 0.914,
+      "decay": 0.963,
+      "key": 80,
+      "level": 0.523,
+      "tuning": 0.193
+    },
+    {
+      "brightness": 0.9,
+      "decay": 1.01,
+      "key": 81,
+      "level": 0.686,
+      "tuning": -0.007
+    },
+    {
+      "brightness": 0.766,
+      "decay": 0.966,
+      "key": 82,
+      "level": 0.665,
+      "tuning": -0.158
+    },
+    {
+      "brightness": 0.459,
+      "decay": 0.966,
+      "key": 83,
+      "level": 0.643,
+      "tuning": 0.224
+    },
+    {
+      "brightness": 0.554,
+      "decay": 1.04,
+      "key": 84,
+      "level": 0.668,
+      "tuning": -0.136
+    },
+    {
+      "brightness": 0.786,
+      "decay": 1.004,
+      "key": 85,
+      "level": 0.602,
+      "tuning": 0.217
+    },
+    {
+      "brightness": 0.74,
+      "decay": 0.968,
+      "key": 86,
+      "level": 0.646,
+      "tuning": -0.133
+    },
+    {
+      "brightness": 0.495,
+      "decay": 1.025,
+      "key": 87,
+      "level": 0.409,
+      "tuning": 0.202
+    },
+    {
+      "brightness": 0.7,
+      "decay": 1.035,
+      "key": 88,
+      "level": 0.559,
+      "tuning": -0.146
+    },
+    {
+      "brightness": 0.358,
+      "decay": 0.968,
+      "key": 89,
+      "level": 0.453,
+      "tuning": -0.003
+    },
+    {
+      "brightness": 0.258,
+      "decay": 1.013,
+      "key": 90,
+      "level": 0.547,
+      "tuning": -0.069
+    },
+    {
+      "brightness": 0.177,
+      "decay": 1.0,
+      "key": 91,
+      "level": 0.094,
+      "tuning": 0.059
+    },
+    {
+      "brightness": 0.378,
+      "decay": 1.003,
+      "key": 92,
+      "level": 0.097,
+      "tuning": 0.185
+    },
+    {
+      "brightness": 0.366,
+      "decay": 0.965,
+      "key": 93,
+      "level": 0.385,
+      "tuning": 0.088
+    },
+    {
+      "brightness": 0.466,
+      "decay": 0.973,
+      "key": 94,
+      "level": 0.209,
+      "tuning": -0.194
+    },
+    {
+      "brightness": -0.033,
+      "decay": 1.027,
+      "key": 95,
+      "level": -0.02,
+      "tuning": -0.158
+    },
+    {
+      "brightness": 0.324,
+      "decay": 0.973,
+      "key": 96,
+      "level": -0.014,
+      "tuning": 0.207
+    },
+    {
+      "brightness": -0.081,
+      "decay": 1.004,
+      "key": 97,
+      "level": -0.014,
+      "tuning": -0.193
+    },
+    {
+      "brightness": -0.05,
+      "decay": 1.021,
+      "key": 98,
+      "level": 0.116,
+      "tuning": 0.046
+    },
+    {
+      "brightness": 0.111,
+      "decay": 0.975,
+      "key": 99,
+      "level": -0.11,
+      "tuning": 0.269
+    },
+    {
+      "brightness": 0.217,
+      "decay": 0.971,
+      "key": 100,
+      "level": 0.307,
+      "tuning": 0.124
+    },
+    {
+      "brightness": -0.102,
+      "decay": 1.033,
+      "key": 101,
+      "level": -0.153,
+      "tuning": -0.18
+    },
+    {
+      "brightness": 0.297,
+      "decay": 1.015,
+      "key": 102,
+      "level": 0.152,
+      "tuning": -0.285
+    },
+    {
+      "brightness": 0.306,
+      "decay": 1.035,
+      "key": 103,
+      "level": 0.059,
+      "tuning": 0.273
+    },
+    {
+      "brightness": 0.288,
+      "decay": 0.987,
+      "key": 104,
+      "level": 0.247,
+      "tuning": -0.291
+    },
+    {
+      "brightness": 0.054,
+      "decay": 1.005,
+      "key": 105,
+      "level": -0.203,
+      "tuning": -0.178
+    },
+    {
+      "brightness": 0.209,
+      "decay": 0.963,
+      "key": 106,
+      "level": -0.12,
+      "tuning": 0.163
+    },
+    {
+      "brightness": 0.13,
+      "decay": 1.032,
+      "key": 107,
+      "level": 0.17,
+      "tuning": 0.193
+    },
+    {
+      "brightness": 0.093,
+      "decay": 1.017,
+      "key": 108,
+      "level": -0.185,
+      "tuning": 0.195
+    }
+  ]
+}

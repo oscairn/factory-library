@@ -1,0 +1,28 @@
+{
+  "name": "Intimate Felt",
+  "category": "Piano",
+  "description": "Close, moody muffler-felt piano with warm dark tone and subtle mechanical intimacy.",
+  "plugin": "org.oscairn.piano",
+  "model": "org.oscairn.piano.intimate-felt",
+  "two_handed": true,
+  "params": {
+    "Level": -4.5,
+    "Mic Position": "Close",
+    "Lid": 65,
+    "Stereo Width": 85,
+    "Damper Noise": 2
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.42,
+        "Reverb 1/Decay Time": 0.1,
+        "Reverb 1/HF Damping": 0.55,
+        "Reverb 1/Mix": 0.2
+      }
+    }
+  ]
+}

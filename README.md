@@ -1,8 +1,8 @@
 # Oscairn Factory Library (`org.oscairn.factory-library`)
 
-The official starter sound pack for [Oscairn](https://oscairn.org): 144 effects-dressed **Sounds**, 171 **Performances**
-(144 standalone Sound Performances, 26 multi-part splits, layers and arpeggios with reverb and delay sends, and
-**Chapel Hymn Organ** with its eight Scenes) and the
+The official starter sound pack for [Oscairn](https://oscairn.org): 148 effects-dressed **Sounds**, 175 **Performances**
+(148 standalone Sound Performances, 26 multi-part splits, layers and arpeggios with reverb and delay sends, and
+**Chapel Hymn Organ** with its eight Scenes), 5 acoustic **Piano Models** (`.opiano-model`), and the
 **Factory Showcase** Setlist, for all nine official Oscairn plugins.
 
 ## How it works
@@ -16,7 +16,8 @@ The official starter sound pack for [Oscairn](https://oscairn.org): 144 effects-
   one that is silent, not finite or over full scale. A Performance with an electric piano or clavinet, or with a recipe that says
   `"two_handed": true`, also gets two-handed chords at full velocity under the sustain pedal, and has to stay under 0.95 of
   full scale.
-- **Self-contained**: every plugin uses a model it has built in, and the build refuses a state naming a maker's model.
+- **Self-contained**: every plugin uses either its built-in Oscairn model or an official Oscairn model item shipped in
+  this library (`recipes/models/piano/*.opiano-model`), and the build refuses a state naming a maker's model.
 
 ## Building
 Needs Python 3 (CI uses 3.13), git and a Rust toolchain, on macOS or Linux.
@@ -48,14 +49,15 @@ version publishes them as a GitHub release.
 
 ## Sample Sources & Credits
 
-All audio samples packaged in the Oscairn Factory Library are dedicated to the public domain under **CC0-1.0 Universal**
-or **The Unlicense** and pinned by commit and SHA-256 in [`tools/sample-sources.json`](tools/sample-sources.json). Full
-license text is in [`LICENSE-SAMPLES`](LICENSE-SAMPLES).
+Audio samples and piano onset residuals packaged in the Oscairn Factory Library come from **CC0-1.0 Universal**,
+**The Unlicense**, and **CC-BY-3.0** upstream sources. Full license text and attribution notices are in
+[`LICENSE-SAMPLES`](LICENSE-SAMPLES).
 
 | Source | Upstream Repository | License | Instruments |
 | --- | --- | --- | --- |
+| **Salamander Grand Piano V3** (Alexander Holm) | [sfzinstruments/SalamanderGrandPiano](https://sfzinstruments.github.io/pianos/salamander/) | [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/) | Concert Grand piano model (48 ms onset residuals) |
 | **Versilian Studios Chamber Orchestra 2 CE (VSCO 2 CE)** | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) | [CC0-1.0](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE) | Orchestral Strings, Concert Harp, Acoustic Upright Bass, Orchestral Brass, Solo Flute, Concert Marimba, Xylophone, Glockenspiel |
-| **Versilian Community Sample Library (VCSL)** | [sgossner/VCSL](https://github.com/sgossner/VCSL) | [CC0-1.0](https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE) | Vibraphone |
+| **Versilian Community Sample Library (VCSL)** | [sgossner/VCSL](https://github.com/sgossner/VCSL) | [CC0-1.0](https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE) | Vibraphone, Studio Upright piano model (43 ms onset residuals) |
 | **Versilian Studios & Karoryfer Virtuosity Drums** | [sfzinstruments/virtuosity_drums](https://github.com/sfzinstruments/virtuosity_drums) | [CC0-1.0](https://github.com/sfzinstruments/virtuosity_drums/blob/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/LICENSE) | Acoustic Drum Kit, Jazz Drum Kit |
 | **FreePats Electric Bass YR** | [freepats/electric-bass-YR](https://github.com/freepats/electric-bass-YR) | [CC0-1.0](https://github.com/freepats/electric-bass-YR/blob/8dcb7ea9116f417273ef8c030d15e7b3aa654301/LICENSE.txt) | Fingered Electric Bass, Picked Electric Bass |
 | **FreePats Spanish Classical Guitar** | [freepats/spanish-classical-guitar](https://github.com/freepats/spanish-classical-guitar) | [CC0-1.0](https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/LICENSE) | Nylon Classical Guitar |
@@ -68,4 +70,4 @@ license text is in [`LICENSE-SAMPLES`](LICENSE-SAMPLES).
 | **Oscairn Procedural Drum Synthesis** | [`tools/sample_catalog.py`](tools/sample_catalog.py) | [CC0-1.0](LICENSE-SAMPLES) | Electronic 909 Kit, 808 Cowbell |
 
 ## License
-The recipes, phrases and tools: MIT ([LICENSE](LICENSE)). The packaged samples: CC0-1.0 & Unlicense ([LICENSE-SAMPLES](LICENSE-SAMPLES)).
+The recipes, phrases and tools: MIT ([LICENSE](LICENSE)). The packaged samples and onset residuals: CC0-1.0, CC-BY-3.0 & Unlicense ([LICENSE-SAMPLES](LICENSE-SAMPLES)).

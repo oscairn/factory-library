@@ -1,6 +1,6 @@
 {
   "id": "org.oscairn.factory-library",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "name": "Oscairn Factory Library",
   "summary": "Starter Sounds, Performances and a Setlist for every official Oscairn instrument, effect and arpeggiator.",
   "tags": [
@@ -8,10 +8,10 @@
     "sounds",
     "performances"
   ],
-  "license": "MIT AND CC0-1.0 AND Unlicense",
+  "license": "MIT AND CC0-1.0 AND CC-BY-3.0 AND Unlicense",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
-    "commit": "121e45a7c1e01d84fb850e356da823f700901167",
+    "commit": "88c4fa00c07f03ef24f3910e346d771b58d290fa",
     "archives": {
       "org.oscairn.arpeggiator": {
         "version": "0.3.2",
@@ -46,16 +46,16 @@
         "sha256": "16a35fe44159e5d5b4a9661c0621d107fa36b733344b595543f3b044080d545b"
       },
       "org.oscairn.piano": {
-        "version": "0.3.0",
-        "sha256": "30b7731fa9f42c31b4d2fd40f6f8b493a363d3be398b115d6c1c92260905b9d9"
+        "version": "0.3.2",
+        "sha256": "acf905b490a72c713d80ec60b1be6f7669a339df67b7087d29c6b2039aabe4c6"
       },
       "org.oscairn.sample-types": {
         "version": "1.0.2",
         "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"
       },
       "org.oscairn.sampler": {
-        "version": "0.13.7",
-        "sha256": "c10ea45e81d687ec70ec87f7001eeb1acea1a46e559f17b390c152e24d5d9fe0"
+        "version": "0.13.8",
+        "sha256": "ff78878510b7358aba4fb89124ec776107694f7742ce18967566d9061221eb50"
       },
       "org.oscairn.va": {
         "version": "0.18.4",

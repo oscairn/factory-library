@@ -39,15 +39,40 @@ def main():
     schema = json.loads(fetch("oscairn", RELEASE["tools"]["oscairn"], "docs/performance.schema.json").read_text())
     checker = jsonschema.Draft202012Validator(schema)
     counts = {}
+    models_in_zip = {}
+    docs_to_check = []
     with zipfile.ZipFile(ZIP) as z:
         for name in z.namelist():
             counts[Path(name).name] = counts.get(Path(name).name, 0) + 1
+            if name.startswith("Items/org.oscairn.piano.model/") and name.endswith("/model.json"):
+                doc = json.loads(z.read(name))
+                models_in_zip[doc["info"]["id"]] = name
+            if name.endswith("/sound.json"):
+                docs_to_check.append((name, json.loads(z.read(name))))
             if name.endswith("/performance.json"):
                 doc = json.loads(z.read(name))
                 for error in checker.iter_errors(doc):
                     raise SystemExit(f"{name}: {error.json_path}: {error.message}")
                 if not doc.get("controls") or not doc.get("assignments"):
                     raise SystemExit(f"{name}: missing Performance-screen controls or assignments")
+                docs_to_check.append((name, doc))
+    model_recipes = len(list((ROOT / "recipes/models/piano").glob("*.opiano-model")))
+    if len(models_in_zip) != model_recipes:
+        raise SystemExit(f"{ZIP.name} has {len(models_in_zip)} piano models, not {model_recipes}")
+    for name, doc in docs_to_check:
+        seen = set()
+        for node in doc.get("nodes", []):
+            for asset in node.get("assets", []):
+                kind, sep, item_id = asset.get("path", "").partition(":")
+                if sep and "." in kind and item_id:
+                    seen.add((kind, item_id, asset["sha256"]))
+        want_items = [{"type": t, "id": i, "sha256": h} for t, i, h in sorted(seen)]
+        got_items = doc.get("dependencies", {}).get("items", [])
+        if got_items != want_items:
+            raise SystemExit(f"{name}: dependencies.items {got_items} != node assets {want_items}")
+        for dep in got_items:
+            if dep["type"] == "org.oscairn.piano.model" and dep["id"] not in models_in_zip:
+                raise SystemExit(f"{name}: references missing piano model {dep['id']}")
     sound_recipes = len(list((ROOT / "recipes/sounds").glob("**/*.json")))
     perf_recipes = len(list((ROOT / "recipes/performances").glob("**/*.json")))
     setlist_recipes = len(list((ROOT / "recipes/setlists").glob("**/*.json")))
@@ -55,7 +80,7 @@ def main():
     for name, want in expected.items():
         if counts.get(name) != want:
             raise SystemExit(f"{ZIP.name} has {counts.get(name)} {name}, not {want}")
-    print(f"{counts['performance.json']} Performances are valid by Oscairn's schema (all with controls & assignments)")
+    print(f"{counts['performance.json']} Performances, {counts['sound.json']} Sounds, and {len(models_in_zip)} Piano Models are valid by Oscairn's schema (all with controls, assignments & dependencies.items)")
 
     commit = RELEASE["packages"]["commit"]
     for path in ("schemas/library-release.schema.json", "schemas/model-release.schema.json", "schemas/plugin-release.schema.json"):

@@ -3,16 +3,18 @@
   "category": "Piano",
   "description": "Felt between hammer and string: close, soft and dark.",
   "plugin": "org.oscairn.piano",
-  "model": "Oscairn",
+  "model": "org.oscairn.piano.intimate-felt",
+  "two_handed": true,
   "params": {
-    "Level": 4,
-    "Hammer Hardness": -80,
-    "Velocity Curve": -20,
-    "Hammer Knock": 4,
-    "Tone": -45,
-    "High": -6,
+    "Level": -4,
+    "Mic Position": "Close",
+    "Lid": 55,
+    "Hammer Hardness": -35,
+    "Velocity Curve": -15,
+    "Tone": -25,
+    "High": -3,
     "Stereo Width": 80,
-    "Damper Noise": 4
+    "Damper Noise": 3
   },
   "effects": [
     {
@@ -22,7 +24,7 @@
         "Type": "Room",
         "Reverb 1/Size": 0.45,
         "Reverb 1/Decay Time": 0,
-        "Reverb 1/HF Damping": 0.4,
+        "Reverb 1/HF Damping": 0.45,
         "Reverb 1/Mix": 0.22
       }
     }

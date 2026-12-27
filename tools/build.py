@@ -38,6 +38,8 @@ RELEASE = json.loads((ROOT / "release.json").read_text())
 CACHE, TREE, DIST = ROOT / "build/cache", ROOT / "build/tree", ROOT / "dist"
 TOOLS = CACHE / "bin"
 SAMPLE, WAVEFORM = "Items/org.oscairn.sample-types.sample", "Items/org.oscairn.sample-types.waveform"
+PIANO_MODEL = "Items/org.oscairn.piano.model"
+PIANO_MODEL_TYPE = "org.oscairn.piano.model"
 MAKER_MODEL = re.compile(rb"org\.oscairn\.[\w.-]*(?:yamaha|roland|korg|hammond|leslie|nord|moog|fender)[\w.-]*", re.I)
 CREDIT = "Oscairn Factory Library: synthesised, CC0-1.0"
 QUIET, LOUD = 1e-4, 1.0
@@ -235,16 +237,147 @@ def sampler_sound(recipe, work):
     return "\n".join(["oscairn-sampler-sound/1", *lines, *elements]) + "\n"
 
 
-# The host's oscairn.assets/draft-5: where the Sampler finds the tree's samples and waveforms.
+# The host's oscairn.assets/draft-5: where the Sampler finds samples/waveforms and Piano finds .opiano-model items.
 AssetRef = host.struct("AssetRef", ("library", ctypes.c_char * 64), ("path", ctypes.c_char * 1024), ("sha256", ctypes.c_char * 65))
 Location = host.struct("Location", ("offset", ctypes.c_uint64), ("length", ctypes.c_uint64), ("preload", ctypes.c_uint64))
+ItemStruct = host.struct(
+    "ItemStruct",
+    ("type_", ctypes.c_char * 129),
+    ("id", ctypes.c_char * 65),
+    ("name", ctypes.c_char * 257),
+    ("sha256", ctypes.c_char * 65),
+    ("library", ctypes.c_char * 65),
+    ("path", ctypes.c_char * 1024),
+    ("version", host.U32),
+)
 _P, _U, _B = host.P, host.U32, host.BOOL
+ItemChoice = host.struct(
+    "ItemChoice",
+    ("set_item", host.fn(_B, _P, host.STR, host.STR, _P, _P, _U)),
+    ("get_item", host.fn(_B, _P, host.STR, _P, _P)),
+)
 Assets = host.struct("Assets", ("resolve", host.fn(_B, _P, _P, _P, _U, _P, _U)), ("library_root", host.fn(_B, _P, host.STR, host.STR, _P, _U)),
                      ("create", host.fn(_B, _P, host.STR, _P, _P, _U)), ("resolve_sample", host.fn(_B, _P, _P, _P, _U, _P, _P, _U)),
                      ("item_count", host.fn(_U, _P, host.STR, _U)), ("item_get", host.fn(_B, _P, _U, _P)))
 
+_PIANO_MODELS = {}
+
+
+def info_span(text, file_path):
+    """Exact port of oscairn's info.rs info_span: locates the {...} of ,\"info\":{ outside strings."""
+    key = b'"info"'
+    ws = b" \t\r\n"
+    n = len(text)
+    pos = 0
+    start = None
+    while True:
+        idx = text.find(key, pos)
+        if idx < 0:
+            break
+        pos = idx + 1
+        j = idx - 1
+        while j >= 0 and text[j] in ws:
+            j -= 1
+        if j < 0 or text[j] != ord(","):
+            continue
+        k = idx + len(key)
+        while k < n and text[k] in ws:
+            k += 1
+        if k >= n or text[k] != ord(":"):
+            continue
+        k += 1
+        while k < n and text[k] in ws:
+            k += 1
+        if k < n and text[k] == ord("{"):
+            start = k
+            break
+    if start is None:
+        raise SystemExit(f"no info block in {file_path}")
+    depth = 0
+    quoted = False
+    escaped = False
+    for at in range(start, n):
+        ch = text[at]
+        if quoted:
+            if escaped:
+                escaped = False
+            elif ch == ord("\\"):
+                escaped = True
+            elif ch == ord('"'):
+                quoted = False
+            continue
+        if ch == ord('"'):
+            quoted = True
+        elif ch == ord("{"):
+            depth += 1
+        elif ch == ord("}"):
+            depth -= 1
+            if depth == 0:
+                return start, at + 1
+    raise SystemExit(f"an unfinished info block in {file_path}")
+
+
+def managed_item_sha256(doc_path):
+    """Exact port of oscairn's info.rs managed_content_hash_file (RFC 0052)."""
+    text = doc_path.read_bytes()
+    start, end = info_span(text, doc_path)
+    summary = bytearray(text[:start] + text[end:] + b"\n")
+    parent = doc_path.parent
+    files = sorted(p for p in parent.rglob("*") if p.is_file() and p != doc_path)
+    for f in files:
+        rel = f.relative_to(parent).as_posix()
+        summary.extend(f"{rel} {sha256(f.read_bytes())}\n".encode())
+    return sha256(bytes(summary))
+
+
+def load_piano_models():
+    """Copies recipes/models/piano/*.opiano-model into TREE/Items/org.oscairn.piano.model/ and indexes them."""
+    _PIANO_MODELS.clear()
+    src_dir = ROOT / "recipes/models/piano"
+    if not src_dir.is_dir():
+        return
+    dst_dir = TREE / PIANO_MODEL
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for folder in sorted(src_dir.glob("*.opiano-model")):
+        if not folder.is_dir():
+            continue
+        dst = dst_dir / folder.name
+        shutil.copytree(folder, dst)
+        doc_path = dst / "model.json"
+        doc = json.loads(doc_path.read_text(encoding="utf-8"))
+        if doc.get("format") != PIANO_MODEL_TYPE:
+            raise SystemExit(f"{doc_path}: format is {doc.get('format')!r}, not {PIANO_MODEL_TYPE!r}")
+        info = doc.get("info", {})
+        mid = info.get("id", "")
+        if not mid or mid in _PIANO_MODELS:
+            raise SystemExit(f"{doc_path}: missing or duplicate model id {mid!r}")
+        if MAKER_MODEL.search(mid.encode()):
+            raise SystemExit(f"{doc_path}: model id {mid!r} contains a maker name")
+        _PIANO_MODELS[mid] = {
+            "type": PIANO_MODEL_TYPE,
+            "id": mid,
+            "name": info.get("name", mid),
+            "version": int(doc.get("version", 1)),
+            "path": str(doc_path.resolve()),
+            "sha256": managed_item_sha256(doc_path),
+        }
+
+
+def fill_item_struct(m):
+    item = ItemStruct()
+    item.type_ = m["type"].encode()
+    item.id = m["id"].encode()
+    item.name = m["name"].encode()
+    item.sha256 = m["sha256"].encode()
+    item.library = b""
+    item.path = os.fsencode(m["path"])
+    item.version = m["version"]
+    return item
+
 
 def tree_assets():
+    listed = []
+
     def find(ref, path, room):
         kind, _, name = AssetRef.from_address(ref).path.decode().partition(":")
         at = TREE / (SAMPLE if kind == "sample" else WAVEFORM) / (name + (".osp" if kind == "sample" else ".owf"))
@@ -262,10 +395,24 @@ def tree_assets():
         where = Location.from_address(location)
         where.offset, where.length, where.preload = 4096, length, head_size + window
         return True
+
+    def item_count(_, type_ptr, max_version):
+        nonlocal listed
+        wanted = type_ptr.decode() if type_ptr else ""
+        listed = [m for m in _PIANO_MODELS.values() if m["type"] == wanted and m["version"] <= max_version]
+        return len(listed)
+
+    def item_get(_, index, out_ptr):
+        if index >= len(listed) or not out_ptr:
+            return False
+        item = fill_item_struct(listed[index])
+        ctypes.memmove(out_ptr, ctypes.byref(item), ctypes.sizeof(ItemStruct))
+        return True
+
     kinds = dict(Assets._fields_)
     return Assets(kinds["resolve"](lambda _, ref, path, room, *__: bool(find(ref, path, room))),
                   kinds["library_root"](lambda *_: False), kinds["create"](lambda *_: False), kinds["resolve_sample"](resolve_sample),
-                  kinds["item_count"](lambda *_: 0), kinds["item_get"](lambda *_: False))
+                  kinds["item_count"](item_count), kinds["item_get"](item_get))
 
 
 # ---- plugins, set as the recipes say ----
@@ -309,7 +456,21 @@ def set_params(p, wanted):
 def make_state(recipe, phrase=None, sound_text=None):
     """(state, node facts) of a plugin with the recipe's values, read back into a new instance and saved again."""
     plugin = recipe["plugin"]
+    node_assets = []
     with open_plugin(plugin) as p:
+        if plugin == "org.oscairn.piano" and recipe.get("model") and recipe["model"] != "Oscairn":
+            model_id = recipe["model"]
+            if model_id not in _PIANO_MODELS:
+                raise SystemExit(f"{recipe['name']}: unknown piano model {model_id!r}")
+            m = _PIANO_MODELS[model_id]
+            ext = p.ext("oscairn.item-choice/draft-1", ItemChoice)
+            if not ext or not ext.set_item:
+                raise SystemExit(f"{plugin}: does not expose oscairn.item-choice/draft-1")
+            item = fill_item_struct(m)
+            err = ctypes.create_string_buffer(256)
+            if not ext.set_item(p.p, b"model", PIANO_MODEL_TYPE.encode(), ctypes.byref(item), err, 256):
+                raise SystemExit(f"{plugin}: set_item({model_id}) failed: {err.value.decode()}")
+            node_assets.append({"library": "", "path": f"{PIANO_MODEL_TYPE}:{m['id']}", "sha256": m["sha256"], "optional": True})
         if sound_text:
             text = p.save(plain=True).decode()
             if not text.endswith(' "" "" -\n'):
@@ -340,7 +501,7 @@ def make_state(recipe, phrase=None, sound_text=None):
                 "stepped": bool(info.flags & 1),
             }
         facts = {"version": p.version, "inputs": inputs, "outputs": outputs, "instrument": bool(outputs) and not inputs,
-                 "contexts": p.contexts() is not None, "params": param_meta}
+                 "contexts": p.contexts() is not None, "params": param_meta, "assets": node_assets}
     maker = MAKER_MODEL.search(state)
     if maker:
         raise SystemExit(f"{plugin}: its model is {maker[0].decode()}: choose a type whose built-in model is Oscairn's own")
@@ -376,7 +537,7 @@ class Node:
                 "plugin": {"format": "clap", "id": self.plugin, "version": self.facts["version"], "pathHint": plugin_file(self.plugin)[1] + ".clap"},
                 "engine": key, "inputs": self.facts["inputs"], "outputs": self.facts["outputs"],
                 "noteInputs": 0 if self.facts["inputs"] else 1, "noteOutputs": 0 if self.facts["outputs"] else 1,
-                "assets": [], "enabled": True, "sound": None}
+                "assets": list(self.facts.get("assets", [])), "enabled": True, "sound": None}
         return {**node, "role": self.role} if self.role else node
 
     def files(self, key):
@@ -561,6 +722,7 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
             ("Tone", 0, "Tone/Tone"),
             ("Hammer", 0, "Hammer/Hammer Hardness"),
             ("Resonance", 0, "Strings/String Resonance"),
+            ("Lid", 0, "Soundboard/Lid"),
             ("Width", 0, "Soundboard/Stereo Width"),
         ]
         if rev_node:
@@ -785,11 +947,22 @@ def build_sound_controls(sound, node_keys, start_id=1, knob_part=1, wheel_part=1
     return controls, assignments, cid
 
 
+def item_dependencies(node_docs):
+    """RFC 0052 dependencies.items: deduplicated, sorted by (type, id, sha256) from nodes[].assets."""
+    seen = set()
+    for node in node_docs:
+        for asset in node.get("assets", []):
+            kind, sep, item_id = asset.get("path", "").partition(":")
+            if sep and "." in kind and item_id:
+                seen.add((kind, item_id, asset["sha256"]))
+    return [{"type": t, "id": i, "sha256": h} for t, i, h in sorted(seen)]
+
+
 class Sound:
     ROLES = ("insertion-a", "insertion-b")
 
     def __init__(self, recipe, work):
-        if recipe["model"] != "Oscairn":
+        if recipe["model"] != "Oscairn" and recipe["model"] not in _PIANO_MODELS:
             raise SystemExit(f"{recipe['name']}: the model is {recipe['model']}; this library uses only Oscairn's own")
         self.recipe, self.name = recipe, recipe["name"]
         text = sampler_sound(recipe, work) if "instrument" in recipe else None
@@ -809,9 +982,10 @@ class Sound:
 
     def write(self):
         keys = [f"node-{i}" for i in range(1, len(self.nodes) + 1)]
+        node_docs = [n.document(k) for n, k in zip(self.nodes, keys)]
         controls, assignments, _ = build_sound_controls(self, keys, start_id=1, knob_part=1, wheel_part=1, include_part_on_assign=False)
-        document = {"format": "oscairn.sound", "version": 9, "info": None, "libraries": [], "dependencies": {"items": []},
-                    "nodes": [n.document(k) for n, k in zip(self.nodes, keys)], "wires": [], "part": {"chain": keys, "splits": []},
+        document = {"format": "oscairn.sound", "version": 9, "info": None, "libraries": [], "dependencies": {"items": item_dependencies(node_docs)},
+                    "nodes": node_docs, "wires": [], "part": {"chain": keys, "splits": []},
                     "mappings": [], "controls": controls, "assignments": assignments, "lock": {"plugins": []}}
         write_item("Sounds", ".osound", document, self.info, {p: d for n, k in zip(self.nodes, keys) for p, d in n.files(k).items()})
 
@@ -1007,7 +1181,7 @@ class Performance:
                    "controls": [], "glide": 0, "curve": "linear", "launch": "now", "master": {"level": 1.0, "pan": 0.0}}
                   for i, scene in enumerate(self.scenes, 1)]
         pads = [[{"note": (36 + 16 * b + i) % 128, "channel": -1, "velocity": 0.0, "pressure": "poly"} for i in range(16)] for b in range(8)]
-        document = {"format": "oscairn.performance", "version": 14, "info": None, "libraries": [], "dependencies": {"items": []},
+        document = {"format": "oscairn.performance", "version": 14, "info": None, "libraries": [], "dependencies": {"items": item_dependencies(nodes)},
                     "transport": {"tempo": self.tempo, "clockSource": "internal"}, "audioInputs": [],
                     "audioOutputs": [{"id": 0, "channels": 2, "flags": 0}], "nodes": nodes, "wires": wires, "parts": parts, "mappings": [],
                     "pads": {"bank": 0, "banks": pads}, "key": {"root": 0, "scale": [0, 2, 4, 5, 7, 9, 11]}, "master": {"level": 1.0, "pan": 0.0},
@@ -1073,6 +1247,7 @@ def main():
     shutil.rmtree(TREE, ignore_errors=True)
     for folder in (SAMPLE, WAVEFORM):
         (TREE / folder).mkdir(parents=True)
+    load_piano_models()
     work = ROOT / "build/work"
     work.mkdir(parents=True, exist_ok=True)
     print("Sounds")

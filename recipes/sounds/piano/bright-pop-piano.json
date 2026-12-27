@@ -3,14 +3,18 @@
   "category": "Piano",
   "description": "Hard hammers and a lifted top, to cut through a band.",
   "plugin": "org.oscairn.piano",
-  "model": "Oscairn",
+  "model": "org.oscairn.piano.studio-grand",
+  "two_handed": true,
   "params": {
-    "Level": 3,
-    "Hammer Hardness": 45,
-    "Tone": 25,
+    "Level": -1.5,
+    "Mic Position": "Close",
+    "Lid": 100,
+    "Hammer Hardness": 40,
+    "Tone": 20,
     "Low": -2,
-    "High": 3,
-    "Unison Detune": 130
+    "High": 2.5,
+    "Stereo Width": 105,
+    "Unison Detune": 125
   },
   "effects": [
     {
