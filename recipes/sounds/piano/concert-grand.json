@@ -1,12 +1,15 @@
 {
   "name": "Concert Grand",
   "category": "Piano",
-  "description": "A full concert grand in a hall.",
+  "description": "Hybrid 9-foot concert grand with warm velvety bloom in a concert hall.",
   "plugin": "org.oscairn.piano",
-  "model": "Oscairn",
+  "model": "org.oscairn.piano.concert-grand",
+  "two_handed": true,
   "params": {
-    "Level": 3,
-    "Stereo Width": 110,
+    "Level": 0,
+    "Mic Position": "Player",
+    "Lid": 100,
+    "Stereo Width": 115,
     "String Resonance": 1
   },
   "effects": [
@@ -15,10 +18,10 @@
       "plugin": "org.oscairn.effects.reverb",
       "params": {
         "Type": "Hall",
-        "Reverb 2/Room Size": 0,
-        "Reverb 2/Decay Time": 1,
-        "Reverb 2/HF Damping": 0.3,
-        "Reverb 2/Mix": 0.16
+        "Reverb 2/Room Size": 0.35,
+        "Reverb 2/Decay Time": 1.6,
+        "Reverb 2/HF Damping": 0.35,
+        "Reverb 2/Mix": 0.18
       }
     }
   ]

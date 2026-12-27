@@ -3,15 +3,19 @@
   "category": "Piano",
   "description": "A rounder grand in a small studio.",
   "plugin": "org.oscairn.piano",
-  "model": "Oscairn",
+  "model": "org.oscairn.piano.european-grand",
+  "two_handed": true,
   "params": {
-    "Level": 1,
-    "Hammer Hardness": -30,
+    "Level": 0,
+    "Mic Position": "Player",
+    "Lid": 70,
+    "Hammer Hardness": -25,
     "Tone": -15,
     "Mid": 1.5,
     "Mid Frequency": 500,
     "High": -2,
-    "Board Decay": 80
+    "Stereo Width": 95,
+    "Board Decay": 85
   },
   "effects": [
     {

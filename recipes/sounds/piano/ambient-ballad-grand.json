@@ -3,14 +3,17 @@
   "category": "Piano",
   "description": "Soft hammers and rich string resonance blooming in a lush concert hall.",
   "plugin": "org.oscairn.piano",
-  "model": "Oscairn",
+  "model": "org.oscairn.piano.concert-grand",
+  "two_handed": true,
   "params": {
-    "Level": 2,
+    "Level": 0,
+    "Mic Position": "Room",
+    "Lid": 85,
     "Hammer Hardness": -40,
     "Velocity Curve": -15,
     "String Resonance": 4,
     "Tone": -15,
-    "Stereo Width": 150,
+    "Stereo Width": 140,
     "Board Decay": 130
   },
   "effects": [

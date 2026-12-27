@@ -1,0 +1,27 @@
+{
+  "name": "Studio Upright",
+  "category": "Piano",
+  "description": "Warm, woody hybrid studio upright with organic cabinet resonance and intimate stereo width.",
+  "plugin": "org.oscairn.piano",
+  "model": "org.oscairn.piano.studio-upright",
+  "two_handed": true,
+  "params": {
+    "Level": 0,
+    "Mic Position": "Close",
+    "Lid": 75,
+    "Stereo Width": 75
+  },
+  "effects": [
+    {
+      "name": "Room",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Room",
+        "Reverb 1/Size": 0.28,
+        "Reverb 1/Decay Time": -0.6,
+        "Reverb 1/HF Damping": 0.45,
+        "Reverb 1/Mix": 0.14
+      }
+    }
+  ]
+}

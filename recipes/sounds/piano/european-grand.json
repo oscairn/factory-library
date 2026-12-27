@@ -1,0 +1,28 @@
+{
+  "name": "European Grand",
+  "category": "Piano",
+  "description": "Transparent, bell-like European grand with singing treble for classical and jazz.",
+  "plugin": "org.oscairn.piano",
+  "model": "org.oscairn.piano.european-grand",
+  "two_handed": true,
+  "params": {
+    "Level": 0,
+    "Mic Position": "Stage",
+    "Lid": 100,
+    "Stereo Width": 110,
+    "String Resonance": 1
+  },
+  "effects": [
+    {
+      "name": "Hall",
+      "plugin": "org.oscairn.effects.reverb",
+      "params": {
+        "Type": "Hall",
+        "Reverb 2/Room Size": 0.25,
+        "Reverb 2/Decay Time": 1.3,
+        "Reverb 2/HF Damping": 0.32,
+        "Reverb 2/Mix": 0.16
+      }
+    }
+  ]
+}
