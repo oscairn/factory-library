@@ -44,7 +44,7 @@ def main():
     with zipfile.ZipFile(ZIP) as z:
         for name in z.namelist():
             counts[Path(name).name] = counts.get(Path(name).name, 0) + 1
-            if (name.startswith("Items/org.oscairn.piano.model/") or name.startswith("Items/org.oscairn.ep.model/")) and name.endswith("/model.json"):
+            if ((name.startswith("Items/org.oscairn.piano.model/") or name.startswith("Items/org.oscairn.ep.model/")) and name.endswith("/model.json")) or (name.startswith("Items/org.oscairn.organ.voicing/") and name.endswith("/voicing.json")):
                 doc = json.loads(z.read(name))
                 models_in_zip[doc["info"]["id"]] = name
             if name.endswith("/sound.json"):
@@ -56,7 +56,11 @@ def main():
                 if not doc.get("controls") or not doc.get("assignments"):
                     raise SystemExit(f"{name}: missing Performance-screen controls or assignments")
                 docs_to_check.append((name, doc))
-    model_recipes = len(list((ROOT / "recipes/models/piano").glob("*.opiano-model"))) + len(list((ROOT / "recipes/models/ep").glob("*.oep-model")))
+    model_recipes = (
+        len(list((ROOT / "recipes/models/piano").glob("*.opiano-model")))
+        + len(list((ROOT / "recipes/models/ep").glob("*.oep-model")))
+        + len(list((ROOT / "recipes/models/organ").glob("*.ovoicing")))
+    )
     if len(models_in_zip) != model_recipes:
         raise SystemExit(f"{ZIP.name} has {len(models_in_zip)} models, not {model_recipes}")
     for name, doc in docs_to_check:
@@ -71,7 +75,7 @@ def main():
         if got_items != want_items:
             raise SystemExit(f"{name}: dependencies.items {got_items} != node assets {want_items}")
         for dep in got_items:
-            if dep["type"] in ("org.oscairn.piano.model", "org.oscairn.ep.model") and dep["id"] not in models_in_zip:
+            if dep["type"] in ("org.oscairn.piano.model", "org.oscairn.ep.model", "org.oscairn.organ.voicing") and dep["id"] not in models_in_zip:
                 raise SystemExit(f"{name}: references missing model {dep['id']}")
     sound_recipes = len(list((ROOT / "recipes/sounds").glob("**/*.json")))
     perf_recipes = len(list((ROOT / "recipes/performances").glob("**/*.json")))

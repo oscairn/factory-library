@@ -3,7 +3,7 @@
   "category": "Organ",
   "description": "Hollow 16' and 1' whistle registration with crisp 3rd harmonic percussion.",
   "plugin": "org.oscairn.organ",
-  "model": "Oscairn",
+  "model": "org.oscairn.organ.combo-60s",
   "params": {
     "Drawbar 16'": 8,
     "Drawbar 5 1/3'": 0,

@@ -1,0 +1,60 @@
+{
+  "format": "org.oscairn.organ.voicing",
+  "version": 1,
+  "info": {
+    "id": "org.oscairn.organ.combo-60s",
+    "name": "60s Combo Organ",
+    "description": "Curated 1960s transistor combo organ voicing (Vox Continental and Farfisa Compact character) with bright reedy divider harmonics, narrow pulse balance, warm combo amp grit and direct cabinet output.",
+    "tags": ["combo", "vox", "farfisa", "transistor", "60s"],
+    "color": "#d69e2e",
+    "revision": "",
+    "parent": "",
+    "hash": "",
+    "origin": null
+  },
+  "combo": [
+    {
+      "level": [0.42, 1.0, 0.68, 0.45],
+      "pulse": [0.50, 0.22, 0.35, 0.20],
+      "filter": { "type": "lowpass", "hz": 2900.0, "q": 0.85 },
+      "output": 0.26
+    },
+    {
+      "level": [0.75, 1.0, 0.92, 0.82],
+      "pulse": [0.45, 0.30, 0.28, 0.25],
+      "filter": { "type": "bandpass", "hz": 1650.0, "q": 1.15 },
+      "output": 0.24
+    }
+  ],
+  "amp": {
+    "drive": 0.22,
+    "asymmetry": 0.40,
+    "sag": 0.20,
+    "pre_emphasis_hz": 360.0,
+    "tone_lpf_hz": 6800.0,
+    "shaper_curve": [0.0, 0.248, 0.484, 0.690, 0.842, 0.930, 0.975, 0.993, 1.0]
+  },
+  "rotary": {
+    "enabled": false,
+    "crossover_hz": 800.0,
+    "horn_slow_hz": 0.80,
+    "horn_fast_hz": 6.70,
+    "drum_slow_hz": 0.68,
+    "drum_fast_hz": 5.80,
+    "horn_accel_s": 0.75,
+    "horn_decel_s": 1.05,
+    "drum_accel_s": 2.10,
+    "drum_decel_s": 2.80,
+    "horn_doppler": 1.0,
+    "drum_doppler": 0.55,
+    "horn_polar_curve": [1.35, 1.12, 0.76, 0.54, 0.46, 0.56, 0.80, 1.16],
+    "horn_bright_hz": 3200.0,
+    "horn_level": 1.0,
+    "drum_level": 1.0,
+    "mic_distance": 0.65,
+    "mic_angle_deg": 120.0,
+    "cabinet_resonance_hz": 145.0,
+    "cabinet_resonance_db": 2.5,
+    "cabinet_air": 0.30
+  }
+}
