@@ -3,7 +3,7 @@
   "category": "Organ",
   "description": "Punchy funk organ with strong 2nd harmonic percussion and crisp key click.",
   "plugin": "org.oscairn.organ",
-  "model": "Oscairn",
+  "model": "org.oscairn.organ.vintage-b3-122",
   "params": {
     "Drawbar 16'": 8,
     "Drawbar 5 1/3'": 8,

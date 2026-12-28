@@ -42,9 +42,12 @@ PIANO_MODEL = "Items/org.oscairn.piano.model"
 PIANO_MODEL_TYPE = "org.oscairn.piano.model"
 EP_MODEL = "Items/org.oscairn.ep.model"
 EP_MODEL_TYPE = "org.oscairn.ep.model"
+ORGAN_VOICING = "Items/org.oscairn.organ.voicing"
+ORGAN_VOICING_TYPE = "org.oscairn.organ.voicing"
 MODEL_SPECS = (
-    ("piano", "*.opiano-model", PIANO_MODEL, PIANO_MODEL_TYPE),
-    ("ep", "*.oep-model", EP_MODEL, EP_MODEL_TYPE),
+    ("piano", "*.opiano-model", PIANO_MODEL, PIANO_MODEL_TYPE, "model.json"),
+    ("ep", "*.oep-model", EP_MODEL, EP_MODEL_TYPE, "model.json"),
+    ("organ", "*.ovoicing", ORGAN_VOICING, ORGAN_VOICING_TYPE, "voicing.json"),
 )
 MAKER_MODEL = re.compile(rb"org\.oscairn\.[\w.-]*(?:yamaha|roland|korg|hammond|leslie|nord|moog|fender)[\w.-]*", re.I)
 CREDIT = "Oscairn Factory Library: synthesised, CC0-1.0"
@@ -339,7 +342,7 @@ def managed_item_sha256(doc_path):
 def load_models():
     """Copies recipes/models/<kind>/* into TREE/Items/<type>/ and indexes them."""
     _MODELS.clear()
-    for subdir, pattern, tree_sub, model_type in MODEL_SPECS:
+    for subdir, pattern, tree_sub, model_type, doc_name in MODEL_SPECS:
         src_dir = ROOT / "recipes/models" / subdir
         if not src_dir.is_dir():
             continue
@@ -350,7 +353,7 @@ def load_models():
                 continue
             dst = dst_dir / folder.name
             shutil.copytree(folder, dst)
-            doc_path = dst / "model.json"
+            doc_path = dst / doc_name
             doc = json.loads(doc_path.read_text(encoding="utf-8"))
             if doc.get("format") != model_type:
                 raise SystemExit(f"{doc_path}: format is {doc.get('format')!r}, not {model_type!r}")
@@ -477,6 +480,20 @@ def make_state(recipe, phrase=None, sound_text=None):
             err = ctypes.create_string_buffer(256)
             if not ext.set_item(p.p, b"model", m["type"].encode(), ctypes.byref(item), err, 256):
                 raise SystemExit(f"{plugin}: set_item({model_id}) failed: {err.value.decode()}")
+            node_assets.append({"library": "", "path": f"{m['type']}:{m['id']}", "sha256": m["sha256"], "optional": True})
+        if plugin == "org.oscairn.organ" and recipe.get("model") and recipe["model"] != "Oscairn":
+            model_id = recipe["model"]
+            if model_id not in _MODELS:
+                raise SystemExit(f"{recipe['name']}: unknown organ voicing {model_id!r}")
+            m = _MODELS[model_id]
+            ext = p.ext("oscairn.item-choice/draft-1", ItemChoice)
+            if not ext or not ext.set_item:
+                raise SystemExit(f"{plugin}: does not expose oscairn.item-choice/draft-1")
+            item = fill_item_struct(m)
+            err = ctypes.create_string_buffer(256)
+            if not ext.set_item(p.p, b"voicing", m["type"].encode(), ctypes.byref(item), err, 256):
+                raise SystemExit(f"{plugin}: set_item({model_id}) failed: {err.value.decode()}")
+            p.load(p.save())
             node_assets.append({"library": "", "path": f"{m['type']}:{m['id']}", "sha256": m["sha256"], "optional": True})
         if sound_text:
             text = p.save(plain=True).decode()
