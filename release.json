@@ -1,6 +1,6 @@
 {
   "id": "org.oscairn.factory-library",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "name": "Oscairn Factory Library",
   "summary": "Starter Sounds, Performances and a Setlist for every official Oscairn instrument, effect and arpeggiator.",
   "tags": [
@@ -11,55 +11,55 @@
   "license": "MIT AND CC0-1.0 AND CC-BY-3.0 AND Unlicense",
   "source": "https://github.com/oscairn/factory-library",
   "packages": {
-    "commit": "09da6e7b6579722c2fb63395b53f5c613e579fda",
+    "commit": "c064b2979c727426bf9b00b8414e77acdac8934e",
     "archives": {
       "org.oscairn.arpeggiator": {
         "version": "0.4.1",
         "sha256": "6854d180537906e3af014f2cd78b3147b0706ba76265e17e3a7a4cdf81230753"
       },
       "org.oscairn.classical-organ": {
-        "version": "0.7.3",
-        "sha256": "978bc004a260538022107be0a1a6f278420861444fa5b15c7ebc1b1059a16dd4"
+        "version": "0.7.4",
+        "sha256": "75253c830ddc3ad9ae944297e878e9b563fa14b45cb2b2024dd8a299031f8822"
       },
       "org.oscairn.effects": {
-        "version": "0.9.1",
-        "sha256": "d55a85373bf6e15f03ea6d50808bb125c4cccf3d3352b1530bbedde7858c244a"
+        "version": "0.9.2",
+        "sha256": "01e0d626ce7e76cbc407634e8f389aa528267e2032e1617115ca5119fcdeb81b"
       },
       "org.oscairn.ep": {
-        "version": "0.5.3",
-        "sha256": "14f94b61476018568ecb4adeb387a1eb01895c511b398799476064203a9c06b3"
+        "version": "0.5.4",
+        "sha256": "b7c1669df4f99f936cd713489aca5a9fce2f9c404fefcd9df7f920ebbc45149a"
       },
       "org.oscairn.fm": {
-        "version": "0.7.3",
-        "sha256": "8ca39b6e33b7c9ef7d6dd41f1fed097b330f3c127fb65a5f15fb43107b2773e2"
+        "version": "0.7.4",
+        "sha256": "1518ed42fca9734a737bddad19cd73e50558da104bf78c32bfae03a21cacd600"
       },
       "org.oscairn.la": {
-        "version": "0.1.7",
-        "sha256": "b8746244a43297dace05a9cc9699fcf35b045bd35b5b812563d0c222e3c19ce9"
+        "version": "0.1.8",
+        "sha256": "1b8c5c399541464fb9712b59b9d99a93f44d472aa86351ae9d3f9d10a09fea60"
       },
       "org.oscairn.matriarch": {
-        "version": "0.2.4",
-        "sha256": "aff657a2dda1ef50ff9f4e081f32c79418afe817061fe60f63a806eb9de702ec"
+        "version": "0.2.5",
+        "sha256": "8117262cc0822f4520c8e7453811bdbfbf7a7ac9f212a00a7b8869c037ed43c6"
       },
       "org.oscairn.organ": {
-        "version": "0.3.2",
-        "sha256": "893f3a05924760541ae65be72075730c3ac9ce8fba3604d9a5558c6fc38b5e82"
+        "version": "0.3.3",
+        "sha256": "48c2b5815716b1ffa20e8d5ed997b8f4e514a3715047bae7af4bdd408cdc74c3"
       },
       "org.oscairn.piano": {
-        "version": "0.4.3",
-        "sha256": "02aa2d42ba9ebf43682309655a82dc86d0df68da678e64a1081e7e89ccbc15b7"
+        "version": "0.4.4",
+        "sha256": "8f065d7b45fbba98f383f939e7dd9bc34caabf9e50fe8ea54af501bef08ae37a"
       },
       "org.oscairn.sample-types": {
         "version": "1.0.2",
         "sha256": "131c7c66f779ac73312daa3b2e831695a41ca2ced160b415d704ba34b9378a0d"
       },
       "org.oscairn.sampler": {
-        "version": "0.15.5",
-        "sha256": "9bb332dbe0a4e656b482d6cdb67116c4c654eb30d6452091c3d24e0ba822ec4b"
+        "version": "0.15.6",
+        "sha256": "f56d9bb82ec85187d4c009b949ffb0a8848ead8243c3477bcb5c40c34c03f98e"
       },
       "org.oscairn.va": {
-        "version": "0.20.3",
-        "sha256": "e1d05f669e5c5902c709840e81165625515c9b24b58b070d3a2e88ce213aee2e"
+        "version": "0.20.4",
+        "sha256": "cb49f3c4342a22843eb76edb01020b58865e0a5fd7bb602ba2095bfa515d86cd"
       }
     }
   },
